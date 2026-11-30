@@ -4,10 +4,10 @@
 <meta charset="utf-8">
 <meta name="google-site-verification" content="STZHGIxNZcrQlTB4OGM90fCpiz5AYfo35sD9MkqIc1Q">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Correr el Qwen3.8-27B en Basalt sobre dos tarjetas de 16 GB: lo que cuesta, lo que da y las tres trampas · El Taller</title>
-<meta name="description" content="Un modelo de 27B cuantizado a NVFP4, servido por Basalt v0.5.6 sobre dos tarjetas de 16 GB. Medido en nuestra máquina: arranca en 8 segundos, escribe entre 46 y 49 tokens por segundo, ocupa 19,5 GiB de memoria de vídeo y deja 12,5 GiB libres. Con las tres trampas que se llevan una tarde si no están escritas.">
-<meta property="og:title" content="Correr el Qwen3.8-27B en Basalt sobre dos tarjetas de 16 GB: lo que cuesta, lo que da y las tres trampas">
-<meta property="og:description" content="Un modelo de 27B cuantizado a NVFP4, servido por Basalt v0.5.6 sobre dos tarjetas de 16 GB. Medido en nuestra máquina: arranca en 8 segundos, escribe entre 46 y 49 tokens por segundo, ocupa 19,5 GiB de memoria de vídeo y deja 12,5 GiB libres. Con las tres trampas que se llevan una tarde si no están escritas.">
+<title>Correr el Qwen3.8-27B en Basalt sobre dos tarjetas de 16 GB: lo que cuesta, lo que da y las dos trampas · El Taller</title>
+<meta name="description" content="Un modelo de 27B cuantizado a NVFP4, servido por Basalt v0.5.6 sobre dos tarjetas de 16 GB. Medido en nuestra máquina: arranca en 8 segundos, escribe entre 46 y 49 tokens por segundo, ocupa 19,5 GiB de memoria de vídeo y deja 12,5 GiB libres. Con las dos trampas que se llevan una tarde si no están escritas.">
+<meta property="og:title" content="Correr el Qwen3.8-27B en Basalt sobre dos tarjetas de 16 GB: lo que cuesta, lo que da y las dos trampas">
+<meta property="og:description" content="Un modelo de 27B cuantizado a NVFP4, servido por Basalt v0.5.6 sobre dos tarjetas de 16 GB. Medido en nuestra máquina: arranca en 8 segundos, escribe entre 46 y 49 tokens por segundo, ocupa 19,5 GiB de memoria de vídeo y deja 12,5 GiB libres. Con las dos trampas que se llevan una tarde si no están escritas.">
 <meta property="og:type" content="article">
 <link rel="canonical" href="https://taller.dantehef.dev/09-el-qwen3-8-27b-en-basalt.html">
 <meta name="theme-color" content="#0a0a0a">
@@ -18,7 +18,7 @@
 <meta name="twitter:card" content="summary_large_image">
 <meta property="og:image" content="https://taller.dantehef.dev/img/portada-ia.jpg">
 <meta name="twitter:image" content="https://taller.dantehef.dev/img/portada-ia.jpg">
-<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BlogPosting", "headline": "Correr el Qwen3.8-27B en Basalt sobre dos tarjetas de 16 GB: lo que cuesta, lo que da y las tres trampas", "description": "Un modelo de 27B cuantizado a NVFP4, servido por Basalt v0.5.6 sobre dos tarjetas de 16 GB. Medido en nuestra máquina: arranca en 8 segundos, escribe entre 46 y 49 tokens por segundo, ocupa 19,5 GiB de memoria de vídeo y deja 12,5 GiB libres. Con las tres trampas que se llevan una tarde si no están escritas.", "url": "https://taller.dantehef.dev/09-el-qwen3-8-27b-en-basalt.html", "mainEntityOfPage": "https://taller.dantehef.dev/09-el-qwen3-8-27b-en-basalt.html", "datePublished": "2026-11-30", "dateModified": "2026-11-30", "inLanguage": "es", "image": "https://taller.dantehef.dev/img/portada-ia.jpg", "author": {"@type": "Person", "name": "Pedro", "url": "https://taller.dantehef.dev"}, "publisher": {"@type": "Organization", "name": "El Taller de DanteHef", "url": "https://taller.dantehef.dev/", "sameAs": ["https://dantehef.dev", "https://piel.dantehef.dev"], "parentOrganization": {"@type": "Organization", "name": "DanteHef", "url": "https://dantehef.dev"}}, "keywords": "medidas"}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BlogPosting", "headline": "Correr el Qwen3.8-27B en Basalt sobre dos tarjetas de 16 GB: lo que cuesta, lo que da y las dos trampas", "description": "Un modelo de 27B cuantizado a NVFP4, servido por Basalt v0.5.6 sobre dos tarjetas de 16 GB. Medido en nuestra máquina: arranca en 8 segundos, escribe entre 46 y 49 tokens por segundo, ocupa 19,5 GiB de memoria de vídeo y deja 12,5 GiB libres. Con las dos trampas que se llevan una tarde si no están escritas.", "url": "https://taller.dantehef.dev/09-el-qwen3-8-27b-en-basalt.html", "mainEntityOfPage": "https://taller.dantehef.dev/09-el-qwen3-8-27b-en-basalt.html", "datePublished": "2026-11-30", "dateModified": "2026-11-30", "inLanguage": "es", "image": "https://taller.dantehef.dev/img/portada-ia.jpg", "author": {"@type": "Person", "name": "Pedro", "url": "https://taller.dantehef.dev"}, "publisher": {"@type": "Organization", "name": "El Taller de DanteHef", "url": "https://taller.dantehef.dev/", "sameAs": ["https://dantehef.dev", "https://piel.dantehef.dev"], "parentOrganization": {"@type": "Organization", "name": "DanteHef", "url": "https://dantehef.dev"}}, "keywords": "medidas"}</script>
 <style>/* ═══════════════════════════════════════════════════════════════════════
    EL TALLER · hoja de estilo del INTERIOR
    Paleta del Panel DanteHef: negro #0a0a0a / #0d0d0d y cian neón #00f2ff,
@@ -307,16 +307,16 @@ footer .sello-pie{
 </header>
 <main>
 <article>
-<p class="cejilla"><span class="tema">medidas</span><span>2026-11-30</span><span>4 min de lectura</span></p>
-<h1>Correr el Qwen3.8-27B en Basalt sobre dos tarjetas de 16 GB: lo que cuesta, lo que da y las tres trampas</h1>
-<p class="entradilla">Un modelo de 27B cuantizado a NVFP4, servido por Basalt v0.5.6 sobre dos tarjetas de 16 GB. Medido en nuestra máquina: arranca en 8 segundos, escribe entre 46 y 49 tokens por segundo, ocupa 19,5 GiB de memoria de vídeo y deja 12,5 GiB libres. Con las tres trampas que se llevan una tarde si no están escritas.</p>
+<p class="cejilla"><span class="tema">medidas</span><span>2026-11-30</span><span>3 min de lectura</span></p>
+<h1>Correr el Qwen3.8-27B en Basalt sobre dos tarjetas de 16 GB: lo que cuesta, lo que da y las dos trampas</h1>
+<p class="entradilla">Un modelo de 27B cuantizado a NVFP4, servido por Basalt v0.5.6 sobre dos tarjetas de 16 GB. Medido en nuestra máquina: arranca en 8 segundos, escribe entre 46 y 49 tokens por segundo, ocupa 19,5 GiB de memoria de vídeo y deja 12,5 GiB libres. Con las dos trampas que se llevan una tarde si no están escritas.</p>
 <p>Hay una diferencia entre tener un modelo de 27B y <strong>poder usarlo</strong>. El fichero en disco no cuesta nada; lo que cuesta es que arranque, que quepa, que el nombre con el que lo llamas sea el que él reconoce y que la máquina no se quede sin aire. Esto es <strong>nuestra experiencia concreta</strong>, con los números delante, para que quien lo lea pueda comparar con la suya.</p>
 <h2>Lo que hay en el cajón</h2>
 <ul>
 <li><strong>El motor:</strong> <code>BASALT v0.5.6</code>, un binario en <code>~/.imperio/basalt/bin/basalt-v0.5.6-linux-x64/bin/basalt</code>.</li>
 <li><strong>El modelo:</strong> <code>Qwen3.8-27B-QUASAR-NVFP4</code>, un pack de <strong>20 GB</strong>. Cuantización NVFP4: cuatro bits por peso, formato de NVIDIA para tarjetas nuevas.</li>
 <li><strong>La máquina:</strong> dos <strong>RTX 5060 Ti de 16 GB</strong> cada una y 62 GiB de memoria del sistema. Nada de servidores: dos tarjetas de consumo.</li>
-<li><strong>La unidad:</strong> <code>basalt-local</code>, de usuario, y <strong>apagada a propósito</strong> — no vuelve sola tras reiniciar.</li>
+<li><strong>Cómo se levanta:</strong> con una unidad de usuario, <code>basalt-local</code>. Se enciende a mano cuando se le va a usar.</li>
 </ul>
 <h2>El arranque, tal como está escrito</h2>
 <p>Todo el misterio cabe en una línea, y esa línea está en <code>~/.imperio/basalt/arranca.sh</code>:</p>
@@ -361,16 +361,14 @@ footer .sello-pie{
 <li><strong>La respuesta fue idéntica las tres veces</strong>, con <code>temperature: 0</code>. Eso no demuestra que el modelo sea bueno: demuestra que el motor es determinista cuando se le pide.</li>
 </ul>
 <p>Y una advertencia de método que salió de aquí mismo: <strong>una tirada no es una medida.</strong> En una prueba con el prompt más largo el motor dio <strong>130,5 tokens por segundo</strong>, el doble y medio. No es que fuera más rápido de repente: es que <strong>aceptó 38 de 49 borradores</strong> del decodificador especulativo. Quien publica la cifra buena de una sola tirada está publicando suerte.</p>
-<h2>Las tres trampas</h2>
+<h2>Las dos trampas</h2>
 <p><strong>① El nombre del modelo lleva espacios.</strong> Se llama <code>Qwen3.8-27B QUASAR NVFP4</code>, con espacios. Si lo llamas con guiones —<code>Qwen3.8-27B-QUASAR-NVFP4</code>— el motor contesta, textualmente: <em>«The model does not exist»</em>. El pack en disco sí lleva guiones; <strong>el identificador que sirve, no</strong>. Se comprueba en un segundo con <code>curl -s http://127.0.0.1:8100/v1/models</code>.</p>
 <p><strong>② El puerto es el <code>8100</code>, y hay que saberlo antes de creerse un silencio.</strong> El número lo elige el guion que arranca el motor, no el cliente que le pregunta. Un cliente apuntando a otro puerto no da error: <strong>da silencio</strong>, y desde fuera eso parece un motor muerto. Si algo no contesta, lo primero es mirar en qué puerto está escuchando de verdad —<code>ss -ltnp | grep 8100</code>— y no el que uno recuerda.</p>
-<p><strong>③ La unidad está apagada a propósito, y eso es una decisión, no un olvido.</strong> <code>basalt-local</code> no está habilitada: si el equipo reinicia, el motor no vuelve. Se enciende a mano cuando se le va a usar, y se apaga cuando se termina. Cualquiera que escriba «no arranca» debería leer primero si alguien lo apagó — incluidos nosotros, que lo apagamos el mismo día que lo medimos.</p>
 <h2>Lo que se lleva quien lo intente</h2>
 <ul>
 <li><strong>Con dos tarjetas de 16 GB hay sitio para un 27B a cuatro bits</strong>, y sobran <strong>12,5 GiB</strong> para el resto de la máquina.</li>
 <li><strong>El arranque es cuestión de segundos, no de minutos</strong>, siempre que las librerías de CUDA estén en su sitio.</li>
 <li><strong>La velocidad depende del trabajo:</strong> respuestas cortas y cerradas van a unos 47 tokens por segundo; cuando el decodificador especulativo acierta, sube mucho. <strong>Una cifra sola no dice nada si no se dice cómo se midió.</strong></li>
-<li><strong>Y el motor no decide ni verifica nada.</strong> Arranca, contesta y se apaga. Lo que se firme con su salida se comprueba por otro camino.</li>
 </ul>
 </article>
 <nav class="vecinos">

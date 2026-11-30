@@ -1,6 +1,6 @@
-titulo: Correr el Qwen3.8-27B en Basalt sobre dos tarjetas de 16 GB: lo que cuesta, lo que da y las tres trampas
+titulo: Correr el Qwen3.8-27B en Basalt sobre dos tarjetas de 16 GB: lo que cuesta, lo que da y las dos trampas
 fecha: 2026-11-30
-resumen: Un modelo de 27B cuantizado a NVFP4, servido por Basalt v0.5.6 sobre dos tarjetas de 16 GB. Medido en nuestra máquina: arranca en 8 segundos, escribe entre 46 y 49 tokens por segundo, ocupa 19,5 GiB de memoria de vídeo y deja 12,5 GiB libres. Con las tres trampas que se llevan una tarde si no están escritas.
+resumen: Un modelo de 27B cuantizado a NVFP4, servido por Basalt v0.5.6 sobre dos tarjetas de 16 GB. Medido en nuestra máquina: arranca en 8 segundos, escribe entre 46 y 49 tokens por segundo, ocupa 19,5 GiB de memoria de vídeo y deja 12,5 GiB libres. Con las dos trampas que se llevan una tarde si no están escritas.
 tema: medidas
 
 Hay una diferencia entre tener un modelo de 27B y **poder usarlo**. El fichero en disco no cuesta nada; lo que cuesta es que arranque, que quepa, que el nombre con el que lo llamas sea el que él reconoce y que la máquina no se quede sin aire. Esto es **nuestra experiencia concreta**, con los números delante, para que quien lo lea pueda comparar con la suya.
@@ -10,7 +10,7 @@ Hay una diferencia entre tener un modelo de 27B y **poder usarlo**. El fichero e
 - **El motor:** `BASALT v0.5.6`, un binario en `~/.imperio/basalt/bin/basalt-v0.5.6-linux-x64/bin/basalt`.
 - **El modelo:** `Qwen3.8-27B-QUASAR-NVFP4`, un pack de **20 GB**. Cuantización NVFP4: cuatro bits por peso, formato de NVIDIA para tarjetas nuevas.
 - **La máquina:** dos **RTX 5060 Ti de 16 GB** cada una y 62 GiB de memoria del sistema. Nada de servidores: dos tarjetas de consumo.
-- **La unidad:** `basalt-local`, de usuario, y **apagada a propósito** — no vuelve sola tras reiniciar.
+- **Cómo se levanta:** con una unidad de usuario, `basalt-local`. Se enciende a mano cuando se le va a usar.
 
 ## El arranque, tal como está escrito
 
@@ -43,17 +43,14 @@ Se arrancó el motor, se le hizo la misma pregunta tres veces seguidas y se leye
 
 Y una advertencia de método que salió de aquí mismo: **una tirada no es una medida.** En una prueba con el prompt más largo el motor dio **130,5 tokens por segundo**, el doble y medio. No es que fuera más rápido de repente: es que **aceptó 38 de 49 borradores** del decodificador especulativo. Quien publica la cifra buena de una sola tirada está publicando suerte.
 
-## Las tres trampas
+## Las dos trampas
 
 **① El nombre del modelo lleva espacios.** Se llama `Qwen3.8-27B QUASAR NVFP4`, con espacios. Si lo llamas con guiones —`Qwen3.8-27B-QUASAR-NVFP4`— el motor contesta, textualmente: *«The model does not exist»*. El pack en disco sí lleva guiones; **el identificador que sirve, no**. Se comprueba en un segundo con `curl -s http://127.0.0.1:8100/v1/models`.
 
 **② El puerto es el `8100`, y hay que saberlo antes de creerse un silencio.** El número lo elige el guion que arranca el motor, no el cliente que le pregunta. Un cliente apuntando a otro puerto no da error: **da silencio**, y desde fuera eso parece un motor muerto. Si algo no contesta, lo primero es mirar en qué puerto está escuchando de verdad —`ss -ltnp | grep 8100`— y no el que uno recuerda.
-
-**③ La unidad está apagada a propósito, y eso es una decisión, no un olvido.** `basalt-local` no está habilitada: si el equipo reinicia, el motor no vuelve. Se enciende a mano cuando se le va a usar, y se apaga cuando se termina. Cualquiera que escriba «no arranca» debería leer primero si alguien lo apagó — incluidos nosotros, que lo apagamos el mismo día que lo medimos.
 
 ## Lo que se lleva quien lo intente
 
 - **Con dos tarjetas de 16 GB hay sitio para un 27B a cuatro bits**, y sobran **12,5 GiB** para el resto de la máquina.
 - **El arranque es cuestión de segundos, no de minutos**, siempre que las librerías de CUDA estén en su sitio.
 - **La velocidad depende del trabajo:** respuestas cortas y cerradas van a unos 47 tokens por segundo; cuando el decodificador especulativo acierta, sube mucho. **Una cifra sola no dice nada si no se dice cómo se midió.**
-- **Y el motor no decide ni verifica nada.** Arranca, contesta y se apaga. Lo que se firme con su salida se comprueba por otro camino.
