@@ -1,6 +1,7 @@
 ---
 titulo: Entrenamos un modelo de 74,7 millones desde cero y medimos dos veces con la vara equivocada
 fecha: 2026-11-22
+actualizado: 2026-12-01
 resumen: Arquitectura, tokenizador y corpus propios. Aprendió castellano con 1,09 bits por carácter, medido sobre texto público. La etapa que iba a meterle nuestra voz nunca se midió en el mismo banco, y sus corridas se reparten entre 1,98 y 4,78 según con qué vara se lean. Y la cifra que decidía —un examen de veinte preguntas— dio tres aciertos al mejor modelo y doce a un buscador.
 tema: entrenamiento
 ---

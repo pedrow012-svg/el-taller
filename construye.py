@@ -210,6 +210,12 @@ def main():
         titulo = meta.get("titulo") or os.path.basename(ruta).replace("-", " ").replace(".md", "")
         entradas.append({
             "fecha": meta.get("fecha", ""),
+            # 01-12-2026 · EL SITEMAP Y EL JSON-LD DECÍAN «NO HE CAMBIADO» AUNQUE EL
+            # ARTÍCULO SE HUBIERA CORREGIDO: los dos usaban sólo la fecha de publicación.
+            # Medido hoy en Search Console: el 07 se reescribió entero y el sitemap seguía
+            # anunciando 22-11 ⇒ Google no tenía motivo para volver a rastrearlo.
+            # `actualizado:` es opcional en la cabecera; si no está, manda `fecha`.
+            "actualizado": max(meta.get("fecha", ""), meta.get("actualizado", "") or ""),
             "titulo": titulo,
             "resumen": meta.get("resumen", ""),
             "tema": meta.get("tema", "medidas"),
@@ -248,7 +254,7 @@ def main():
             "url": "%s/%s" % (BASE, e["nombre"]),
             "mainEntityOfPage": "%s/%s" % (BASE, e["nombre"]),
             "datePublished": e["fecha"],
-            "dateModified": e["fecha"],
+            "dateModified": e["actualizado"],
             "inLanguage": "es",
             "image": "%s/img/portada-ia.jpg" % BASE,
             "author": {"@type": "Person", "name": "Pedro", "url": BASE},
@@ -326,7 +332,7 @@ def main():
 
     hoy = max((e["fecha"] for e in entradas if e["fecha"]), default="")
     urls = [("", hoy, "1.0", "weekly"), ("temas.html", hoy, "0.9", "weekly")]
-    urls += [(e["nombre"], e["fecha"], "0.8", "monthly") for e in entradas]
+    urls += [(e["nombre"], e["actualizado"], "0.8", "monthly") for e in entradas]
     cuerpo_sitemap = "\n".join(
         "  <url><loc>%s/%s</loc><lastmod>%s</lastmod>"
         "<changefreq>%s</changefreq><priority>%s</priority></url>"
