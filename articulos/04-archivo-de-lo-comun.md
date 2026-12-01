@@ -1,4 +1,5 @@
 titulo: El archivo de lo común existe. Y el modelo distingue mucho peor un eccema que un tumor
+titulo_seo: Lo común existe: el modelo lo distingue peor
 fecha: 2026-11-17
 resumen: 3.061 casos con diagnóstico de dermatólogo, de enfermedades comunes. Medidos con el mismo motor de nuestro visor: 42 % de acierto al primer parecido, frente al 77 % en lesiones tumorales.
 

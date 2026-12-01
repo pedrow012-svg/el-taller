@@ -1,4 +1,5 @@
 titulo: Apagar el razonamiento cuesta 12 aciertos, no te hace más rápido, y nadie te avisa
+titulo_seo: Apagar el razonamiento cuesta 12 aciertos
 fecha: 2026-11-17
 resumen: El mismo modelo, el mismo banco, la misma máquina. Con razonamiento 45/48. Sin razonamiento 33/48. Y encima más lento.
 

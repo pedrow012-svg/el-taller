@@ -1,4 +1,5 @@
 titulo: El modelo que dimos por malo era el mejor. Lo medí con la bandera equivocada
+titulo_seo: El modelo que dimos por malo era el mejor
 fecha: 2026-11-17
 resumen: Le pusimos 36/48 y lo descartamos. Con el razonamiento encendido y otro motor da 45/48 y va al doble de velocidad. Tres veces el mismo error en un día.
 

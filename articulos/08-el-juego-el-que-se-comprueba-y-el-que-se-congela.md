@@ -1,4 +1,5 @@
 titulo: El mismo juego, dos modelos: la diferencia no fue el tamaño, fue que uno se comprueba antes de entregar
+titulo_seo: Dos modelos, el mismo juego: uno se comprueba
 fecha: 2026-11-27
 resumen: Pedimos a dos modelos locales que escribieran un juego, y el que juzgó si se podía jugar fue una persona con las manos, no un banco. Uno entregó un arcade que funciona; el otro, algo que se congela solo. La causa está en una línea de código, y la misma historia se repitió después con tres tareas medidas dieciocho veces.
 tema: medidas

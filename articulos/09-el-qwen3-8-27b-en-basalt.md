@@ -1,4 +1,5 @@
 titulo: Correr el Qwen3.8-27B en Basalt sobre dos tarjetas de 16 GB: lo que cuesta, lo que da y las dos trampas
+titulo_seo: Qwen3.8-27B en Basalt con dos tarjetas de 16 GB
 fecha: 2026-11-30
 resumen: Un modelo de 27B cuantizado a NVFP4, servido por Basalt v0.5.6 sobre dos tarjetas de 16 GB. Medido dos veces en nuestra máquina el mismo día: el puerto contesta en segundos, escribe entre 35 y 49 tokens por segundo según lo que se le pida, ocupa entre 19,5 y 22,4 GiB de memoria de vídeo y deja unos 10 GiB libres. Con las dos trampas que se llevan una tarde si no están escritas.
 tema: medidas

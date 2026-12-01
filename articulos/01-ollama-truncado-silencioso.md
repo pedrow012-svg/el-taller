@@ -1,4 +1,5 @@
 titulo: Ollama tira media ventana de contexto cuando trunca, y no dice cuánto tiró
+titulo_seo: Ollama trunca el contexto y no dice cuánto tiró
 fecha: 2026-11-19
 resumen: Cuatro combinaciones de versión y configuración y las cuatro dan el mismo número. Medido: cuando el texto no cabe, el truncado corta a la mitad de la ventana y deja la otra mitad vacía. Con 16.384 tokens te quedas con 8.192. El recorte se lleva el PRINCIPIO del documento, y en la puerta nativa no avisa ni en la última versión.
 

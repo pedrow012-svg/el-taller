@@ -1,4 +1,5 @@
 titulo: El parche que arregla dos casos y estropea otros dos: leer el razonamiento como si fuera la respuesta
+titulo_seo: El parche que arregla dos y estropea otros dos
 fecha: 2026-11-19
 resumen: Un banco leía el campo equivocado y llamaba vacío lo que el modelo sí contestó. Al arreglarlo, dos casos mejoraron y dos empezaron a fallar por otro motivo: ahora el test lee el proceso de pensar y lo cuenta como respuesta. Con los dos registros delante, no con impresiones.
 
