@@ -67,7 +67,7 @@ Es una explicación razonable y no la retiro, pero no es lo que explica la difer
 
 ¿Por qué no lo medimos como tal? Porque para eso estaba el **gemelo**: una copia de los pesos justo antes de la etapa nuestra, el mismo modelo sin haber visto ni una línea de lo propio. La comparación honesta era **A → B**: el gemelo contra el afinado. Y no contra un modelo de fuera cuatrocientas cuarenta y cuatro veces más grande, que es una comparación que no dice nada y queda muy bien en una tabla.
 
-El gemelo se guardó. La comparación, no la hicimos: **nunca se midió en nuestro texto**. Y ya no se puede hacer, porque los pesos se perdieron y con ellos el gemelo. **Es la medida que falta, y esta vez falta para siempre.**
+El gemelo se guardó. La comparación, no la hicimos: **nunca se midió en nuestro texto**. Y ya no se puede hacer: **los dos checkpoints que hacían falta —el base de los `72.610` pasos y la etapa nuestra— no están**, y con ellos se fue la comparación. **Es la medida que falta, y esta vez falta para siempre.**
 
 ## Una veintena de corridas más, y la trampa otra vez
 
@@ -114,6 +114,6 @@ La pérdida de validación mide **cuánto se parece el texto que sale al texto q
 
 Nosotros teníamos la cifra buena —el examen— escrita desde el principio, y miramos la otra durante semanas porque la otra mejoraba. Es exactamente el mismo error que ya habíamos cometido antes en este taller con otra bandera: medir con la varita que sube en vez de con la que decide.
 
-Lo que queda de todo aquello no son los pesos. **Los pesos se perdieron**; lo que hay son las fichas: veintinueve ficheros de entre `383` y `409` bytes con los pasos, los tokens, la pérdida y los bits por carácter, y los dos tokenizadores. La ficha sobrevivió al modelo.
+Lo que queda de todo aquello no son los pesos **de las dos etapas que había que comparar**: esos se perdieron. **De las otras corridas sobreviven tres checkpoints** —`casa75m_rehecho`, `casa_es_prueba` y `casa_noche`, de unos `1,18` GB cada uno—, y **uno de ellos, `casa75m_rehecho`, es una fila de la tabla de arriba** *(`4,6899` de pérdida, `1,9918` bits por carácter, `700` pasos)*. **Pero ninguno sirve para la comparación que falta, porque el modelo base ya no está.** Lo que sí sobrevive entero es el registro: **veintinueve fichas de entre `383` y `409` bytes** con los pasos, los tokens, la pérdida y los bits por carácter, y los dos tokenizadores. **La ficha sobrevivió al modelo.**
 
 Y eso, para un taller que publica lo que mide, es la lección de verdad: **lo que no se escribe, no existe — y una cifra sin su examen es una cifra que miente con la cara seria.**
