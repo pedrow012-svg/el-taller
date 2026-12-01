@@ -105,9 +105,9 @@ PLANTILLA = """<!doctype html>
 <meta charset="utf-8">
 <meta name="google-site-verification" content="STZHGIxNZcrQlTB4OGM90fCpiz5AYfo35sD9MkqIc1Q">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>{titulo} · El Taller</title>
+<title>{titulo_seo} · El Taller</title>
 <meta name="description" content="{resumen}">
-<meta property="og:title" content="{titulo}">
+<meta property="og:title" content="{titulo_seo}">
 <meta property="og:description" content="{resumen}">
 <meta property="og:type" content="article">
 {cabeza}
@@ -217,6 +217,12 @@ def main():
             # `actualizado:` es opcional en la cabecera; si no está, manda `fecha`.
             "actualizado": max(meta.get("fecha", ""), meta.get("actualizado", "") or ""),
             "titulo": titulo,
+            # 01-12-2026 · EL <title> Y EL <h1> ERAN EL MISMO TEXTO. Medido en Search Console:
+            # de las 11 páginas, la única que Google indexó era la única con el título por
+            # debajo de 60 caracteres (54 con el sufijo « · El Taller»); las demás iban de 87
+            # a 116 y Google las tenía «rastreadas sin indexar». `titulo_seo:` es opcional:
+            # cambia SÓLO lo que ve el buscador y la pestaña; el titular del artículo no se toca.
+            "titulo_seo": meta.get("titulo_seo") or titulo,
             "resumen": meta.get("resumen", ""),
             "tema": meta.get("tema", "medidas"),
             "nombre": os.path.basename(ruta).replace(".md", ".html"),
@@ -263,6 +269,7 @@ def main():
         }
         pagina = PLANTILLA.format(
             titulo=html.escape(limpia_titulo(e["titulo"])),
+            titulo_seo=html.escape(limpia_titulo(e["titulo_seo"])),
             cabeza=cabeza(limpia_titulo(e["titulo"]), e["resumen"], e["nombre"],
                           tipo="article", fecha=e["fecha"], jsonld=jsonld),
             fecha=html.escape(e["fecha"]),
