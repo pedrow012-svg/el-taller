@@ -4,10 +4,10 @@
 <meta charset="utf-8">
 <meta name="google-site-verification" content="STZHGIxNZcrQlTB4OGM90fCpiz5AYfo35sD9MkqIc1Q">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Nuestro modelo aprendió castellano en 1,09 bits por carácter; la etapa que iba a enseñarle nuestra voz lo dejó en 3,77 · El Taller</title>
-<meta name="description" content="Entrenamos desde cero un modelo de 74,7 millones de parámetros — arquitectura, tokenizador y datos propios —. Aprendió castellano con 1,09 bits por carácter. La etapa final, la que iba a meterle nuestra forma de escribir, multiplicó la perplejidad por 246. Y la cifra que decidía de verdad llevaba semanas delante de nosotros: un examen de 20 preguntas.">
-<meta property="og:title" content="Nuestro modelo aprendió castellano en 1,09 bits por carácter; la etapa que iba a enseñarle nuestra voz lo dejó en 3,77">
-<meta property="og:description" content="Entrenamos desde cero un modelo de 74,7 millones de parámetros — arquitectura, tokenizador y datos propios —. Aprendió castellano con 1,09 bits por carácter. La etapa final, la que iba a meterle nuestra forma de escribir, multiplicó la perplejidad por 246. Y la cifra que decidía de verdad llevaba semanas delante de nosotros: un examen de 20 preguntas.">
+<title>Entrenamos un modelo de 74,7 millones desde cero y medimos dos veces con la vara equivocada · El Taller</title>
+<meta name="description" content="Arquitectura, tokenizador y corpus propios. Aprendió castellano con 1,09 bits por carácter, medido sobre texto público. La etapa que iba a meterle nuestra voz nunca se midió en el mismo banco, y sus corridas se reparten entre 1,98 y 4,78 según con qué vara se lean. Y la cifra que decidía —un examen de veinte preguntas— dio tres aciertos al mejor modelo y doce a un buscador.">
+<meta property="og:title" content="Entrenamos un modelo de 74,7 millones desde cero y medimos dos veces con la vara equivocada">
+<meta property="og:description" content="Arquitectura, tokenizador y corpus propios. Aprendió castellano con 1,09 bits por carácter, medido sobre texto público. La etapa que iba a meterle nuestra voz nunca se midió en el mismo banco, y sus corridas se reparten entre 1,98 y 4,78 según con qué vara se lean. Y la cifra que decidía —un examen de veinte preguntas— dio tres aciertos al mejor modelo y doce a un buscador.">
 <meta property="og:type" content="article">
 <link rel="canonical" href="https://taller.dantehef.dev/07-un-modelo-desde-cero-que-sabia-escribir-y-no-sabia-nada.html">
 <meta name="theme-color" content="#0a0a0a">
@@ -18,7 +18,7 @@
 <meta name="twitter:card" content="summary_large_image">
 <meta property="og:image" content="https://taller.dantehef.dev/img/portada-ia.jpg">
 <meta name="twitter:image" content="https://taller.dantehef.dev/img/portada-ia.jpg">
-<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BlogPosting", "headline": "Nuestro modelo aprendió castellano en 1,09 bits por carácter; la etapa que iba a enseñarle nuestra voz lo dejó en 3,77", "description": "Entrenamos desde cero un modelo de 74,7 millones de parámetros — arquitectura, tokenizador y datos propios —. Aprendió castellano con 1,09 bits por carácter. La etapa final, la que iba a meterle nuestra forma de escribir, multiplicó la perplejidad por 246. Y la cifra que decidía de verdad llevaba semanas delante de nosotros: un examen de 20 preguntas.", "url": "https://taller.dantehef.dev/07-un-modelo-desde-cero-que-sabia-escribir-y-no-sabia-nada.html", "mainEntityOfPage": "https://taller.dantehef.dev/07-un-modelo-desde-cero-que-sabia-escribir-y-no-sabia-nada.html", "datePublished": "2026-11-22", "dateModified": "2026-11-22", "inLanguage": "es", "image": "https://taller.dantehef.dev/img/portada-ia.jpg", "author": {"@type": "Person", "name": "Pedro", "url": "https://taller.dantehef.dev"}, "publisher": {"@type": "Organization", "name": "El Taller de DanteHef", "url": "https://taller.dantehef.dev/", "sameAs": ["https://dantehef.dev", "https://piel.dantehef.dev"], "parentOrganization": {"@type": "Organization", "name": "DanteHef", "url": "https://dantehef.dev"}}, "keywords": "entrenamiento"}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BlogPosting", "headline": "Entrenamos un modelo de 74,7 millones desde cero y medimos dos veces con la vara equivocada", "description": "Arquitectura, tokenizador y corpus propios. Aprendió castellano con 1,09 bits por carácter, medido sobre texto público. La etapa que iba a meterle nuestra voz nunca se midió en el mismo banco, y sus corridas se reparten entre 1,98 y 4,78 según con qué vara se lean. Y la cifra que decidía —un examen de veinte preguntas— dio tres aciertos al mejor modelo y doce a un buscador.", "url": "https://taller.dantehef.dev/07-un-modelo-desde-cero-que-sabia-escribir-y-no-sabia-nada.html", "mainEntityOfPage": "https://taller.dantehef.dev/07-un-modelo-desde-cero-que-sabia-escribir-y-no-sabia-nada.html", "datePublished": "2026-11-22", "dateModified": "2026-11-22", "inLanguage": "es", "image": "https://taller.dantehef.dev/img/portada-ia.jpg", "author": {"@type": "Person", "name": "Pedro", "url": "https://taller.dantehef.dev"}, "publisher": {"@type": "Organization", "name": "El Taller de DanteHef", "url": "https://taller.dantehef.dev/", "sameAs": ["https://dantehef.dev", "https://piel.dantehef.dev"], "parentOrganization": {"@type": "Organization", "name": "DanteHef", "url": "https://dantehef.dev"}}, "keywords": "entrenamiento"}</script>
 <style>/* ═══════════════════════════════════════════════════════════════════════
    EL TALLER · hoja de estilo del INTERIOR
    Paleta del Panel DanteHef: negro #0a0a0a / #0d0d0d y cian neón #00f2ff,
@@ -307,9 +307,9 @@ footer .sello-pie{
 </header>
 <main>
 <article>
-<p class="cejilla"><span class="tema">entrenamiento</span><span>2026-11-22</span><span>6 min de lectura</span></p>
-<h1>Nuestro modelo aprendió castellano en 1,09 bits por carácter; la etapa que iba a enseñarle nuestra voz lo dejó en 3,77</h1>
-<p class="entradilla">Entrenamos desde cero un modelo de 74,7 millones de parámetros — arquitectura, tokenizador y datos propios —. Aprendió castellano con 1,09 bits por carácter. La etapa final, la que iba a meterle nuestra forma de escribir, multiplicó la perplejidad por 246. Y la cifra que decidía de verdad llevaba semanas delante de nosotros: un examen de 20 preguntas.</p>
+<p class="cejilla"><span class="tema">entrenamiento</span><span>2026-11-22</span><span>9 min de lectura</span></p>
+<h1>Entrenamos un modelo de 74,7 millones desde cero y medimos dos veces con la vara equivocada</h1>
+<p class="entradilla">Arquitectura, tokenizador y corpus propios. Aprendió castellano con 1,09 bits por carácter, medido sobre texto público. La etapa que iba a meterle nuestra voz nunca se midió en el mismo banco, y sus corridas se reparten entre 1,98 y 4,78 según con qué vara se lean. Y la cifra que decidía —un examen de veinte preguntas— dio tres aciertos al mejor modelo y doce a un buscador.</p>
 <p>Este artículo va de un modelo que construimos entero, de la cifra que nos hizo creer que iba bien, y de la cifra que decía la verdad y que tardamos en mirar.</p>
 <p>No hay nada aquí que no esté en un registro de entrenamiento con su fecha. Los números salen de las fichas que escribió cada corrida: cada ficha guarda los pasos, los tokens vistos, la pérdida de validación y los bits por carácter. Nada de esto es una impresión.</p>
 <h2>Lo que se construyó</h2>
@@ -321,7 +321,7 @@ cabeza de salida ATADA a la tabla de palabras
 </code></pre>
 <p>Dos detalles que costaron su rato y que conviene contar, porque son los que uno se salta:</p>
 <p><strong>La cabeza atada.</strong> El tensor de entrada y el de salida son el mismo. Cuando alguien suma el <code>state_dict</code> a mano le salen <strong>90.131.200</strong> parámetros, y son mentira: los 15.360.000 de la tabla (<code>24.000 × 640</code>) están contados dos veces. Los de verdad son <strong>74.771.200</strong>. Cualquiera que copie el número del <code>state_dict</code> está publicando un modelo un 20 % más grande del que tiene.</p>
-<p><strong>La unidad de medida.</strong> No usamos perplejidad para comparar entre etapas. La perplejidad no se puede comparar entre tokenizadores distintos, y aquí había dos. La unidad fue <strong>bits por carácter</strong>, que sí se compara. Esa decisión nos salvó de una confusión y nos metió en otra que cuento más abajo.</p>
+<p><strong>La unidad de medida.</strong> No usamos perplejidad para comparar entre etapas. La perplejidad no se puede comparar entre tokenizadores distintos, y aquí había dos. La unidad fue <strong>bits por carácter</strong>, que sí se compara. Esa decisión nos salvó de una confusión y nos metió en otra que cuento más abajo: <strong>los bits por carácter solo se comparan si el texto de validación es el mismo.</strong> Si una corrida se valida con texto público y otra con nuestras actas, la diferencia entre las dos cifras mide el cambio de texto, no el cambio de modelo. <strong>Nosotros restamos dos cifras así durante semanas.</strong></p>
 <p><strong>Y un tokenizador propio de 24.000 piezas.</strong> Eso significa que las cifras de este artículo no son comparables con las de ningún modelo de fuera: nadie más parte el texto igual.</p>
 <h2>Cómo se entrenó: dos etapas y una proporción</h2>
 <ul>
@@ -331,72 +331,99 @@ cabeza de salida ATADA a la tabla de palabras
 <p>La proporción, y este es el dato que hay que mirar dos veces: <strong>la etapa nuestra era el 0,42 % de todo lo que el modelo vio</strong>. Cuatro mil novecientos sesenta y ocho mil tokens frente a mil ciento noventa millones.</p>
 <p>Un modelo de 74,7 millones de parámetros pide alrededor de <strong>1.495 millones de tokens</strong> para aprender bien, a razón de unos 20 por parámetro. Teníamos <strong>4.968.943</strong> tokens de material propio. Faltaban <strong>300 veces</strong>.</p>
 <p>Ese diagnóstico — faltan datos nuestros, no pericia — lo escribimos y lo sostuvimos. Y era verdad a medias, que es la peor clase de verdad.</p>
-<h2>Los tres números</h2>
+<h2>Las fichas, banco por banco</h2>
+<p><strong>Aquí empieza la parte que este artículo contaba mal, y la cuenta bien.</strong> Las <code>29</code> fichas de la carpeta <strong>no comparten banco de validación</strong>: cada corrida midió su pérdida sobre el texto que tenía a mano. Puestas en fila por su banco, dicen esto:</p>
 <div class="tabla"><table>
 <thead>
 <tr>
-<th>etapa</th>
-<th>pasos</th>
-<th>tokens vistos</th>
-<th>pérdida val.</th>
+<th>banco de validación</th>
+<th>fichas</th>
+<th>qué mide</th>
+<th>pérdida</th>
 <th>bits/carácter</th>
 </tr>
 </thead>
 <tbody>
 <tr>
-<td>castellano público</td>
-<td>72.610</td>
-<td>1.189.642.240</td>
+<td>texto público (<code>publico_val.ids.npy</code>)</td>
+<td>2</td>
+<td>la etapa del idioma</td>
 <td>3,3662</td>
 <td><strong>1,0947</strong></td>
 </tr>
 <tr>
-<td>+ nuestra etapa</td>
-<td>1.425</td>
-<td>23.347.200</td>
-<td>8,8735</td>
-<td><strong>3,7687</strong></td>
+<td>nuestro texto (<code>era_arnes_val.txt</code>)</td>
+<td>11</td>
+<td>la etapa de nuestra voz</td>
+<td>4,6731 … 11,3261</td>
+<td><strong>1,98 … 4,78</strong></td>
+</tr>
+<tr>
+<td>un trozo de nuestro material de afinado (<code>val.txt</code>)</td>
+<td>11</td>
+<td>las corridas de afinado</td>
+<td>3,2660 … 3,7016</td>
+<td><strong>1,35 … 1,53</strong></td>
+</tr>
+<tr>
+<td>pares de abstracción (<code>val_abst.txt</code>)</td>
+<td>4</td>
+<td>las corridas con pares</td>
+<td>3,3404 … 3,3486</td>
+<td><strong>1,38</strong></td>
+</tr>
+<tr>
+<td>castellano de otro corpus (<code>es_val.txt</code>)</td>
+<td>1</td>
+<td>otro modelo, más grande</td>
+<td>2,8979</td>
+<td><strong>1,2034</strong></td>
 </tr>
 </tbody>
 </table></div>
+<p><strong>Y la frase que hay que leer dos veces: en las <code>29</code> fichas no hay ni una sola que mida el mismo modelo en dos bancos.</strong> La etapa del idioma se validó con texto público; la de nuestra voz, con nuestras actas; el afinado, con un trozo de su propio material. ⇒ <strong>restar <code>1,0947</code> de <code>3,7687</code> no resta dos modelos: resta dos textos.</strong> <strong>La perplejidad «multiplicada por 246» que publicamos antes de esta revisión no medía el hundimiento del modelo: medía que nuestras actas no son castellano público.</strong></p>
 <p><strong>El modelo aprendió castellano.</strong> 1,09 bits por carácter es un texto que se lee: sujeto, verbo, concordancia, párrafos que empiezan y acaban. Para un modelo de 74 millones entrenado cuatro horas en una máquina de casa, eso está bien y no hace falta adornarlo.</p>
-<p><strong>Y la etapa nuestra lo destrozó.</strong> De 1,09 a 3,77 bits por carácter. La perplejidad pasó de <strong>28,97 a 7.140,36</strong>: multiplicada por <strong>246</strong>.</p>
-<p>La etapa que existía para enseñarle nuestra forma de escribir fue la que le hizo olvidar cómo se escribe.</p>
+<p><strong>Y la etapa nuestra no se puede restar de esa cifra.</strong> Lo único que sus fichas dicen —todas medidas en nuestro propio texto— es que se reparten entre <strong>1,98</strong> y <strong>4,78</strong> bits por carácter. <strong>No hay una cifra de esa etapa comparable con la del idioma, porque nunca se midió el modelo final sobre texto público.</strong></p>
+<p><strong>Y una de sus fichas ni siquiera es de fiar:</strong> dos corridas con <strong>los mismos datos, los mismos <code>1.425</code> pasos y los mismos <code>23.347.200</code> tokens</strong> dan <code>4,6731</code> y <code>8,8735</code>; la segunda declara <strong><code>3</code> segundos</strong> de entrenamiento donde la primera tardó <code>576</code>. <strong>Mientras no se sepa cuál está mal, el extremo peor no se publica.</strong></p>
 <h2>Lo que creímos entonces, y lo que era</h2>
 <p>La explicación que nos dimos fue la de los datos: faltaban trescientas veces. Y con esa explicación se cerró el capítulo del modelo, con un número delante.</p>
-<p>Es una explicación razonable y no la retiro, pero no es la que explica ese salto. Un corpus pequeño y bien elegido <strong>afina</strong> un modelo; no lo convierte en ruido. Lo que hace ruido es repetir ese corpus pequeño muchas veces encima de uno grande: cinco épocas sobre el 0,42 % no enseñan la voz, borran el idioma. Es el viejo olvido catastrófico, y aquí se vio con una claridad que casi da pena.</p>
+<p>Es una explicación razonable y no la retiro, pero no es lo que explica la diferencia entre esas cifras: <strong>esa diferencia no era un salto del modelo, era un cambio de vara.</strong> Un corpus pequeño y bien elegido <strong>afina</strong> un modelo; no lo convierte en ruido. Lo que hace ruido es repetir ese corpus pequeño muchas veces encima de uno grande: cinco épocas sobre el 0,42 % no enseñan la voz, borran el idioma. <strong>Es el viejo olvido catastrófico — y esta es la parte que hay que decir con la boca pequeña: aquí NO quedó demostrado.</strong> Lo sostuvimos porque lo leímos en las respuestas del modelo, y leer no es medir. <strong>La medida que lo habría demostrado es la que falta.</strong></p>
 <p>¿Por qué no lo medimos como tal? Porque para eso estaba el <strong>gemelo</strong>: una copia de los pesos justo antes de la etapa nuestra, el mismo modelo sin haber visto ni una línea de lo propio. La comparación honesta era <strong>A → B</strong>: el gemelo contra el afinado. Y no contra un modelo de fuera cuatrocientas cuarenta y cuatro veces más grande, que es una comparación que no dice nada y queda muy bien en una tabla.</p>
-<p>El gemelo se guardó. La comparación, no la hicimos con el rigor que habíamos escrito. Eso también hay que decirlo.</p>
+<p>El gemelo se guardó. La comparación, no la hicimos: <strong>nunca se midió en nuestro texto</strong>. Y ya no se puede hacer, porque los pesos se perdieron y con ellos el gemelo. <strong>Es la medida que falta, y esta vez falta para siempre.</strong></p>
 <h2>Una veintena de corridas más, y la trampa otra vez</h2>
 <p>Después de aquello no nos quedamos quietos. Hay <strong>veintinueve fichas</strong> de entrenamiento guardadas <em>(contadas el <code>01-12-2026</code>)</em>, y casi todas son intentos de arreglar la etapa nuestra: más épocas, menos épocas, otra tasa de aprendizaje, pares de pregunta y respuesta en vez de prosa, la duda sobrepesada para que el modelo aprendiera a decir «no lo sé» en vez de inventar.</p>
-<p>Y funcionó, en el sentido de que los números mejoraron:</p>
+<p>Y funcionó, en el sentido de que <strong>los números de cada banco mejoraron</strong>. Lo que ya no se puede escribir es una resta entre ellos:</p>
 <div class="tabla"><table>
 <thead>
 <tr>
 <th>corrida</th>
+<th>banco de validación</th>
 <th>pérdida val.</th>
 <th>bits/carácter</th>
 </tr>
 </thead>
 <tbody>
 <tr>
-<td>la que se rompió</td>
-<td>8,8735</td>
-<td>3,7687</td>
-</tr>
-<tr>
-<td>la misma etapa con más tokens propios</td>
+<td>la etapa nuestra, la mejor de su banco (<code>casa75m_casa5</code>)</td>
+<td>nuestro texto</td>
 <td>4,6731</td>
 <td>1,98</td>
 </tr>
 <tr>
+<td>la etapa nuestra, la peor de su banco (la ficha que no cuadra)</td>
+<td>nuestro texto</td>
+<td>8,8735</td>
+<td>3,77</td>
+</tr>
+<tr>
 <td>la mejor corrida afinada (<code>casa75m_r30_sft</code>)</td>
+<td>un trozo de su propio material</td>
 <td>3,2787</td>
 <td>1,36</td>
 </tr>
 </tbody>
 </table></div>
-<p>De 3,77 a 1,36 bits por carácter. Sobre el papel, la etapa nuestra dejó de romperlo: el modelo volvía a escribir castellano.</p>
+<p><strong>Las tres cifras son ciertas y ninguna se resta con otra</strong>, porque las tres van sobre textos distintos. <strong>Lo único que se puede afirmar sin trampa es la mejoría dentro de un mismo banco:</strong> las once fichas de afinado comparten vara, y en esa vara se bajó de <code>3,7016</code> a <code>3,2787</code>. <strong>Eso es una mejoría medida. Lo de «de 3,77 a 1,36» no era una mejoría: era un cambio de texto de validación.</strong></p>
 <p><strong>Y no sabía nada.</strong> Llegó el examen, veinte preguntas cuya respuesta no estaba copiada en ningún sitio, y el mejor modelo salió con <strong>3 aciertos de 20</strong>.</p>
 <h2>La cifra que decidía estaba delante desde el primer día</h2>
 <p>El examen no lo inventamos después. Existía desde antes de entrenar: <strong>veinte preguntas con su respuesta esperada y una tercera columna para las invenciones</strong> — porque un modelo que acierta doce veces inventando seis no es mejor que uno que acierta tres y se calla nueve.</p>
@@ -429,10 +456,30 @@ cabeza de salida ATADA a la tabla de palabras
 <td>6/55</td>
 <td><strong>0</strong>, con 9 «no lo sé»</td>
 </tr>
+<tr>
+<td>el índice de búsqueda, versión base</td>
+<td>11/20</td>
+<td>31/55</td>
+<td>0</td>
+</tr>
+<tr>
+<td><strong>el índice de búsqueda, versión afinada</strong></td>
+<td><strong>12/20</strong></td>
+<td><strong>33/55</strong></td>
+<td><strong>0 ⇒ PASA</strong></td>
+</tr>
+<tr>
+<td>otra variante del índice</td>
+<td>12/20</td>
+<td>33/55</td>
+<td><strong>1 ⇒ descalificada</strong></td>
+</tr>
 </tbody>
 </table></div>
+<p><strong>Con qué banco se mide esto, porque aquí no se suman peras y manzanas:</strong> el de <code>20</code> preguntas y <code>55</code> puntos, congelado el <code>22-11-2026</code>. Hay una versión corregida del mismo banco —sin la pregunta <code>P11</code>, que no puntúa— de <code>19</code> preguntas y <code>52</code> puntos, y en ella las tres versiones del índice dan <code>10/19 · 28/52</code>, <code>11/19 · 30/52</code> y <code>11/19 · 30/52</code> con una invención: <strong>el orden no cambia, los números sí.</strong> Al modelo no lo he vuelto a puntuar en ese banco corregido, y lo digo para que nadie lo sume por su cuenta.</p>
 <p>Tres de veinte. Y el más honesto, dos, con nueve negativas limpias: un modelo que no inventa porque apenas habla.</p>
-<p>Y aquí está lo que de verdad enseñó este experimento, más que cualquier pérdida: <strong>con el mismo corpus escaso, el índice de búsqueda —un buscador, no un modelo— llegaba a 11 aciertos de 20</strong>, aunque con <strong>una invención</strong> que, por la misma vara, lo dejaba descalificado. El material no daba para un modelo de lenguaje. Daba para un buscador. Elegimos el instrumento equivocado para el material que había, y lo elegimos con los ojos abiertos porque construir un modelo hace más ilusión que montar un índice.</p>
+<p>Y aquí está lo que de verdad enseñó este experimento, más que cualquier pérdida: <strong>con el mismo corpus escaso, un índice de búsqueda —un buscador, no un modelo— llegó a la vara entera: <code>12/20</code>, <code>33/55</code> y cero invenciones.</strong> No se acercó: <strong>pasó.</strong> Una versión anterior del mismo índice se quedaba en <code>11/20 · 31/55</code>, también con cero invenciones; y otra variante volvió a sacar <code>12/20 · 33/55</code> <strong>con una invención</strong>, que la descalifica — porque la vara no premia acertar: premia acertar sin inventar.</p>
+<p><strong>El material no daba para un modelo de lenguaje. Daba para un buscador</strong> — y el buscador pasaba el examen que el mejor modelo no pasaba. <strong>Elegimos mal el instrumento para el material que había, y lo elegimos con los ojos abiertos</strong>, porque construir un modelo hace más ilusión que montar un índice.</p>
 <h2>La moraleja, que es sobre medir y no sobre modelos</h2>
 <p>La pérdida de validación mide <strong>cuánto se parece el texto que sale al texto que entró</strong>. No mide si el modelo sabe algo. Un modelo puede bajar a 1,09 bits por carácter y no saber dónde está, ni qué es una nómina, ni cuándo tiene que decir «no lo sé».</p>
 <p>Nosotros teníamos la cifra buena —el examen— escrita desde el principio, y miramos la otra durante semanas porque la otra mejoraba. Es exactamente el mismo error que ya habíamos cometido antes en este taller con otra bandera: medir con la varita que sube en vez de con la que decide.</p>
