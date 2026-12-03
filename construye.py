@@ -6,6 +6,7 @@ Uso:  python3 construye.py
 """
 import html
 import os
+from urllib.parse import quote as _quote
 import glob
 import re
 import markdown
@@ -93,9 +94,10 @@ qué máquina era, o qué crees que medimos mal. Si la pregunta tiene respuesta 
 <div class="burbuja yo">¿Y si quiero que se repita una prueba con otro modelo?</div>
 <div class="burbuja ellos">Se pide y se prueba, si la máquina está libre. Lo que no se hace es prometer un número antes de medirlo.</div>
 </div>
-<p style="margin:1.4rem 0"><a class="boton" style="display:inline-block;padding:.7rem 1.3rem;border:2px solid currentColor;border-radius:.4rem;text-decoration:none;font-weight:700" href="https://github.com/pedrow012-svg/el-taller/issues">Dejar la pregunta en el registro público del taller</a></p>
-<p class="nota">Aquí no hay servidor ni cuentas, y no hay correo detrás: la pregunta se deja en el registro
-público del taller, a la vista de todos, y se contesta ahí mismo. Por eso no se finge una conversación en vivo.</p>
+<p style="margin:1.4rem 0"><a class="boton" style="display:inline-block;padding:.7rem 1.3rem;border:2px solid currentColor;border-radius:.4rem;text-decoration:none;font-weight:700" href="https://github.com/pedrow012-svg/el-taller/discussions">Preguntar en el registro público del taller</a></p>
+<p class="nota">Aquí no hay servidor ni cuentas: la pregunta se deja en el <strong>registro público</strong>
+del taller (GitHub Discussions), a la vista de todos, y se contesta ahí mismo con su fecha. Lo que se aprende
+en el hilo, si vale, acaba además en el artículo. Los <em>issues</em> se quedan para los fallos concretos.</p>
 </section>"""
 
 
@@ -123,6 +125,11 @@ PLANTILLA = """<!doctype html>
 <p class="entradilla">{resumen}</p>
 {cuerpo}
 </article>
+<p class="nota" style="margin:1.6rem 0;padding:1rem 1.1rem;border-left:3px solid currentColor">
+¿Un fallo en las cifras, o algo que añadir? Se discute en el <strong>registro público del taller</strong>:
+el hilo queda escrito, con su fecha, pegado a este artículo — y se puede leer sin cuenta.
+<a href="https://github.com/pedrow012-svg/el-taller/discussions/new?category=general&amp;title={titulo_url}">Abrir el hilo de este artículo</a></p>
+
 {vecinos}
 {pie}
 </main>
@@ -272,6 +279,7 @@ def main():
         pagina = PLANTILLA.format(
             titulo=html.escape(limpia_titulo(e["titulo"])),
             titulo_seo=html.escape(limpia_titulo(e["titulo_seo"])),
+            titulo_url=_quote(limpia_titulo(e["titulo_seo"]), safe=""),
             cabeza=cabeza(limpia_titulo(e["titulo"]), e["resumen"], e["nombre"],
                           tipo="article", fecha=e["fecha"], jsonld=jsonld),
             fecha=html.escape(e["fecha"]),
