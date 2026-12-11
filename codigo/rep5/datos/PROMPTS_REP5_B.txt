@@ -1,0 +1,28 @@
+# VARA COMÚN DE HABLA — SEGUNDA BATERÍA: los 12 arranques `B` de `rep5`
+# Creada por 🎭 Orfeo el 11-12-2026, por orden de 👑 Pedro:
+#   «acaba las pruebas y miramos si publicamos los resultados, da igual cuáles sean».
+#
+# POR QUÉ EXISTE: la batería `A` (`PROMPTS_REP5.txt`) tiene 12 arranques, y con 12 no se
+# ordena fino — la propia vara de 🎭 pedía `>= 20` arranques para decir «no se cae» y
+# `>= 48` para ordenar. `A + B` = 24 arranques, que es el primer escalón honesto.
+#
+# 🔴 LAS REGLAS, QUE NO SE MUEVEN:
+#   1. Estos 12 se escribieron SIN ver qué modelo falla en cada uno: son arranques
+#      literarios corrientes, elegidos antes de medir nada con ellos.
+#   2. Se usan con TODOS los modelos, en el mismo orden, greedy, 130 palabras.
+#   3. `B` NO se mezcla con `A` al azar: se reportan las dos por separado y el total,
+#      para que se vea si la conclusión depende de la batería.
+#
+# Condiciones fijas: greedy (T=0), 130 palabras, mismo tokenizador, mismo instrumento.
+El viejo marinero encendió la lámpara y
+A la salida del mercadillo, alguien le
+Llevaba tres días sin dormir cuando
+La carta llegó con el sello roto y
+El niño contó las monedas otra vez y
+Del otro lado de la tapia se oía
+Mi hermano dejó la caja sobre la mesa y
+En el pueblo no había médico desde
+El autobús paró en mitad del camino y
+La casa olía a leña y a
+Cuando el capataz llamó al ganado, el
+Nadie supo quién había dejado la puerta

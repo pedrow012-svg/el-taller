@@ -1,0 +1,278 @@
+{
+ "modo": "greedy",
+ "palabras": 130,
+ "tandas": 1,
+ "bateria": "PROMPTS_REP5_B.txt",
+ "modelos": {
+  "casa_noche.pt": {
+   "tandas": [
+    {
+     "tanda": 0,
+     "semilla": 1000,
+     "valores": [
+      15,
+      16,
+      11,
+      16,
+      18,
+      16,
+      22,
+      4,
+      7,
+      42,
+      5,
+      11
+     ],
+     "resumen": {
+      "mediana": 15.5,
+      "media": 15.2,
+      "min": 4,
+      "max": 42,
+      "n40": 1,
+      "n80": 0
+     }
+    }
+   ],
+   "deriva": {
+    "medianas": [
+     15.5
+    ],
+    "rango_mediana": 0.0,
+    "n80": [
+     0
+    ],
+    "rango_n80": 0,
+    "medias": [
+     15.2
+    ],
+    "rango_media": 0.0,
+    "identicas_todas_las_tandas": true
+   }
+  },
+  "prueba_justa_a_d640.pt": {
+   "tandas": [
+    {
+     "tanda": 0,
+     "semilla": 1000,
+     "valores": [
+      24,
+      16,
+      35,
+      15,
+      17,
+      11,
+      19,
+      9,
+      20,
+      13,
+      52,
+      120
+     ],
+     "resumen": {
+      "mediana": 18.0,
+      "media": 29.2,
+      "min": 9,
+      "max": 120,
+      "n40": 2,
+      "n80": 1
+     }
+    }
+   ],
+   "deriva": {
+    "medianas": [
+     18.0
+    ],
+    "rango_mediana": 0.0,
+    "n80": [
+     1
+    ],
+    "rango_n80": 0,
+    "medias": [
+     29.2
+    ],
+    "rango_media": 0.0,
+    "identicas_todas_las_tandas": true
+   }
+  },
+  "d768_mitad_110k.pt": {
+   "tandas": [
+    {
+     "tanda": 0,
+     "semilla": 1000,
+     "valores": [
+      22,
+      25,
+      6,
+      26,
+      8,
+      85,
+      24,
+      8,
+      10,
+      6,
+      14,
+      12
+     ],
+     "resumen": {
+      "mediana": 13.0,
+      "media": 20.5,
+      "min": 6,
+      "max": 85,
+      "n40": 1,
+      "n80": 1
+     }
+    }
+   ],
+   "deriva": {
+    "medianas": [
+     13.0
+    ],
+    "rango_mediana": 0.0,
+    "n80": [
+     1
+    ],
+    "rango_n80": 0,
+    "medias": [
+     20.5
+    ],
+    "rango_media": 0.0,
+    "identicas_todas_las_tandas": true
+   }
+  },
+  "noche_grande.pt": {
+   "tandas": [
+    {
+     "tanda": 0,
+     "semilla": 1000,
+     "valores": [
+      90,
+      42,
+      5,
+      17,
+      32,
+      86,
+      24,
+      7,
+      30,
+      86,
+      19,
+      6
+     ],
+     "resumen": {
+      "mediana": 27.0,
+      "media": 37,
+      "min": 5,
+      "max": 90,
+      "n40": 4,
+      "n80": 3
+     }
+    }
+   ],
+   "deriva": {
+    "medianas": [
+     27.0
+    ],
+    "rango_mediana": 0.0,
+    "n80": [
+     3
+    ],
+    "rango_n80": 0,
+    "medias": [
+     37
+    ],
+    "rango_media": 0,
+    "identicas_todas_las_tandas": true
+   }
+  },
+  "d768_aula_1512.pt": {
+   "tandas": [
+    {
+     "tanda": 0,
+     "semilla": 1000,
+     "valores": [
+      20,
+      8,
+      23,
+      16,
+      30,
+      10,
+      23,
+      4,
+      14,
+      25,
+      15,
+      24
+     ],
+     "resumen": {
+      "mediana": 18.0,
+      "media": 17.7,
+      "min": 4,
+      "max": 30,
+      "n40": 0,
+      "n80": 0
+     }
+    }
+   ],
+   "deriva": {
+    "medianas": [
+     18.0
+    ],
+    "rango_mediana": 0.0,
+    "n80": [
+     0
+    ],
+    "rango_n80": 0,
+    "medias": [
+     17.7
+    ],
+    "rango_media": 0.0,
+    "identicas_todas_las_tandas": true
+   }
+  },
+  "casa_d1024.pt": {
+   "tandas": [
+    {
+     "tanda": 0,
+     "semilla": 1000,
+     "valores": [
+      18,
+      114,
+      115,
+      4,
+      108,
+      11,
+      115,
+      39,
+      5,
+      111,
+      10,
+      36
+     ],
+     "resumen": {
+      "mediana": 37.5,
+      "media": 57.2,
+      "min": 4,
+      "max": 115,
+      "n40": 5,
+      "n80": 5
+     }
+    }
+   ],
+   "deriva": {
+    "medianas": [
+     37.5
+    ],
+    "rango_mediana": 0.0,
+    "n80": [
+     5
+    ],
+    "rango_n80": 0,
+    "medias": [
+     57.2
+    ],
+    "rango_media": 0.0,
+    "identicas_todas_las_tandas": true
+   }
+  }
+ }
+}

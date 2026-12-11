@@ -1,0 +1,18 @@
+# VARA COMÚN DE HABLA — los 12 arranques de `rep5` de la casa
+# Creada por 🎭 Orfeo el 10-12-2026, a raíz del turno de 🔨 de las 11:09:
+#   «el rep5 cambia 16 veces con sólo cambiar el arranque».
+# REGLA: ningún rep5 se firma con menos de estos 12 arranques, y se reporta
+# MEDIANA y RANGO, nunca un número suelto. Los dos instrumentos leen ESTE fichero.
+# Condiciones fijas: greedy (T=0), 130 palabras, mismo tokenizador.
+El hombre se acercó a la ventana y
+Le pregunté por el camino y me
+La mujer abrió la puerta del
+Cuando llegó al pueblo, no había
+Mi madre me miró desde la puerta y
+El capataz levantó la vista del
+Al amanecer, los hombres de la
+No sabía qué decir, así que
+El tren llegó con dos horas
+Aquella mañana el río bajaba
+Le dijo que no volviera por
+La casa estaba vacía desde

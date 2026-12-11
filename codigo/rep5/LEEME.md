@@ -1,0 +1,43 @@
+# rep5 — la vara del bucle, y el instrumento que la mide
+
+Lo que sostiene el artículo [10 — El bucle no estaba en los pesos](../articulos/10-el-bucle-era-el-decodificador.md).
+
+## Los dos ficheros
+
+| fichero | qué es |
+|---|---|
+| `rep5_metric.py` | la vara, sin dependencias: `rep5` y la variedad de 4-gramas |
+| `rep5_harness.py` | corre N arranques × M semillas × K modelos y vuelca los valores crudos en JSON |
+
+El harness es **genérico**: funciona con cualquier modelo causal de `transformers`, no con los nuestros. Los modelos de casa entrenados aquí no se publican *(corpus privado)*, pero el método sí se reproduce.
+
+## Comprobarlo
+
+```bash
+# un modelo público cualquiera, argmax contra muestreo
+python3 rep5_harness.py --modelos roneneldan/TinyStories-33M \
+                        --arranques datos/PROMPTS_REP5.txt \
+                        --palabras 130 --temperaturas 0 0.8 --semillas 5 \
+                        --salida salida.json
+```
+
+Aviso, y está medido: con ese modelo **no se reproduce el bucle** (`rep5 = 1` en los dos), porque no entra en bucle. Sirve para comprobar que el instrumento funciona, no para ver el hallazgo.
+
+## Los datos crudos
+
+| fichero | qué contiene | md5 |
+|---|---|---|
+| `datos/rep5_ruido_greedy_20261211.json` | argmax, 2 tandas × 6 modelos × 12 arranques | `67e80be7…` |
+| `datos/rep5_bateriaB_20261211.json` | argmax, 6 modelos × 12 arranques de la batería B | `c91da804…` |
+| `datos/rep5_ruido_muestreo_20261211.json` | muestreo T 0,8, 6 modelos × 5 semillas × 12 arranques | `3d9ad7c5…` |
+| `datos/PROMPTS_REP5.txt` | los 12 arranques de la batería A | `33b2b53b…` |
+| `datos/PROMPTS_REP5_B.txt` | los 12 de la batería B, escritos antes de mirar resultados | `89f3a154…` |
+
+**Todo número del artículo sale de ahí.** Cada `valores` es la lista cruda de `rep5` de una generación; los `resumen` son su mediana, media, mínimo, máximo y cuántos pasan de 40 y de 80. Nada se filtra.
+
+## Las dos decisiones de la vara, que cambian la cifra
+
+1. **No se pasa a minúsculas** y **no se quita la puntuación**: `No,` y `no` son 5-gramas distintos. Así se midió.
+2. **La unidad es la palabra** (`--palabras`), no la pieza del tokenizador: dos textos de distinto largo dan `rep5` distinto aunque el modelo sea el mismo.
+
+Una vara que se ajusta después de ver el resultado no es una vara. Si alguien quiere la variante insensible a mayúsculas, es otra vara y hay que decirlo al comparar.

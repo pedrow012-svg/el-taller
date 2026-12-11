@@ -1,0 +1,974 @@
+{
+ "modo": "muestreo",
+ "palabras": 130,
+ "tandas": 5,
+ "bateria": "PROMPTS_REP5.txt",
+ "modelos": {
+  "casa_noche.pt": {
+   "tandas": [
+    {
+     "tanda": 0,
+     "semilla": 1000,
+     "valores": [
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      2,
+      3,
+      2
+     ],
+     "resumen": {
+      "mediana": 1.0,
+      "media": 1.3,
+      "min": 1,
+      "max": 3,
+      "n40": 0,
+      "n80": 0
+     }
+    },
+    {
+     "tanda": 1,
+     "semilla": 1001,
+     "valores": [
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      2,
+      3,
+      1,
+      2,
+      2,
+      1
+     ],
+     "resumen": {
+      "mediana": 1.0,
+      "media": 1.4,
+      "min": 1,
+      "max": 3,
+      "n40": 0,
+      "n80": 0
+     }
+    },
+    {
+     "tanda": 2,
+     "semilla": 1002,
+     "valores": [
+      2,
+      1,
+      1,
+      2,
+      2,
+      1,
+      1,
+      1,
+      1,
+      1,
+      2,
+      1
+     ],
+     "resumen": {
+      "mediana": 1.0,
+      "media": 1.3,
+      "min": 1,
+      "max": 2,
+      "n40": 0,
+      "n80": 0
+     }
+    },
+    {
+     "tanda": 3,
+     "semilla": 1003,
+     "valores": [
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      2,
+      1,
+      1,
+      1
+     ],
+     "resumen": {
+      "mediana": 1.0,
+      "media": 1.1,
+      "min": 1,
+      "max": 2,
+      "n40": 0,
+      "n80": 0
+     }
+    },
+    {
+     "tanda": 4,
+     "semilla": 1004,
+     "valores": [
+      1,
+      1,
+      1,
+      1,
+      1,
+      3,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1
+     ],
+     "resumen": {
+      "mediana": 1.0,
+      "media": 1.2,
+      "min": 1,
+      "max": 3,
+      "n40": 0,
+      "n80": 0
+     }
+    }
+   ],
+   "deriva": {
+    "medianas": [
+     1.0,
+     1.0,
+     1.0,
+     1.0,
+     1.0
+    ],
+    "rango_mediana": 0.0,
+    "n80": [
+     0,
+     0,
+     0,
+     0,
+     0
+    ],
+    "rango_n80": 0,
+    "medias": [
+     1.3,
+     1.4,
+     1.3,
+     1.1,
+     1.2
+    ],
+    "rango_media": 0.3,
+    "identicas_todas_las_tandas": false
+   }
+  },
+  "prueba_justa_a_d640.pt": {
+   "tandas": [
+    {
+     "tanda": 0,
+     "semilla": 1000,
+     "valores": [
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      2,
+      2,
+      1,
+      1,
+      1,
+      1
+     ],
+     "resumen": {
+      "mediana": 1.0,
+      "media": 1.2,
+      "min": 1,
+      "max": 2,
+      "n40": 0,
+      "n80": 0
+     }
+    },
+    {
+     "tanda": 1,
+     "semilla": 1001,
+     "valores": [
+      19,
+      1,
+      1,
+      1,
+      4,
+      51,
+      2,
+      2,
+      1,
+      1,
+      1,
+      1
+     ],
+     "resumen": {
+      "mediana": 1.0,
+      "media": 7.1,
+      "min": 1,
+      "max": 51,
+      "n40": 1,
+      "n80": 0
+     }
+    },
+    {
+     "tanda": 2,
+     "semilla": 1002,
+     "valores": [
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      2,
+      1,
+      2,
+      1,
+      1,
+      1
+     ],
+     "resumen": {
+      "mediana": 1.0,
+      "media": 1.2,
+      "min": 1,
+      "max": 2,
+      "n40": 0,
+      "n80": 0
+     }
+    },
+    {
+     "tanda": 3,
+     "semilla": 1003,
+     "valores": [
+      11,
+      1,
+      5,
+      1,
+      1,
+      2,
+      2,
+      1,
+      1,
+      1,
+      1,
+      1
+     ],
+     "resumen": {
+      "mediana": 1.0,
+      "media": 2.3,
+      "min": 1,
+      "max": 11,
+      "n40": 0,
+      "n80": 0
+     }
+    },
+    {
+     "tanda": 4,
+     "semilla": 1004,
+     "valores": [
+      2,
+      2,
+      1,
+      2,
+      2,
+      1,
+      1,
+      1,
+      3,
+      1,
+      1,
+      1
+     ],
+     "resumen": {
+      "mediana": 1.0,
+      "media": 1.5,
+      "min": 1,
+      "max": 3,
+      "n40": 0,
+      "n80": 0
+     }
+    }
+   ],
+   "deriva": {
+    "medianas": [
+     1.0,
+     1.0,
+     1.0,
+     1.0,
+     1.0
+    ],
+    "rango_mediana": 0.0,
+    "n80": [
+     0,
+     0,
+     0,
+     0,
+     0
+    ],
+    "rango_n80": 0,
+    "medias": [
+     1.2,
+     7.1,
+     1.2,
+     2.3,
+     1.5
+    ],
+    "rango_media": 5.9,
+    "identicas_todas_las_tandas": false
+   }
+  },
+  "d768_mitad_110k.pt": {
+   "tandas": [
+    {
+     "tanda": 0,
+     "semilla": 1000,
+     "valores": [
+      1,
+      11,
+      1,
+      2,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      4
+     ],
+     "resumen": {
+      "mediana": 1.0,
+      "media": 2.2,
+      "min": 1,
+      "max": 11,
+      "n40": 0,
+      "n80": 0
+     }
+    },
+    {
+     "tanda": 1,
+     "semilla": 1001,
+     "valores": [
+      1,
+      2,
+      1,
+      3,
+      1,
+      1,
+      1,
+      1,
+      2,
+      1,
+      1,
+      1
+     ],
+     "resumen": {
+      "mediana": 1.0,
+      "media": 1.3,
+      "min": 1,
+      "max": 3,
+      "n40": 0,
+      "n80": 0
+     }
+    },
+    {
+     "tanda": 2,
+     "semilla": 1002,
+     "valores": [
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      2,
+      1
+     ],
+     "resumen": {
+      "mediana": 1.0,
+      "media": 1.1,
+      "min": 1,
+      "max": 2,
+      "n40": 0,
+      "n80": 0
+     }
+    },
+    {
+     "tanda": 3,
+     "semilla": 1003,
+     "valores": [
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      3,
+      1,
+      2,
+      1,
+      1,
+      1
+     ],
+     "resumen": {
+      "mediana": 1.0,
+      "media": 1.2,
+      "min": 1,
+      "max": 3,
+      "n40": 0,
+      "n80": 0
+     }
+    },
+    {
+     "tanda": 4,
+     "semilla": 1004,
+     "valores": [
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      2,
+      2,
+      1,
+      1,
+      2
+     ],
+     "resumen": {
+      "mediana": 1.0,
+      "media": 1.2,
+      "min": 1,
+      "max": 2,
+      "n40": 0,
+      "n80": 0
+     }
+    }
+   ],
+   "deriva": {
+    "medianas": [
+     1.0,
+     1.0,
+     1.0,
+     1.0,
+     1.0
+    ],
+    "rango_mediana": 0.0,
+    "n80": [
+     0,
+     0,
+     0,
+     0,
+     0
+    ],
+    "rango_n80": 0,
+    "medias": [
+     2.2,
+     1.3,
+     1.1,
+     1.2,
+     1.2
+    ],
+    "rango_media": 1.1,
+    "identicas_todas_las_tandas": false
+   }
+  },
+  "noche_grande.pt": {
+   "tandas": [
+    {
+     "tanda": 0,
+     "semilla": 1000,
+     "valores": [
+      1,
+      2,
+      1,
+      1,
+      1,
+      3,
+      1,
+      1,
+      1,
+      1,
+      1,
+      3
+     ],
+     "resumen": {
+      "mediana": 1.0,
+      "media": 1.4,
+      "min": 1,
+      "max": 3,
+      "n40": 0,
+      "n80": 0
+     }
+    },
+    {
+     "tanda": 1,
+     "semilla": 1001,
+     "valores": [
+      1,
+      1,
+      1,
+      2,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1
+     ],
+     "resumen": {
+      "mediana": 1.0,
+      "media": 1.1,
+      "min": 1,
+      "max": 2,
+      "n40": 0,
+      "n80": 0
+     }
+    },
+    {
+     "tanda": 2,
+     "semilla": 1002,
+     "valores": [
+      1,
+      1,
+      1,
+      1,
+      1,
+      47,
+      1,
+      1,
+      2,
+      3,
+      1,
+      3
+     ],
+     "resumen": {
+      "mediana": 1.0,
+      "media": 5.2,
+      "min": 1,
+      "max": 47,
+      "n40": 1,
+      "n80": 0
+     }
+    },
+    {
+     "tanda": 3,
+     "semilla": 1003,
+     "valores": [
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      2,
+      1
+     ],
+     "resumen": {
+      "mediana": 1.0,
+      "media": 1.1,
+      "min": 1,
+      "max": 2,
+      "n40": 0,
+      "n80": 0
+     }
+    },
+    {
+     "tanda": 4,
+     "semilla": 1004,
+     "valores": [
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      2,
+      1,
+      1,
+      1,
+      1
+     ],
+     "resumen": {
+      "mediana": 1.0,
+      "media": 1.1,
+      "min": 1,
+      "max": 2,
+      "n40": 0,
+      "n80": 0
+     }
+    }
+   ],
+   "deriva": {
+    "medianas": [
+     1.0,
+     1.0,
+     1.0,
+     1.0,
+     1.0
+    ],
+    "rango_mediana": 0.0,
+    "n80": [
+     0,
+     0,
+     0,
+     0,
+     0
+    ],
+    "rango_n80": 0,
+    "medias": [
+     1.4,
+     1.1,
+     5.2,
+     1.1,
+     1.1
+    ],
+    "rango_media": 4.1,
+    "identicas_todas_las_tandas": false
+   }
+  },
+  "d768_aula_1512.pt": {
+   "tandas": [
+    {
+     "tanda": 0,
+     "semilla": 1000,
+     "valores": [
+      7,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      2,
+      2,
+      1,
+      1,
+      1
+     ],
+     "resumen": {
+      "mediana": 1.0,
+      "media": 1.7,
+      "min": 1,
+      "max": 7,
+      "n40": 0,
+      "n80": 0
+     }
+    },
+    {
+     "tanda": 1,
+     "semilla": 1001,
+     "valores": [
+      2,
+      3,
+      1,
+      1,
+      2,
+      1,
+      1,
+      1,
+      2,
+      2,
+      15,
+      2
+     ],
+     "resumen": {
+      "mediana": 2.0,
+      "media": 2.8,
+      "min": 1,
+      "max": 15,
+      "n40": 0,
+      "n80": 0
+     }
+    },
+    {
+     "tanda": 2,
+     "semilla": 1002,
+     "valores": [
+      2,
+      1,
+      1,
+      1,
+      1,
+      1,
+      2,
+      1,
+      1,
+      1,
+      1,
+      1
+     ],
+     "resumen": {
+      "mediana": 1.0,
+      "media": 1.2,
+      "min": 1,
+      "max": 2,
+      "n40": 0,
+      "n80": 0
+     }
+    },
+    {
+     "tanda": 3,
+     "semilla": 1003,
+     "valores": [
+      19,
+      1,
+      2,
+      1,
+      1,
+      1,
+      3,
+      2,
+      2,
+      1,
+      1,
+      1
+     ],
+     "resumen": {
+      "mediana": 1.0,
+      "media": 2.9,
+      "min": 1,
+      "max": 19,
+      "n40": 0,
+      "n80": 0
+     }
+    },
+    {
+     "tanda": 4,
+     "semilla": 1004,
+     "valores": [
+      1,
+      1,
+      1,
+      3,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1
+     ],
+     "resumen": {
+      "mediana": 1.0,
+      "media": 1.2,
+      "min": 1,
+      "max": 3,
+      "n40": 0,
+      "n80": 0
+     }
+    }
+   ],
+   "deriva": {
+    "medianas": [
+     1.0,
+     2.0,
+     1.0,
+     1.0,
+     1.0
+    ],
+    "rango_mediana": 1.0,
+    "n80": [
+     0,
+     0,
+     0,
+     0,
+     0
+    ],
+    "rango_n80": 0,
+    "medias": [
+     1.7,
+     2.8,
+     1.2,
+     2.9,
+     1.2
+    ],
+    "rango_media": 1.7,
+    "identicas_todas_las_tandas": false
+   }
+  },
+  "casa_d1024.pt": {
+   "tandas": [
+    {
+     "tanda": 0,
+     "semilla": 1000,
+     "valores": [
+      1,
+      1,
+      1,
+      2,
+      1,
+      1,
+      1,
+      2,
+      2,
+      1,
+      2,
+      1
+     ],
+     "resumen": {
+      "mediana": 1.0,
+      "media": 1.3,
+      "min": 1,
+      "max": 2,
+      "n40": 0,
+      "n80": 0
+     }
+    },
+    {
+     "tanda": 1,
+     "semilla": 1001,
+     "valores": [
+      1,
+      3,
+      1,
+      1,
+      1,
+      2,
+      2,
+      1,
+      1,
+      2,
+      3,
+      1
+     ],
+     "resumen": {
+      "mediana": 1.0,
+      "media": 1.6,
+      "min": 1,
+      "max": 3,
+      "n40": 0,
+      "n80": 0
+     }
+    },
+    {
+     "tanda": 2,
+     "semilla": 1002,
+     "valores": [
+      1,
+      2,
+      1,
+      2,
+      1,
+      1,
+      2,
+      1,
+      1,
+      1,
+      1,
+      1
+     ],
+     "resumen": {
+      "mediana": 1.0,
+      "media": 1.2,
+      "min": 1,
+      "max": 2,
+      "n40": 0,
+      "n80": 0
+     }
+    },
+    {
+     "tanda": 3,
+     "semilla": 1003,
+     "valores": [
+      2,
+      1,
+      1,
+      1,
+      1,
+      3,
+      1,
+      1,
+      2,
+      2,
+      1,
+      1
+     ],
+     "resumen": {
+      "mediana": 1.0,
+      "media": 1.4,
+      "min": 1,
+      "max": 3,
+      "n40": 0,
+      "n80": 0
+     }
+    },
+    {
+     "tanda": 4,
+     "semilla": 1004,
+     "valores": [
+      13,
+      1,
+      1,
+      1,
+      2,
+      1,
+      2,
+      1,
+      1,
+      1,
+      1,
+      1
+     ],
+     "resumen": {
+      "mediana": 1.0,
+      "media": 2.2,
+      "min": 1,
+      "max": 13,
+      "n40": 0,
+      "n80": 0
+     }
+    }
+   ],
+   "deriva": {
+    "medianas": [
+     1.0,
+     1.0,
+     1.0,
+     1.0,
+     1.0
+    ],
+    "rango_mediana": 0.0,
+    "n80": [
+     0,
+     0,
+     0,
+     0,
+     0
+    ],
+    "rango_n80": 0,
+    "medias": [
+     1.3,
+     1.6,
+     1.2,
+     1.4,
+     2.2
+    ],
+    "rango_media": 1.0,
+    "identicas_todas_las_tandas": false
+   }
+  }
+ }
+}
