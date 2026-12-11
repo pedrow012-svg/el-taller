@@ -30,10 +30,13 @@ Aviso, y está medido: con ese modelo **no se reproduce el bucle** (`rep5 = 1` e
 | `datos/rep5_ruido_greedy_20261211.json` | argmax, 2 tandas × 6 modelos × 12 arranques | `67e80be7…` |
 | `datos/rep5_bateriaB_20261211.json` | argmax, 6 modelos × 12 arranques de la batería B | `c91da804…` |
 | `datos/rep5_ruido_muestreo_20261211.json` | muestreo T 0,8, 6 modelos × 5 semillas × 12 arranques | `3d9ad7c5…` |
+| `datos/rep5_barrido_temperatura_20261211.json` | barrido 0 · 0,6 · 0,7 · 0,8 · 0,9 · 1,0, campeón y d1024 | `a0c982cc…` |
 | `datos/PROMPTS_REP5.txt` | los 12 arranques de la batería A | `33b2b53b…` |
 | `datos/PROMPTS_REP5_B.txt` | los 12 de la batería B, escritos antes de mirar resultados | `89f3a154…` |
 
 **Todo número del artículo sale de ahí.** Cada `valores` es la lista cruda de `rep5` de una generación; los `resumen` son su mediana, media, mínimo, máximo y cuántos pasan de 40 y de 80. Nada se filtra.
+
+⚠️ **Una excepción, y se dice:** `rep5_barrido_temperatura` **guarda sólo los resúmenes, no los valores crudos** ⇒ sus cifras no se pueden recalcular desde el fichero. **Por eso ese barrido se verificó de otra manera: midiendo otra vez las seis celdas con otro motor** (dos modelos × tres temperaturas × cinco semillas × doce arranques). **Las dieciocho cifras coincidieron al dígito: mediana, media, máximo y conteo.** Ese careo está en `rep5_barrido_verificacion_20261211.txt`.
 
 ## Las dos decisiones de la vara, que cambian la cifra
 

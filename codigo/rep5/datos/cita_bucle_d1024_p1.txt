@@ -1,0 +1,13 @@
+# TEXTO ENTERO de una generación citada — para que la cita se pueda sostener
+# modelo   : casa_d1024.pt · paso 60000 · d 1024 · 12 capas
+# modo     : greedy
+# arranque : «El hombre se acercó a la ventana y»
+# palabras : 130 (generadas: 130)
+# rep5     : 109
+# 4-gramas únicos: 0.14
+# frase que más se repite (5 palabras): «no, no, no, no, no,» × 109
+# medido   : 🎭 Orfeo — con el decodificador de casa, sin reimplementar
+----------------------------------------------------------------------
+y se acercó a ella.
+-¿Qué es lo que más te gusta de la vida?
+-No, no, no, no, no, no, no, no, no, no, no, no, no, no, no, no, no, no, no, no, no, no, no, no, no, no, no, no, no, no, no, no, no, no, no, no, no, no, no, no, no, no, no, no, no, no, no, no, no, no, no, no, no, no, no, no, no, no, no, no, no, no, no, no, no, no, no, no, no, no, no, no, no, no, no, no, no, no, no, no, no, no, no, no, no, no, no, no, no, no, no, no, no, no, no, no, no, no, no, no, no, no, no, no, no, no, no, no, no, no, no, no, no, no, no

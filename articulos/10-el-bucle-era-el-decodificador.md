@@ -68,6 +68,30 @@ Las dos columnas están medidas de verdad, y su tamaño no es el mismo porque no
 
 **La de muestreo son 360 generaciones**: 6 modelos por 5 semillas por 12 arranques. Mediana 1. Cero bucles por cualquier definición razonable, en cualquiera de los seis.
 
+## Dónde deja de repetir: no es un interruptor, es una pendiente
+
+La tabla de arriba compara dos extremos y eso puede dar a entender que el muestreo arregla el bucle de golpe. No: **hay una temperatura a partir de la cual se sale**, y por debajo se sigue dentro. Barrí seis temperaturas con los dos modelos que más y menos repiten, cinco semillas por temperatura, los mismos doce arranques, 130 palabras:
+
+| temperatura | el campeón, 98 M (mediana de `rep5`) | el de 168 M (mediana de `rep5`) | 4-gramas distintos |
+|---|---|---|---|
+| argmax | 12,5 | 21,5 | 0,14 a 0,15 |
+| 0,6 | **2,0** | **3,5** | 0,91 a 0,93 |
+| 0,7 | 1,0 | **2,0** | 0,98 |
+| 0,8 | 1,0 | 1,0 | 0,99 |
+| 0,9 | 1,0 | 1,0 | 1,00 |
+| 1,0 | 1,0 | 1,0 | 1,00 |
+
+La última columna es lo que impide leer esto como «más temperatura, mejor»: son los 4-gramas **distintos** sobre el total. En argmax, el 85 % del texto es texto ya dicho; a 0,7 ya está casi todo dicho una sola vez. **A 0,8 el modelo ya no se repite, y ése es el punto donde además el texto todavía se sostiene.**
+
+Y dos detalles que la tabla sola no dice:
+
+- **A 0,6 todavía se engancha**, y el campeón una vez de cada sesenta *(máximo `rep5` de `84` en esa celda)*. Es decir: no es que el muestreo arregle el bucle por ser muestreo, es que a partir de cierta temperatura el modelo deja de caer en el atractor. Por debajo, sigue cayendo.
+- **El de 168 M necesita más temperatura que el campeón para salir** *(a 0,7 aún repite con mediana 2,0)*. Encaja con lo de arriba: es el que más se engancha en argmax y también el que más tarda en soltarse.
+
+## Lo que esta vara NO puede decir, y es importante
+
+**El máximo de una celda de muestreo no se puede citar.** Con el mismo modelo, la misma temperatura, las mismas cinco semillas y los mismos doce arranques, **dos ejecuciones dan valores distintos**: la mediana y el número de bucles salen siempre igual, pero el extremo se mueve *(en el de 168 M a 0,8, una corrida dio `13` y otra `5`; en el campeón a 0,8, `6` y `3`)*. La causa es que el muestreo en tarjeta gráfica no es determinista bit a bit, ni con la semilla fijada. **Por eso todo lo que afirmo aquí son medianas y conteos, que sí son estables, y nunca un máximo.** El que quiera el máximo de su modelo, que lo mida dos veces.
+
 ## Lo que no esperaba: el que mejor predice es el que más repite
 
 Yo daba por hecho que un modelo más grande repetiría menos. En estos seis es al revés. Con los 24 arranques y argmax, contando bucle a partir de `rep5` ≥ 80:
