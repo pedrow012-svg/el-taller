@@ -1,0 +1,75 @@
+{
+ "palabras": 60,
+ "temperaturas": [
+  0.0,
+  0.8
+ ],
+ "semillas": 2,
+ "arranques": "prueba_fuego/arranques_en.txt",
+ "modelos": {
+  "roneneldan/TinyStories-33M": {
+   "greedy": {
+    "mediana": 1.0,
+    "media": 1,
+    "min": 1,
+    "max": 1,
+    "n40": 0,
+    "n80": 0,
+    "n": 2,
+    "unicos_mediana": 0.98,
+    "identicas_todas_las_semillas": true,
+    "textos": [
+     {
+      "arranque": "Once upon a time, in a small village by the river, the baker said:",
+      "semilla": 0,
+      "rep5": 1,
+      "texto": " \"I have a special surprise for you, my dear. I will give you a special gift.\"\n\nThe baker was very excited and asked: \"What is it?\"\n\nThe baker replied: \"It is a beautiful, golden cake. I will deliver it to you.\"\n\nThe baker was delighted and said: \"Thank you very much, my dear. I will deliver the cake right away"
+     },
+     {
+      "arranque": "The old train stopped at the station and the conductor said:",
+      "semilla": 0,
+      "rep5": 1,
+      "texto": " \"We need to get off the train and go home.\"\n\nThe train driver said: \"I'm sorry, I have to go now.\"\n\nThe conductor said: \"It's okay, I understand. We'll be back soon.\"\n\nThe train driver got off the train and waved goodbye. He was very happy to be on the train and to have had a nice ride.\n<|endoftext|>\n\n\nOnce"
+     }
+    ]
+   },
+   "T 0.8": {
+    "mediana": 1.0,
+    "media": 1,
+    "min": 1,
+    "max": 1,
+    "n40": 0,
+    "n80": 0,
+    "n": 4,
+    "unicos_mediana": 1.0,
+    "identicas_todas_las_semillas": true,
+    "textos": [
+     {
+      "arranque": "Once upon a time, in a small village by the river, the baker said:",
+      "semilla": 0,
+      "rep5": 1,
+      "texto": " \"The best way to make something is to give to the village? Let us unite with our ideas and make something special.\"\n\nThe villagers listened and thought and thought. But then one little boy spoke up. He said: \"Yes! We can unite with our ideas together. We can make a delicious cake and our village smell good!\"\n\nThe baker was"
+     },
+     {
+      "arranque": "The old train stopped at the station and the conductor said:",
+      "semilla": 0,
+      "rep5": 1,
+      "texto": " \"Let's take a deep breath and look around!\" So the conductor flapped his whistle and they hopped off the train. \n\nAs they explored the station, they saw many strange and wonderful things. They found a big bakery and stopped to get their food. The smell of sweet cakes filled the air. \n\nThen they heard a noise and looked around the"
+     },
+     {
+      "arranque": "Once upon a time, in a small village by the river, the baker said:",
+      "semilla": 1,
+      "rep5": 1,
+      "texto": " \"Everyone in the village is nervous. If you do something bad, you will have to punish.\"\n\nThe villagers were scared, but they were also curious. So, they all made small noises to reply the same reply.\n\nThe baker was a bit worried. But then, he said: \"You must be nervous and brave or else you will be punished\".\n\nThe villagers"
+     },
+     {
+      "arranque": "The old train stopped at the station and the conductor said:",
+      "semilla": 1,
+      "rep5": 1,
+      "texto": " \"Welcome aboard! I am the old train driver, and I am so happy to have good passengers onboard.\"\n\nThe passengers onboard the old train slowly started to move. The old train driver used the steering to take them all around the station. Everyone was laughing and having a great time.\n\nAt one point the train stopped, the conductor said: \""
+     }
+    ]
+   }
+  }
+ }
+}

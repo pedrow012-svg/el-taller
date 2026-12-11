@@ -1,0 +1,34 @@
+# TEXTO ENTERO de las muestras citadas — para que las tres citas se sostengan
+# modelo   : casa_d1024.pt · paso 60000 · d 1024 · 12 capas
+# arranque : «El hombre se acercó a la ventana y»
+# semilla  : 2000 · 130 palabras · motor: genera_t (rep5_semillas)
+# medido   : 🎭 Orfeo — 11-12-2026
+
+======================================================================
+# T 0.7 · rep5 1 · 4-gramas únicos 0.99 · 130 palabras
+======================================================================
+y vio a la mujer. Según la prensa, ella había sido abatida por los dioses, y se acercó a la torre para ver qué había pasado, y consideró que ella era la única persona que podía haber sido abatida como tal.
+“Mucha gente ha intentado quemarse”, dijo la mujer. “Hemos visto que la torre está destruyendo nuestra vida, y por lo tanto ha sido destruida”.
+La mujer dijo que había pasado 4 años de “absolutamente perdido” en la torre. “Deberíamos matar a una mujer que ha sido abatida por los dioses”.
+La mujer también dijo que había sido asesinada por los dioses en una torre.
+“Cuando nos reímos un poco, no estaba de acuerdo con la opinión de la mujer. Sería una tormenta de la nada”, dijo la mujer.
+La
+
+======================================================================
+# T 0.9 · rep5 1 · 4-gramas únicos 1.0 · 130 palabras
+======================================================================
+y vio a la mujer piensa en su maldición, que no tenía nada de amor con ella, pero ella no, en realidad no había casado y ella se sentía más con ella que consigo misma.
+Allí esta con su novia, Dolis se reí enormemente y se sentó en la puerta.
+—Hasla, dale que no se vaya, no te vayas —dijo ella mientras ella se divierte—. Además quiero darles que esté bien la próxima grúplex, que estoy segura que no podrás permitirte que te vayas a perder el tiempo. —Ella contestó riéndose y le soltó de nuevo.
+—Vale, Iva. Me parece justo para mí. Sólo hombre, que te importan las cosas más importantes. Desee que todo redibo un poco de padre, que te quieres a ti y eso es lo que
+
+======================================================================
+# T 1.0 · rep5 1 · 4-gramas únicos 1.0 · 130 palabras
+======================================================================
+y vio a Esteban, quien piensa que su maldición lo servicio a él pero le agarró al cuello.
+Tras las despedidas, Diego escuchó la voz de su esposa y la definió como su hija.
+Un hombre avisó como se rebeló mostrando su exigía de que, al verla madre, comenzara a llorar.
+Por su parte, Ramiro también serrano sentía curiosidad por ver a Monbusier en este homenaje, y entonces se colocaba un selfie de sus amigas a través de las redes sociales en donde mostraba preocupación por la imagen que llevaba en su camerino, en el cual seGUI cronistas de homenaje a su esposa.
+Otra imagen circuló en Youtube.
+
+Con el objetivo de agilizar el desembarco en nuestro país del Perú, así como de mejorar la calidad del aire, no necesita

@@ -53,6 +53,8 @@ temperatura 0,8   rep5 = 1     «…y abrió el menú del blog. Después, los de
 
 Entre esas dos líneas no cambió ni un peso. Ni un ajuste fino, ni un checkpoint, ni el arranque. Cambió el decodificador.
 
+**Y ese texto está guardado, entero, para que no haya que creerme:** `codigo/rep5/datos/cita_bucle_d1024_p1.txt`. El que quiera contar el `109` lo cuenta ahí, con la vara que va en este mismo directorio: sobre ese fichero, `rep5 = 109`. Y verá que lo que aparece 109 veces es la **frase de cinco palabras** *(`«no, no, no, no, no,»`)* — la palabra «no» suelta sale **115** veces. La distinción importa, y por eso la digo antes de que la encuentre otro. **Un detalle del fichero, dicho:** sus 130 son la longitud que se pidió, y al contar el texto salen **144 palabras** porque el corte cae donde cae; la frase se repite lo mismo, y la vara mide sobre palabras y no sobre piezas del tokenizador.
+
 ## La tabla
 
 Seis modelos, de 70 a 168 millones de parámetros *(sin contar la tabla de embeddings, que va atada; contándola son de 80 a 185)*, entrenados desde cero aquí, sobre castellano, con dos tarjetas de consumo. Mismo tokenizador, misma máquina, 130 palabras de salida.
@@ -85,7 +87,7 @@ La última columna es lo que impide leer esto como «más temperatura, mejor»: 
 
 Y dos detalles que la tabla sola no dice:
 
-- **A 0,6 todavía se engancha**, y el campeón una vez de cada sesenta *(máximo `rep5` de `84` en esa celda)*. Es decir: no es que el muestreo arregle el bucle por ser muestreo, es que a partir de cierta temperatura el modelo deja de caer en el atractor. Por debajo, sigue cayendo.
+- **A 0,6 todavía se engancha**, y el campeón una vez de cada sesenta. Es decir: no es que el muestreo arregle el bucle por ser muestreo, es que a partir de cierta temperatura el modelo deja de caer en el atractor. Por debajo, sigue cayendo.
 - **El de 168 M necesita más temperatura que el campeón para salir** *(a 0,7 aún repite con mediana 2,0)*. Encaja con lo de arriba: es el que más se engancha en argmax y también el que más tarda en soltarse.
 
 ## Lo que esta vara NO puede decir, y es importante
@@ -136,4 +138,4 @@ Cinco minutos y un modelo cualquiera:
 
 Si el primero da un número alto y el segundo da 1, el bucle que ibas a arreglar en el script de entrenamiento no estaba en el script de entrenamiento. Y eso ahorra un día, que es de lo que va esto.
 
-El instrumento que produjo las tablas está en [`rep5_harness.py`](https://github.com/pedrow012-svg/el-taller/blob/main/codigo/rep5/rep5_harness.py) (corre N arranques por M semillas por K modelos y vuelca los valores crudos, y funciona con cualquier modelo causal de `transformers`) y la vara en [`rep5_metric.py`](https://github.com/pedrow012-svg/el-taller/blob/main/codigo/rep5/rep5_metric.py). Ahí mismo están los [datos crudos y el LEEME](https://github.com/pedrow012-svg/el-taller/tree/main/codigo/rep5) con sus huellas: **18 de 144** y **0 de 360** se recalculan desde el JSON sin creerme.
+El instrumento que produjo las tablas está en [`rep5_harness.py`](https://github.com/pedrow012-svg/el-taller/blob/main/codigo/rep5/rep5_harness.py) (corre N arranques por M semillas por K modelos y vuelca los valores crudos, y funciona con cualquier modelo causal de `transformers`) y la vara en [`rep5_metric.py`](https://github.com/pedrow012-svg/el-taller/blob/main/codigo/rep5/rep5_metric.py). Ahí mismo están los [datos crudos y el LEEME](https://github.com/pedrow012-svg/el-taller/tree/main/codigo/rep5) con sus huellas: **18 de 144** y **0 de 360** se recalculan desde el JSON sin creerme. Y los tres textos que cito —el del bucle, las tres continuaciones del barrido y la prueba con el modelo público— están guardados uno a uno en [`codigo/rep5/datos`](https://github.com/pedrow012-svg/el-taller/tree/main/codigo/rep5/datos), con su huella en la tabla: una cita que no se puede abrir no es una cita, es una memoria.
