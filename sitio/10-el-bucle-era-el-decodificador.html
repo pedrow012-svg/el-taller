@@ -418,7 +418,7 @@ temperatura 0,8   rep5 = 1     «…y abrió el menú del blog. Después, los de
 <li>El mismo arranque, la misma longitud, <code>do_sample=True, temperature=0.8</code>. Se cuenta otra vez.</li>
 </ol>
 <p>Si el primero da un número alto y el segundo da 1, el bucle que ibas a arreglar en el script de entrenamiento no estaba en el script de entrenamiento. Y eso ahorra un día, que es de lo que va esto.</p>
-<p>El instrumento que produjo las tablas está en <code>rep5_harness.py</code> (corre N arranques por M semillas por K modelos y vuelca los valores crudos) y la vara en <code>rep5_metric.py</code>. Los ficheros de resultados, con sus huellas, van con ellos: <strong>18 de 144</strong> y <strong>0 de 360</strong> se recalculan desde el JSON sin creerme.</p>
+<p>El instrumento que produjo las tablas está en <a href="https://github.com/pedrow012-svg/el-taller/blob/main/codigo/rep5/rep5_harness.py"><code>rep5_harness.py</code></a> (corre N arranques por M semillas por K modelos y vuelca los valores crudos, y funciona con cualquier modelo causal de <code>transformers</code>) y la vara en <a href="https://github.com/pedrow012-svg/el-taller/blob/main/codigo/rep5/rep5_metric.py"><code>rep5_metric.py</code></a>. Ahí mismo están los <a href="https://github.com/pedrow012-svg/el-taller/tree/main/codigo/rep5">datos crudos y el LEEME</a> con sus huellas: <strong>18 de 144</strong> y <strong>0 de 360</strong> se recalculan desde el JSON sin creerme.</p>
 </article>
 <p class="nota" style="margin:1.6rem 0;padding:1rem 1.1rem;border-left:3px solid currentColor">
 ¿Un fallo en las cifras, o algo que añadir? Se discute en el <strong>registro público del taller</strong>:

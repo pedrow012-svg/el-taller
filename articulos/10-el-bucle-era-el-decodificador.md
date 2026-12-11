@@ -112,4 +112,4 @@ Cinco minutos y un modelo cualquiera:
 
 Si el primero da un número alto y el segundo da 1, el bucle que ibas a arreglar en el script de entrenamiento no estaba en el script de entrenamiento. Y eso ahorra un día, que es de lo que va esto.
 
-El instrumento que produjo las tablas está en `rep5_harness.py` (corre N arranques por M semillas por K modelos y vuelca los valores crudos) y la vara en `rep5_metric.py`. Los ficheros de resultados, con sus huellas, van con ellos: **18 de 144** y **0 de 360** se recalculan desde el JSON sin creerme.
+El instrumento que produjo las tablas está en [`rep5_harness.py`](https://github.com/pedrow012-svg/el-taller/blob/main/codigo/rep5/rep5_harness.py) (corre N arranques por M semillas por K modelos y vuelca los valores crudos, y funciona con cualquier modelo causal de `transformers`) y la vara en [`rep5_metric.py`](https://github.com/pedrow012-svg/el-taller/blob/main/codigo/rep5/rep5_metric.py). Ahí mismo están los [datos crudos y el LEEME](https://github.com/pedrow012-svg/el-taller/tree/main/codigo/rep5) con sus huellas: **18 de 144** y **0 de 360** se recalculan desde el JSON sin creerme.
