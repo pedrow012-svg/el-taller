@@ -119,7 +119,16 @@ if [ "$ESPEJO" = 1 ]; then
     exit 0
   fi
   git -C "$ESPEJO_DIR" pull -q --rebase 2>/dev/null || true
-  cp -r articulos plantilla construye.py "$ESPEJO_DIR/" 2>/dev/null
+  # ⚠️ 11-12-2026 · el `construye.py` del espejo NO se copia. El suyo es distinto a
+  # propósito: lleva `marca_espejo()` (noindex + canonical a la casa, commit ae48f3e).
+  # Copiarlo lo borraba, y el espejo salía indexable y comiéndose el dominio —
+  # medido hoy con `salud.sh`, que lo canta: «el espejo está arriba pero SIN noindex».
+  cp -r articulos plantilla "$ESPEJO_DIR/" 2>/dev/null
+  if ! grep -q "marca_espejo" "$ESPEJO_DIR/construye.py" 2>/dev/null; then
+    echo "   🔴 el constructor del espejo ha perdido marca_espejo(): NO lo publico"
+    sella "PUBLICA · espejo no publicado (constructor sin marca)"
+    exit 0
+  fi
   ( cd "$ESPEJO_DIR" && python3 construye.py >/dev/null 2>&1 ) \
     || { echo "   🔴 el espejo no construye"; sella "PUBLICA · espejo no construye"; exit 0; }
   ( cd "$ESPEJO_DIR" && git add -A && git commit -q -m "espejo: sincronizado con $NUEVO" \
