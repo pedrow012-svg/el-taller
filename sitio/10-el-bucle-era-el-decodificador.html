@@ -441,16 +441,16 @@ temperatura 0,8   rep5 = 1     «…y abrió el menú del blog. Después, los de
 </tr>
 <tr>
 <td>el de 168 M</td>
-<td><strong>9 de 24</strong> · prueba exacta de Fisher, <code>p = 0,00078</code></td>
+<td><strong>9 de 24</strong> · prueba exacta de Fisher a dos colas, <code>p = 0,0016</code> (una cola, <code>0,00078</code>)</td>
 </tr>
 <tr>
 <td>los otros cuatro</td>
-<td>1 a 3 de 24 · <code>p</code> entre 0,12 y 0,50</td>
+<td>1 a 3 de 24 · <code>p</code> entre <code>0,23</code> y <code>1,00</code>, dos colas</td>
 </tr>
 </tbody>
 </table></div>
 <p>El de 168 M es el mejor de los seis prediciendo texto: perplejidad <strong>18,63</strong> frente a <strong>21,05</strong> del campeón, sobre 245.760 piezas del mismo conjunto de validación, medido dos veces en dos tarjetas distintas y con el mismo resultado hasta el cuarto decimal. Es decir: <strong>el modelo que mejor modela el castellano es el único que se engancha de verdad.</strong></p>
-<p>Y los cuatro del medio no se pueden ordenar entre sí: <code>p = 0,12</code> no es «son iguales», es «no se ha demostrado que sean distintos» con 24 arranques. Lo único que compran los 24 arranques es una separación limpia arriba. Con los doce primeros, no se separaba nadie de nadie.</p>
+<p>Y los cuatro del medio no se pueden ordenar entre sí: <code>p = 0,23</code> no es «son iguales», es «no se ha demostrado que sean distintos» con 24 arranques. Lo único que compran los 24 arranques es una separación limpia arriba. Con los doce primeros, no se separaba nadie de nadie. <strong>Los <code>p</code> son a dos colas y se comprobaron con <code>scipy.stats.fisher_exact</code>, no a mano</strong> — decirlo importa: quien lo recalcule va a usar <code>scipy</code> o <code>R</code>, y los dos dan dos colas.</p>
 <h2>La prueba que no salió, y por eso está aquí</h2>
 <p>El hallazgo es de nuestros modelos. Para saber si le pasa a cualquiera, lo probé con un modelo <strong>público</strong>, que cualquiera puede descargar: <code>roneneldan/TinyStories-33M</code>, 33 millones de parámetros, entrenado por otro, en inglés.</p>
 <p><strong>No reproduce el bucle.</strong> Con dos arranques y 60 palabras, <code>rep5 = 1</code> en argmax y <code>rep5 = 1</code> en muestreo. En argmax escribió una historia de un panadero con su sorpresa, coherente y sin engancharse:</p>

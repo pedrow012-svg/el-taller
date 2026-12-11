@@ -99,12 +99,12 @@ Yo daba por hecho que un modelo más grande repetiría menos. En estos seis es a
 | modelo | bucles |
 |---|---|
 | el campeón, 98 M | **0 de 24** |
-| el de 168 M | **9 de 24** · prueba exacta de Fisher, `p = 0,00078` |
-| los otros cuatro | 1 a 3 de 24 · `p` entre 0,12 y 0,50 |
+| el de 168 M | **9 de 24** · prueba exacta de Fisher a dos colas, `p = 0,0016` (una cola, `0,00078`) |
+| los otros cuatro | 1 a 3 de 24 · `p` entre `0,23` y `1,00`, dos colas |
 
 El de 168 M es el mejor de los seis prediciendo texto: perplejidad **18,63** frente a **21,05** del campeón, sobre 245.760 piezas del mismo conjunto de validación, medido dos veces en dos tarjetas distintas y con el mismo resultado hasta el cuarto decimal. Es decir: **el modelo que mejor modela el castellano es el único que se engancha de verdad.**
 
-Y los cuatro del medio no se pueden ordenar entre sí: `p = 0,12` no es «son iguales», es «no se ha demostrado que sean distintos» con 24 arranques. Lo único que compran los 24 arranques es una separación limpia arriba. Con los doce primeros, no se separaba nadie de nadie.
+Y los cuatro del medio no se pueden ordenar entre sí: `p = 0,23` no es «son iguales», es «no se ha demostrado que sean distintos» con 24 arranques. Lo único que compran los 24 arranques es una separación limpia arriba. Con los doce primeros, no se separaba nadie de nadie. **Los `p` son a dos colas y se comprobaron con `scipy.stats.fisher_exact`, no a mano** — decirlo importa: quien lo recalcule va a usar `scipy` o `R`, y los dos dan dos colas.
 
 ## La prueba que no salió, y por eso está aquí
 
