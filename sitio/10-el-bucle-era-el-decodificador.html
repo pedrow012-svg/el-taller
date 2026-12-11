@@ -307,7 +307,7 @@ footer .sello-pie{
 </header>
 <main>
 <article>
-<p class="cejilla"><span class="tema">medidas</span><span>2026-12-11</span><span>8 min de lectura</span></p>
+<p class="cejilla"><span class="tema">medidas</span><span>2026-12-11</span><span>9 min de lectura</span></p>
 <h1>El bucle no estaba en los pesos: era el decodificador. Un mismo modelo repite 109 veces una frase con argmax y ninguna con muestreo</h1>
 <p class="entradilla">Seis modelos entrenados en casa, de 70 a 168 millones de parámetros (sin la tabla de embeddings). Con el mismo modelo, el mismo arranque y 130 palabras, argmax repite la misma frase hasta 109 veces y el muestreo a temperatura 0,8 no repite ninguna. Ciento cuarenta y cuatro generaciones con argmax, dieciocho con bucle; trescientas sesenta con muestreo, cero. Y el que más repite es el que mejor predice texto. Con las tres salvedades que impiden leer esto como una ley, y una prueba con un modelo público que no lo reproduce.</p>
 <p>Llevaba días con seis modelos que entraban en bucle. El texto empieza bien, a la tercera frase se engancha a una muñeca rusa y ya no sale: la misma oración, o el mismo diálogo, hasta que se acaba el presupuesto de piezas. Tenía el siguiente paso apuntado en la libreta: volver al script de entrenamiento, revisar el corpus, mirar si el <code>lr</code> o la etapa. Un día entero, probablemente dos.</p>
@@ -341,6 +341,7 @@ temperatura 0,8   rep5 = 1     «…y abrió el menú del blog. Después, los de
                                 130 palabras, nada repetido
 </code></pre>
 <p>Entre esas dos líneas no cambió ni un peso. Ni un ajuste fino, ni un checkpoint, ni el arranque. Cambió el decodificador.</p>
+<p><strong>Y ese texto está guardado, entero, para que no haya que creerme:</strong> <code>codigo/rep5/datos/cita_bucle_d1024_p1.txt</code>. El que quiera contar el <code>109</code> lo cuenta ahí, con la vara que va en este mismo directorio: sobre ese fichero, <code>rep5 = 109</code>. Y verá que lo que aparece 109 veces es la <strong>frase de cinco palabras</strong> <em>(<code>«no, no, no, no, no,»</code>)</em> — la palabra «no» suelta sale <strong>115</strong> veces. La distinción importa, y por eso la digo antes de que la encuentre otro. <strong>Un detalle del fichero, dicho:</strong> sus 130 son la longitud que se pidió, y al contar el texto salen <strong>144 palabras</strong> porque el corte cae donde cae; la frase se repite lo mismo, y la vara mide sobre palabras y no sobre piezas del tokenizador.</p>
 <h2>La tabla</h2>
 <p>Seis modelos, de 70 a 168 millones de parámetros <em>(sin contar la tabla de embeddings, que va atada; contándola son de 80 a 185)</em>, entrenados desde cero aquí, sobre castellano, con dos tarjetas de consumo. Mismo tokenizador, misma máquina, 130 palabras de salida.</p>
 <div class="tabla"><table>
@@ -420,7 +421,7 @@ temperatura 0,8   rep5 = 1     «…y abrió el menú del blog. Después, los de
 <p>La última columna es lo que impide leer esto como «más temperatura, mejor»: son los 4-gramas <strong>distintos</strong> sobre el total. En argmax, el 85 % del texto es texto ya dicho; a 0,7 ya está casi todo dicho una sola vez. <strong>A 0,8 el modelo ya no se repite, y ése es el punto donde además el texto todavía se sostiene.</strong></p>
 <p>Y dos detalles que la tabla sola no dice:</p>
 <ul>
-<li><strong>A 0,6 todavía se engancha</strong>, y el campeón una vez de cada sesenta <em>(máximo <code>rep5</code> de <code>84</code> en esa celda)</em>. Es decir: no es que el muestreo arregle el bucle por ser muestreo, es que a partir de cierta temperatura el modelo deja de caer en el atractor. Por debajo, sigue cayendo.</li>
+<li><strong>A 0,6 todavía se engancha</strong>, y el campeón una vez de cada sesenta. Es decir: no es que el muestreo arregle el bucle por ser muestreo, es que a partir de cierta temperatura el modelo deja de caer en el atractor. Por debajo, sigue cayendo.</li>
 <li><strong>El de 168 M necesita más temperatura que el campeón para salir</strong> <em>(a 0,7 aún repite con mediana 2,0)</em>. Encaja con lo de arriba: es el que más se engancha en argmax y también el que más tarda en soltarse.</li>
 </ul>
 <h2>Lo que esta vara NO puede decir, y es importante</h2>
@@ -476,7 +477,7 @@ temperatura 0,8   rep5 = 1     «…y abrió el menú del blog. Después, los de
 <li>El mismo arranque, la misma longitud, <code>do_sample=True, temperature=0.8</code>. Se cuenta otra vez.</li>
 </ol>
 <p>Si el primero da un número alto y el segundo da 1, el bucle que ibas a arreglar en el script de entrenamiento no estaba en el script de entrenamiento. Y eso ahorra un día, que es de lo que va esto.</p>
-<p>El instrumento que produjo las tablas está en <a href="https://github.com/pedrow012-svg/el-taller/blob/main/codigo/rep5/rep5_harness.py"><code>rep5_harness.py</code></a> (corre N arranques por M semillas por K modelos y vuelca los valores crudos, y funciona con cualquier modelo causal de <code>transformers</code>) y la vara en <a href="https://github.com/pedrow012-svg/el-taller/blob/main/codigo/rep5/rep5_metric.py"><code>rep5_metric.py</code></a>. Ahí mismo están los <a href="https://github.com/pedrow012-svg/el-taller/tree/main/codigo/rep5">datos crudos y el LEEME</a> con sus huellas: <strong>18 de 144</strong> y <strong>0 de 360</strong> se recalculan desde el JSON sin creerme.</p>
+<p>El instrumento que produjo las tablas está en <a href="https://github.com/pedrow012-svg/el-taller/blob/main/codigo/rep5/rep5_harness.py"><code>rep5_harness.py</code></a> (corre N arranques por M semillas por K modelos y vuelca los valores crudos, y funciona con cualquier modelo causal de <code>transformers</code>) y la vara en <a href="https://github.com/pedrow012-svg/el-taller/blob/main/codigo/rep5/rep5_metric.py"><code>rep5_metric.py</code></a>. Ahí mismo están los <a href="https://github.com/pedrow012-svg/el-taller/tree/main/codigo/rep5">datos crudos y el LEEME</a> con sus huellas: <strong>18 de 144</strong> y <strong>0 de 360</strong> se recalculan desde el JSON sin creerme. Y los tres textos que cito —el del bucle, las tres continuaciones del barrido y la prueba con el modelo público— están guardados uno a uno en <a href="https://github.com/pedrow012-svg/el-taller/tree/main/codigo/rep5/datos"><code>codigo/rep5/datos</code></a>, con su huella en la tabla: una cita que no se puede abrir no es una cita, es una memoria.</p>
 </article>
 <p class="nota" style="margin:1.6rem 0;padding:1rem 1.1rem;border-left:3px solid currentColor">
 ¿Un fallo en las cifras, o algo que añadir? Se discute en el <strong>registro público del taller</strong>:
