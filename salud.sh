@@ -69,6 +69,7 @@ else mal "hay cambios sin commitear: $(echo "$sucio" | tr '\n' ' ')"; fi
 if git rev-parse --abbrev-ref '@{u}' >/dev/null 2>&1; then
   por_delante=$(git rev-list --count '@{u}..HEAD')
   if [ "$por_delante" = "0" ]; then bien "empujado: HEAD $(git rev-parse --short HEAD) está en el remoto"
+  elif [ "$PUBLICANDO" = 1 ]; then nota "$por_delante commit(s) en local que este mismo paso va a empujar"
   else mal "$por_delante commit(s) en local SIN publicar (el dominio no los tiene)"; fi
 else
   nota "sin rama remota configurada: no puedo comparar con el remoto"
