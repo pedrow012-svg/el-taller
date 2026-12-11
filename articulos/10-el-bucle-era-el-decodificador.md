@@ -2,11 +2,11 @@
 titulo: El bucle no estaba en los pesos: era el decodificador. Un mismo modelo repite 109 veces una frase con argmax y ninguna con muestreo
 titulo_seo: El bucle era el decodificador, no el modelo
 fecha: 2026-12-11
-resumen: Seis modelos entrenados en casa, de 70 a 168 millones de parámetros. Con el mismo modelo, el mismo arranque y 130 palabras, argmax repite la misma frase hasta 109 veces y el muestreo a temperatura 0,8 no repite ninguna. Ciento cuarenta y cuatro generaciones con argmax, dieciocho con bucle; trescientas sesenta con muestreo, cero. Y el que más repite es el que mejor predice texto. Con las tres salvedades que impiden leer esto como una ley, y una prueba con un modelo público que no lo reproduce.
+resumen: Seis modelos entrenados en casa, de 70 a 168 millones de parámetros (sin la tabla de embeddings). Con el mismo modelo, el mismo arranque y 130 palabras, argmax repite la misma frase hasta 109 veces y el muestreo a temperatura 0,8 no repite ninguna. Ciento cuarenta y cuatro generaciones con argmax, dieciocho con bucle; trescientas sesenta con muestreo, cero. Y el que más repite es el que mejor predice texto. Con las tres salvedades que impiden leer esto como una ley, y una prueba con un modelo público que no lo reproduce.
 tema: medidas
 ---
 
-Llevaba una semana con seis modelos que entraban en bucle. El texto empieza bien, a la tercera frase se engancha a una muñeca rusa y ya no sale: la misma oración, o el mismo diálogo, hasta que se acaba el presupuesto de piezas. Tenía el siguiente paso apuntado en la libreta: volver al script de entrenamiento, revisar el corpus, mirar si el `lr` o la etapa. Un día entero, probablemente dos.
+Llevaba días con seis modelos que entraban en bucle. El texto empieza bien, a la tercera frase se engancha a una muñeca rusa y ya no sale: la misma oración, o el mismo diálogo, hasta que se acaba el presupuesto de piezas. Tenía el siguiente paso apuntado en la libreta: volver al script de entrenamiento, revisar el corpus, mirar si el `lr` o la etapa. Un día entero, probablemente dos.
 
 No era el entrenamiento. Era la forma de elegir la siguiente palabra.
 
@@ -55,7 +55,7 @@ Entre esas dos líneas no cambió ni un peso. Ni un ajuste fino, ni un checkpoin
 
 ## La tabla
 
-Seis modelos, de 70 a 168 millones de parámetros, entrenados desde cero aquí, sobre castellano, con dos tarjetas de consumo. Mismo tokenizador, misma máquina, 130 palabras de salida.
+Seis modelos, de 70 a 168 millones de parámetros *(sin contar la tabla de embeddings, que va atada; contándola son de 80 a 185)*, entrenados desde cero aquí, sobre castellano, con dos tarjetas de consumo. Mismo tokenizador, misma máquina, 130 palabras de salida.
 
 | decodificador | mediana de `rep5` | generaciones con `rep5` ≥ 80 |
 |---|---|---|
