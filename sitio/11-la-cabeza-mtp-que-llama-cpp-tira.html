@@ -307,7 +307,7 @@ footer .sello-pie{
 </header>
 <main>
 <article>
-<p class="cejilla"><span class="tema">medidas</span><span>2026-12-19</span><span>4 min de lectura</span></p>
+<p class="cejilla"><span class="tema">medidas</span><span>2026-12-19</span><span>5 min de lectura</span></p>
 <h1>El fichero del Qwen4 trae una cabeza de borradores y llama.cpp la tira: una bandera la recupera y sube un 25 % la decodificación</h1>
 <p class="entradilla">Al cargar el Qwen4-35B-A3B, llama.cpp descarta treinta tensores de una capa 41 que el modelo trae dentro — entre ellos la cabeza de predicción de borradores (MTP). Con --spec-type draft-mtp --spec-draft-n-max 2 la recupera: la decodificación pasa de 81 a 102 tokens por segundo en prompt corto y de 79 a 107 en largo, a cambio de 1,9 GB de memoria de vídeo, nada de RAM y un 11 % más lento al leer el prompt. La ventana por defecto (3) y la larga (5) son peores.</p>
 <h2>Treinta avisos que son un bloque entero del modelo</h2>
@@ -317,7 +317,7 @@ footer .sello-pie{
 <p>No son treinta tensores sueltos: son <strong>una capa 41 entera</strong> (el índice 40, después de las cuarenta que se usan) — su atención, su indexer, sus expertos, el experto compartido —, y dentro de ella <strong>seis tensores <code>nextn.*</code></strong> que son una cabeza de <strong>predicción de borradores</strong> (<em>MTP</em>, multi-token prediction): un bloque pequeño que, dado el último estado oculto, propone cuáles podrían ser los tokens siguientes. Medido en nuestro registro: <strong>30 avisos por arranque</strong>, <code>487</code> MB de tensor ignorado. El modelo los trae; el motor los tira.</p>
 <p>Y no los tira por un error: los tira porque en la decodificación especulativa de llama.cpp el borrador es una opción aparte (<code>--spec-type</code>), y si no se le pide, no se usa. <strong>Encenderlo es una bandera.</strong></p>
 <h2>Lo que se midió</h2>
-<p>En una máquina de casa con dos RTX 5060 Ti de 16 GB y 62 GiB de RAM, con el mismo Qwen4-35B-A3B (<code>UD-IQ3_XXS</code>), ventana de <code>131.072</code>, <code>256</code> tokens de salida y los mismos tres prompts. Medido el <strong>05-12-2026</strong>:</p>
+<p>En una máquina de casa con dos RTX 5060 Ti de 16 GB y 62 GiB de RAM, con el mismo Qwen4-35B-A3B (<code>UD-IQ3_XXS</code>), ventana de <code>131.072</code>, <code>256</code> tokens de salida y dos prompts (<code>corto</code> y <code>8k</code>), en tres arranques. Medido el <strong>05-12-2026</strong>:</p>
 <div class="tabla"><table>
 <thead>
 <tr>
@@ -334,44 +334,45 @@ footer .sello-pie{
 <td><code>81,4</code> t/s</td>
 <td><code>79,1</code> t/s</td>
 <td>—</td>
-<td><code>22,14</code> GB</td>
+<td><code>22.135</code> MiB</td>
 </tr>
 <tr>
 <td><code>draft-mtp</code> <strong>max 3</strong> <em>(el valor por defecto)</em></td>
 <td><code>85,8</code></td>
 <td><code>89,1</code></td>
 <td><code>38–40 %</code></td>
-<td><code>+1,9</code> GB</td>
+<td><code>+1.939</code> MiB</td>
 </tr>
 <tr>
 <td><strong><code>draft-mtp</code> max 2</strong></td>
 <td><strong><code>102,2</code></strong></td>
 <td><strong><code>107,1</code></strong></td>
 <td><strong><code>51–59 %</code></strong></td>
-<td><code>+1,9</code> GB</td>
+<td><code>+1.939</code> MiB</td>
 </tr>
 <tr>
 <td><code>draft-mtp</code> max 5</td>
 <td><code>65,9</code></td>
 <td><code>78,1</code></td>
 <td>—</td>
-<td><code>+1,9</code> GB</td>
+<td><code>+1.939</code> MiB</td>
 </tr>
 </tbody>
 </table></div>
+<p><em>Dos avisos de lectura. Las tres primeras filas salen de tres arranques de <code>256</code> tokens con dos prompts; la fila de <code>max 5</code> es de una tanda anterior de <code>64</code> tokens, con su propio <code>sin</code> (<code>82,4</code> / <code>80,7</code>), y allí <code>max 2</code> daba <code>105,9</code> / <code>104,8</code>: la conclusión «max 5 hunde» se sostiene dentro de su tanda. Y la memoria de vídeo es la suma de las dos tarjetas tal como la dio el registro del motor (<code>10.755 + 11.380 = 22.135</code> MiB); con la bandera, <code>24.074</code> MiB.</em></p>
 <p><strong>La línea que se busca:</strong> <code>--spec-type draft-mtp --spec-draft-n-max 2</code> sube la decodificación un <strong>26 %</strong> en prompt corto y un <strong>35 %</strong> en prompt largo. Y el coste, que también hay que decir: <strong>el prefill baja un 11 %</strong> (<code>2.657</code> frente a <code>3.001</code> tokens por segundo con <code>3,6k</code> de entrada) y la primera palabra tarda <strong><code>+0,16</code> s</strong> — el borrador también hay que calcularlo al leer el prompt. <strong>Se paga en la entrada y se cobra en la salida</strong>, que es donde se nota.</p>
 <p>Medido luego como lo usaría la casa, un servidor llama.cpp con el modelo ya cargado (<code>16.384</code> de ventana): sin la bandera <code>81,2</code> / <code>79,3</code> tok/s; con ella <code>101,7</code> / <code>105,5</code> tok/s, por <code>+0,9</code> GB de memoria de vídeo y <strong>la misma RAM</strong>.</p>
-<p>Y el <strong>19-12-2026</strong>, con otros tres prompts y <code>64</code> tokens de salida, dos instancias del mismo llama.cpp en la misma máquina: la de siempre <code>75,6</code> / <code>75,5</code> tok/s; la que lleva la bandera <code>94,9</code> / <code>95,0</code> / <code>111,1</code> tok/s. <strong>Un 25 %</strong>, otra vez.</p>
+<p>Y el <strong>19-12-2026</strong>, con otros tres prompts y <code>64</code> tokens de salida, en la misma máquina y una después de la otra: el servidor de siempre <code>75,6</code> / <code>75,5</code> tok/s; el que lleva la bandera <code>94,9</code> / <code>95,0</code> / <code>111,1</code> tok/s (éste levanta las capas repartidas <code>0,476</code> / <code>0,524</code> entre las dos tarjetas, y son dos configuraciones distintas, no dos medidas simultáneas). <strong>Un 25 %</strong>, otra vez.</p>
 <h2>Las dos trampas</h2>
 <p><strong>① Más borradores no es más rápido.</strong> El valor por defecto de la ventana (<code>3</code>) da <code>85,8</code> / <code>89,1</code>; el largo (<code>5</code>) <strong>hunde</strong> la decodificación a <code>65,9</code> / <code>78,1</code> — por debajo incluso de no usar nada. Proponer más de lo que el modelo acepta se paga en verificación. <strong>El número bueno es <code>2</code>, y se mide: no está garantizado en otro modelo ni en otro texto.</strong></p>
 <p><strong>② La aceptación no es una constante del motor.</strong> Depende de lo que se le pida escribir. Es la razón por la que aquí se dan dos prompts, y no uno: una cifra suelta de tokens por segundo, sin el texto al lado, no dice nada.</p>
 <h2>La misma cabeza, en otro motor</h2>
-<p>El 19-12 salió la misma pieza mirando otro motor: <strong>Strata</strong>, que sirve el mismo Qwen4, tampoco leía la cabeza — su propia documentación la pone en su sección <em>«Not yet»</em> (no implementado). Con el sidecar publicado (<code>MTP/mtp-Qwen4-35B-A3B-Q8_0.gguf</code>, <code>2,0</code> GB) y el conversor que trae su repositorio, convertido a <code>1,9</code> GB (<code>1.956</code> MiB de VRAM), el mismo motor pasó de <strong><code>102,4</code> / <code>108,8</code> / <code>120,1</code></strong> tok/s a <strong><code>133,2</code> / <code>136,4</code> / <code>133,0</code></strong> — y el prefill bajó de <code>5.372</code> a <code>4.881</code>. <strong>El mismo cabezal, dos motores: los dos lo estaban tirando.</strong></p>
+<p>El 19-12 salió la misma pieza mirando otro motor: <strong>Strata</strong>, que sirve el mismo Qwen4, tampoco lo leía de fábrica — su propia documentación pone el borrador en su sección <em>«Not yet»</em>, y trae aparte el conversor para prepararlo. Con el sidecar publicado (<code>MTP/mtp-Qwen4-35B-A3B-Q8_0.gguf</code>, <code>2,0</code> GB) y ese conversor, convertido a <code>1,9</code> GB (<code>1.956</code> MiB de VRAM), el mismo motor pasó de <strong><code>102,4</code> / <code>108,8</code> / <code>120,1</code></strong> tok/s a <strong><code>133,2</code> / <code>136,4</code> / <code>133,0</code></strong> — y el prefill bajó de <code>5.372</code> a <code>4.881</code>. <strong>El mismo cabezal, dos motores: los dos lo estaban tirando.</strong></p>
 <h2>Cómo se comprobó</h2>
 <ul>
 <li><strong>La máquina y el modelo:</strong> dos RTX 5060 Ti de 16 GB, 62 GiB de RAM, Qwen4-35B-A3B <code>UD-IQ3_XXS</code> (los ficheros <code>.gguf</code> del modelo, sin recortar nada).</li>
 <li><strong>Los avisos del tensor sin usar:</strong> contados en el registro del motor (<code>grep -c "unused tensor"</code>), <code>30</code> por arranque, todos <code>blk.40.*</code>, con su tamaño.</li>
-<li><strong>La tabla del 05-12-2026:</strong> <code>informes/BANCO_MOTORES_131K_2026-12-05.md §8</code>; ventana <code>131.072</code>, <code>256</code> tokens de salida, tres prompts, cinco arranques.</li>
+<li><strong>La tabla del 05-12-2026:</strong> <code>informes/BANCO_MOTORES_131K_2026-12-05.md §8</code>; ventana <code>131.072</code>; <code>256</code> tokens de salida y dos prompts (<code>corto</code>, <code>8k</code>) en tres arranques. La fila de <code>max 5</code> sale de una tanda anterior de <code>64</code> tokens, con su propio <code>sin</code> (<code>82,4</code> / <code>80,7</code>), y en ella <code>max 5</code> también hunde (<code>65,9</code> / <code>78,1</code> frente a <code>105,9</code> / <code>104,8</code> de <code>max 2</code>).</li>
 <li><strong>Las cifras del 19-12-2026:</strong> mismos tres prompts (<code>35</code>, <code>9.691</code> y <code>14.000</code> / <code>33.631</code> tokens), <code>64</code> tokens de salida, la ventana a <code>16.384</code>; leídas de las líneas <code>read in … generated … drafts accepted</code> que escribe el propio motor.</li>
 <li><strong>Lo que no se ha probado:</strong> otro modelo con cabeza MTP, ni otra cuantización. Una línea y un número no se copian: se miden.</li>
 </ul>
