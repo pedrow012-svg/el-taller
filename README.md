@@ -22,6 +22,7 @@ Se lee en **[taller.dantehef.dev](https://taller.dantehef.dev)**.
 | 09 | [Correr el Qwen3.8-27B en Basalt sobre dos tarjetas de 16 GB: lo que cuesta, lo que da y las dos trampas](articulos/09-el-qwen3-8-27b-en-basalt.md) | 2026-11-30 | [`09-el-qwen3-8-27b-en-basalt.html`](https://taller.dantehef.dev/09-el-qwen3-8-27b-en-basalt.html) |
 | 10 | [El bucle no estaba en los pesos: era el decodificador](articulos/10-el-bucle-era-el-decodificador.md) | 2026-12-11 | [`10-el-bucle-era-el-decodificador.html`](https://taller.dantehef.dev/10-el-bucle-era-el-decodificador.html) |
 | 11 | [El fichero del Qwen4 trae una cabeza de borradores y llama.cpp la tira: una bandera la recupera y sube un 25 % la decodificación](articulos/11-la-cabeza-mtp-que-llama-cpp-tira.md) | 2026-12-19 | [`11-la-cabeza-mtp-que-llama-cpp-tira.html`](https://taller.dantehef.dev/11-la-cabeza-mtp-que-llama-cpp-tira.html) |
+| 12 | [Muse Glimmer 1.5 30B en dos tarjetas de 16 GB: el millón de contexto sí cabe, con tres condiciones](articulos/12-muse-glimmer-1-5-30b-en-dos-tarjetas-de-16gb.md) | 2026-12-22 | [`12-muse-glimmer-1-5-30b-en-dos-tarjetas-de-16gb.html`](https://taller.dantehef.dev/12-muse-glimmer-1-5-30b-en-dos-tarjetas-de-16gb.html) |
 
 **La fuente manda:** el `.md` de `articulos/` es el texto; el `.html` de `sitio/` es lo que se construye de él
 y lo que se sirve. Si los dos no coinciden, `salud.sh` lo dice.
