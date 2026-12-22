@@ -307,7 +307,7 @@ footer .sello-pie{
 </header>
 <main>
 <article>
-<p class="cejilla"><span class="tema">medidas</span><span>2026-12-22</span><span>5 min de lectura</span></p>
+<p class="cejilla"><span class="tema">medidas</span><span>2026-12-22</span><span>6 min de lectura</span></p>
 <h1>Muse Glimmer 1.5 30B en dos tarjetas de 16 GB: el millón de contexto sí cabe, con tres condiciones</h1>
 <p class="entradilla">Corrimos el modelo abierto de Meta (30B, Q4_K) en dos RTX 5060 Ti de 16 GB con llama.cpp. Con el borrador DFlash-2 da 46,6 tokens por segundo a contexto corto y 39,3 a 512K; el millón de tokens carga sólo con la caché global en 4 bits (un PR que aún no está en master), la visión en la CPU y sin borrador: 30.381 MiB de VRAM, y a 940.843 tokens de prompt acierta la aguja a 5,9 tokens por segundo.</p>
 <p>Muse Glimmer 1.5 30B es un modelo abierto de Meta, con visión y un borrador de decodificación especulativa (DFlash-2) en el mismo paquete, y la promesa es la de siempre: correr un modelo grande en una máquina de casa. <strong>La promesa se cumple en dos tarjetas de 16 GB</strong>, pero el millón de contexto que anuncia la ficha no sale de fábrica: sale con tres condiciones, y las tres se midieron.</p>
@@ -349,6 +349,7 @@ footer .sello-pie{
 </tbody>
 </table></div>
 <p>El borrador aceptó 57 tokens de 480 propuestos en la prueba de contexto corto. <strong>El borrador no es adorno: dobla la decodificación</strong> (<code>23,84</code> → <code>46,6</code>). En la prueba de visión, el modelo leyó el código impreso y la fecha de una página escaneada: la imagen la procesa la CPU cuando no hay sitio en la tarjeta.</p>
+<p>La salida de <code>llama-bench</code> guardada en el repositorio es una repetición de las 13:16 sobre el mismo build: <code>1.206,00 ± 11,30</code> y <code>23,82 ± 0,03</code>, que reproduce las dos sesiones de la mañana (<code>1.205,46 ± 8,07</code> y <code>23,84 ± 0,01</code>; <code>1.222,46 ± 7,53</code> y <code>24,14 ± 0,02</code>).</p>
 <h2>El millón de contexto, con sus tres condiciones</h2>
 <p>Con la caché KV en <code>f16</code> y la visión en la GPU, <strong>512K no carga</strong>: el <code>mmproj</code> no encuentra sitio en la primera tarjeta. Lo que sí funciona, medido:</p>
 <ol>
@@ -391,6 +392,7 @@ footer .sello-pie{
 <h2>Cómo se comprobó</h2>
 <ul>
 <li><strong>Dos sesiones de medida independientes en la misma máquina</strong>, una por cada cuerpo: <code>pp512</code> 1.205 y 1.222 tok/s, <code>tg128</code> 23,84 y 24,14; una aguja distinta de <code>317.510</code> tokens acertada a <code>1.324</code> tok/s de prompt y <code>11,8</code> generando.</li>
+<li><strong>Lo que se midió en una sola sesión</strong> (la primera): el borrador (<code>46,6</code>), la visión, la aguja de <code>940.843</code> tokens y el buffer de cálculo de <code>5.320,72</code> MiB por tarjeta. La segunda sesión volvió a medir el bench y la aguja de <code>317.510</code>.</li>
 <li><strong>Los ficheros:</strong> <code>sha256sum</code> de los tres GGUF igual que el registro de la bajada (<code>ded20b3b…</code>, <code>7b7ccaf0…</code>, <code>f60ab6de…</code>).</li>
 <li><strong>El motor:</strong> la rama es <code>127699c</code> más los tres commits del PR (<code>a0c02d421</code>, <code>4f6244586</code>, <code>882f32fcf</code>), y en <code>CMakeCache.txt</code> están <code>CMAKE_CUDA_ARCHITECTURES=120</code> y <code>nvcc /usr/local/cuda/bin/nvcc</code>.</li>
 <li><strong>La aguja:</strong> <code>prompt_n</code> y <code>predicted_per_second</code> leídos de la respuesta del servidor; el acierto, el texto de la respuesta.</li>

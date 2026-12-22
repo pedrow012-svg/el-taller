@@ -24,6 +24,8 @@ Muse Glimmer 1.5 30B es un modelo abierto de Meta, con visión y un borrador de 
 
 El borrador aceptó 57 tokens de 480 propuestos en la prueba de contexto corto. **El borrador no es adorno: dobla la decodificación** (`23,84` → `46,6`). En la prueba de visión, el modelo leyó el código impreso y la fecha de una página escaneada: la imagen la procesa la CPU cuando no hay sitio en la tarjeta.
 
+La salida de `llama-bench` guardada en el repositorio es una repetición de las 13:16 sobre el mismo build: `1.206,00 ± 11,30` y `23,82 ± 0,03`, que reproduce las dos sesiones de la mañana (`1.205,46 ± 8,07` y `23,84 ± 0,01`; `1.222,46 ± 7,53` y `24,14 ± 0,02`).
+
 ## El millón de contexto, con sus tres condiciones
 
 Con la caché KV en `f16` y la visión en la GPU, **512K no carga**: el `mmproj` no encuentra sitio en la primera tarjeta. Lo que sí funciona, medido:
@@ -56,6 +58,7 @@ Lo más largo que se probó son **940.843 tokens**, no el millón exacto. Y a es
 ## Cómo se comprobó
 
 - **Dos sesiones de medida independientes en la misma máquina**, una por cada cuerpo: `pp512` 1.205 y 1.222 tok/s, `tg128` 23,84 y 24,14; una aguja distinta de `317.510` tokens acertada a `1.324` tok/s de prompt y `11,8` generando.
+- **Lo que se midió en una sola sesión** (la primera): el borrador (`46,6`), la visión, la aguja de `940.843` tokens y el buffer de cálculo de `5.320,72` MiB por tarjeta. La segunda sesión volvió a medir el bench y la aguja de `317.510`.
 - **Los ficheros:** `sha256sum` de los tres GGUF igual que el registro de la bajada (`ded20b3b…`, `7b7ccaf0…`, `f60ab6de…`).
 - **El motor:** la rama es `127699c` más los tres commits del PR (`a0c02d421`, `4f6244586`, `882f32fcf`), y en `CMakeCache.txt` están `CMAKE_CUDA_ARCHITECTURES=120` y `nvcc /usr/local/cuda/bin/nvcc`.
 - **La aguja:** `prompt_n` y `predicted_per_second` leídos de la respuesta del servidor; el acierto, el texto de la respuesta.
