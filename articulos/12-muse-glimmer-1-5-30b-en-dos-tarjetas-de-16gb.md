@@ -85,6 +85,8 @@ llama-server -m Muse-Glimmer-1.5-30B-INT4-Q4_K.gguf \
 
 Todo está también en un repositorio aparte, para que se pueda repetir sin depender de esta página: [`glimmer-1-5-30b-en-dos-tarjetas-de-16gb`](https://github.com/pedrow012-svg/glimmer-1-5-30b-en-dos-tarjetas-de-16gb) — los comandos, la salida de `llama-bench`, el JSON de la charla corta, las claves de las agujas y los registros de los servidores.
 
+Y en **HuggingFace**, como dataset con su tabla: [`PWHER/muse-glimmer-1-5-30b-2x16gb-logs`](https://huggingface.co/datasets/PWHER/muse-glimmer-1-5-30b-2x16gb-logs) — `data/medidas.csv`, una fila por petición con su fichero y su línea de origen.
+
 ## Lo que no está probado
 
 - Lo más largo son **940.843 tokens**, no el millón exacto.
