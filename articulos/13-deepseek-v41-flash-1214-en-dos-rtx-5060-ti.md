@@ -119,6 +119,10 @@ Lo que sí tiene es una lección que se puede repetir: **el razonamiento libre d
 
 ## Los datos y los registros
 
-- **Crudos:** un JSON por prueba, con la salida entera del modelo (las carpetas `duro/` y `largo/` del banco).
-- **Informe:** todos los apartados, con cada número y el comando que lo dio.
-- **Registros:** uno por servidor levantado, con la bandera con la que se arrancó.
+Todo está en **HuggingFace**, como dataset con su tabla: [`PWHER/deepseek-v41-flash-1214-2x16gb-logs`](https://huggingface.co/datasets/PWHER/deepseek-v41-flash-1214-2x16gb-logs).
+
+- **La tabla:** `data/medidas.csv`, 27 filas — una por prueba, con los tokens, los tok/s, el tiempo, el final y los aciertos; cada fila dice su fichero de origen y los campos exactos de donde sale.
+- **Los crudos:** un JSON por prueba, con la salida entera del modelo (las carpetas `duro/` y `largo/` del banco), los prompts y los dos correctores.
+- **Los registros:** uno por servidor levantado, los de Magnitude y los de borrado con el tamaño de cada trozo.
+- **Los metadatos del GGUF:** la cabecera de los tres paquetes, leída del repositorio sin bajar los pesos.
+- **Los comandos:** en `comandos.md`, con la configuración medida de cada servidor.

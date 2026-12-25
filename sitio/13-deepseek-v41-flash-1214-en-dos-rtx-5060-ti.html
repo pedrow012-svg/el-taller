@@ -547,10 +547,13 @@ footer .sello-pie{
 <li>Otros motores (vLLM, SGLang) y el borrador DSpark de Magnitude en estas pruebas.</li>
 </ul>
 <h2>Los datos y los registros</h2>
+<p>Todo está en <strong>HuggingFace</strong>, como dataset con su tabla: <a href="https://huggingface.co/datasets/PWHER/deepseek-v41-flash-1214-2x16gb-logs"><code>PWHER/deepseek-v41-flash-1214-2x16gb-logs</code></a>.</p>
 <ul>
-<li><strong>Crudos:</strong> un JSON por prueba, con la salida entera del modelo (las carpetas <code>duro/</code> y <code>largo/</code> del banco).</li>
-<li><strong>Informe:</strong> todos los apartados, con cada número y el comando que lo dio.</li>
-<li><strong>Registros:</strong> uno por servidor levantado, con la bandera con la que se arrancó.</li>
+<li><strong>La tabla:</strong> <code>data/medidas.csv</code>, 27 filas — una por prueba, con los tokens, los tok/s, el tiempo, el final y los aciertos; cada fila dice su fichero de origen y los campos exactos de donde sale.</li>
+<li><strong>Los crudos:</strong> un JSON por prueba, con la salida entera del modelo (las carpetas <code>duro/</code> y <code>largo/</code> del banco), los prompts y los dos correctores.</li>
+<li><strong>Los registros:</strong> uno por servidor levantado, los de Magnitude y los de borrado con el tamaño de cada trozo.</li>
+<li><strong>Los metadatos del GGUF:</strong> la cabecera de los tres paquetes, leída del repositorio sin bajar los pesos.</li>
+<li><strong>Los comandos:</strong> en <code>comandos.md</code>, con la configuración medida de cada servidor.</li>
 </ul>
 </article>
 <p class="nota" style="margin:1.6rem 0;padding:1rem 1.1rem;border-left:3px solid currentColor">
