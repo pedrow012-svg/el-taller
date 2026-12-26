@@ -1,6 +1,7 @@
 titulo: DeepSeek V4.1 Flash 1214 en Basalt: el mismo modelo, 22 segundos y 5 de 5
 titulo_seo: DeepSeek V4.1 Flash 1214 en Basalt: 22 s y 5/5
 fecha: 2026-12-26
+actualizado: 2026-12-26
 resumen: El mismo DeepSeek de 748.000 millones que con llama.cpp tardaba 3 minutos 32 segundos, ahora con Basalt v0.11.0 sobre dos RTX 5060 Ti de 16 GB y 62 GB de RAM: 45,7 s en frío, entre 21,6 y 24,0 s con la caché caliente, y 5 de 5 aciertos. Lo que cuesta, lo que gana y lo que aún no está medido.
 tema: medidas
 
@@ -56,6 +57,8 @@ Y una prueba corta para ver el motor en caliente, `split`, con el esfuerzo por d
 - Los otros bancos del capítulo 13 (los diez casos, el banco duro, el contexto largo) con Basalt: se hicieron con llama.cpp, Magnitude y colibri, y **no** se han repetido con este motor.
 - El contexto más grande, el modo razonamiento encendido y `--gpu-share`.
 - La cifra de llama.cpp (212 s) es del 24-12 con el paquete `UD-IQ1_S` de 217 GiB, que se borró el 25 de diciembre: no se ha vuelto a correr en igualdad de condiciones.
+
+**Seguido la misma noche en el [capítulo 15](15-el-grande-gana-por-primera-vez.html):** el banco de diez casos y el razonamiento encendido ya están medidos con Basalt, y en el banco complejo el grande gana por primera vez (8/10 contra 6/10, y 10/10 razonando).
 
 ## Lo que dicen las cifras
 
