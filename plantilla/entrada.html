@@ -118,6 +118,18 @@ body{
 .entrar .flecha{transition:transform .18s ease}
 .entrar:hover .flecha{transform:translateX(4px)}
 
+/* ── lo último: la portada es la página con más autoridad del dominio y no
+   enlazaba ni a un artículo (medido el 26-12 con Google: sólo la portada
+   estaba indexada, 0 de 14 artículos). Tres enlaces cortos, nada más. ── */
+.ultimos{margin:clamp(1rem,3vw,1.9rem) auto 0; max-width:38rem; font-family:var(--mono);
+  font-size:clamp(.62rem,1.3vw,.74rem); text-align:left}
+.ultimos h2{font-size:.6rem; letter-spacing:.24em; text-transform:uppercase; color:var(--cian-tenue);
+  font-weight:400; margin:0 0 .5rem; text-align:center}
+.ultimos a{display:block; color:#cfe2e6; text-decoration:none; padding:.3rem 0;
+  border-bottom:1px solid rgba(0,242,255,.14)}
+.ultimos a:hover{color:var(--cian)}
+.ultimos .f{color:#5d7276; margin-right:.6rem}
+
 .pie{
   position:fixed; inset:auto 0 0 0; z-index:2; display:flex; gap:1rem; flex-wrap:wrap;
   justify-content:space-between; padding:1rem clamp(1rem,4vw,2rem);
@@ -132,6 +144,7 @@ body{
   .marca{font-size:1.7rem; letter-spacing:.3em}
   .lema{font-size:.95rem; margin-bottom:1rem}
   .entrar{padding:.75rem 1.5rem; font-size:.78rem}
+  .ultimos{display:none}
   .pie{font-size:.6rem}
 }
 @media (prefers-reduced-motion:reduce){*{animation:none!important; transition:none!important}}
@@ -156,6 +169,10 @@ body{
       Datos <span class="fuerte">públicos</span> y <span class="fuerte">contrastables</span>.</p>
     <p class="direccion">taller.dantehef.dev</p>
     <a class="entrar" href="temas.html">Entrar <span class="flecha">→</span></a>
+    <nav class="ultimos">
+      <h2>Lo último</h2>
+      {ultimos}
+    </nav>
   </div>
 </main>
 

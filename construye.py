@@ -329,8 +329,18 @@ def main():
     print("  ✅ temas.html (%d artículos)" % len(entradas))
 
     # ── la entrada: una sola pantalla, la que se ve al llegar ──
+    # 26-12-2026 · MEDIDO con Google: `site:taller.dantehef.dev` devolvía UNA página,
+    # la portada, y `site:` de cualquier artículo, 0. La portada (la página con más
+    # autoridad del dominio) no enlazaba ni a un artículo: todo pasaba por temas.html.
+    # Se le ponen los tres últimos, con su fecha y su título corto de buscador.
+    ultimos = "\n      ".join(
+        '<a href="%s"><span class="f">%s-%s</span>%s</a>'
+        % (e["nombre"], e["fecha"][8:10], e["fecha"][5:7],
+           html.escape(limpia_titulo(e["titulo_seo"])))
+        for e in entradas[:3])
     with open(ENTRADA, encoding="utf-8") as f:
-        entrada = f.read().replace("{cuantos}", str(len(entradas)))
+        entrada = (f.read().replace("{cuantos}", str(len(entradas)))
+                   .replace("{ultimos}", ultimos))
     with open(os.path.join(SITIO, "index.html"), "w", encoding="utf-8") as f:
         f.write(entrada)
     print("  ✅ index.html (la entrada)")
