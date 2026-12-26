@@ -23,6 +23,8 @@ Se lee en **[taller.dantehef.dev](https://taller.dantehef.dev)**.
 | 10 | [El bucle no estaba en los pesos: era el decodificador](articulos/10-el-bucle-era-el-decodificador.md) | 2026-12-11 | [`10-el-bucle-era-el-decodificador.html`](https://taller.dantehef.dev/10-el-bucle-era-el-decodificador.html) |
 | 11 | [El fichero del Qwen4 trae una cabeza de borradores y llama.cpp la tira: una bandera la recupera y sube un 25 % la decodificación](articulos/11-la-cabeza-mtp-que-llama-cpp-tira.md) | 2026-12-19 | [`11-la-cabeza-mtp-que-llama-cpp-tira.html`](https://taller.dantehef.dev/11-la-cabeza-mtp-que-llama-cpp-tira.html) |
 | 12 | [Muse Glimmer 1.5 30B en dos tarjetas de 16 GB: el millón de contexto sí cabe, con tres condiciones](articulos/12-muse-glimmer-1-5-30b-en-dos-tarjetas-de-16gb.md) | 2026-12-22 | [`12-muse-glimmer-1-5-30b-en-dos-tarjetas-de-16gb.html`](https://taller.dantehef.dev/12-muse-glimmer-1-5-30b-en-dos-tarjetas-de-16gb.html) |
+| 13 | [DeepSeek V4.1 Flash 1214 en dos RTX 5060 Ti: 368 GiB que no ganan a un modelo de 28 GB](articulos/13-deepseek-v41-flash-1214-en-dos-rtx-5060-ti.md) | 2026-12-25 | [`13-deepseek-v41-flash-1214-en-dos-rtx-5060-ti.html`](https://taller.dantehef.dev/13-deepseek-v41-flash-1214-en-dos-rtx-5060-ti.html) |
+| 14 | [DeepSeek V4.1 Flash 1214 en Basalt: el mismo modelo, 22 segundos y 5 de 5](articulos/14-deepseek-v41-flash-1214-en-basalt.md) | 2026-12-26 | [`14-deepseek-v41-flash-1214-en-basalt.html`](https://taller.dantehef.dev/14-deepseek-v41-flash-1214-en-basalt.html) |
 
 **La fuente manda:** el `.md` de `articulos/` es el texto; el `.html` de `sitio/` es lo que se construye de él
 y lo que se sirve. Si los dos no coinciden, `salud.sh` lo dice.
