@@ -101,6 +101,8 @@ done
 if [ "$dentro" = 1 ]; then
   echo "   ✅ el dominio sirve exactamente lo de casa ($total páginas, sha256)"
   sella "PUBLICA · dominio OK en $((intento*5))s"
+  # ⑤.b avisar a IndexNow (Bing/Yandex) de lo que cambió · 28-12-2026, palabra de 👑
+  bash "$REPO/indexnow.sh" | tee -a "$LOG" || true
 else
   echo "   🔴 el dominio NO coincide tras 300 s. El commit SÍ está empujado: no finjas que no."
   echo "      mira:      gh run list -R pedrow012-svg/el-taller --limit 3"
