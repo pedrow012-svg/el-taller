@@ -433,7 +433,7 @@ def main():
 
     hoy = max((e["fecha"] for e in entradas if e["fecha"]), default="")
     urls = [("", hoy, "1.0", "weekly"), ("temas.html", hoy, "0.9", "weekly"),
-            ("sobre.html", hoy, "0.5", "monthly")]
+            ("sobre.html", "2026-12-28", "0.5", "monthly")]
     urls += [(e["nombre"], e["actualizado"], "0.8", "monthly") for e in entradas]
     cuerpo_sitemap = "\n".join(
         "  <url><loc>%s/%s</loc><lastmod>%s</lastmod>"
