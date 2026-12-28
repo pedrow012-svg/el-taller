@@ -74,14 +74,14 @@ SELLO = """<svg viewBox="0 0 32 32" width="26" height="26" aria-hidden="true"><d
 
 CABECERA = """<header class="casa">
 <p class="marca">{sello}<a href="temas.html">El Taller</a></p>
-<p class="lema"><a href="index.html">Portada</a> · <strong>medido en casa</strong>, cifras con fecha y comando</p>
+<p class="lema"><a href="index.html">Portada</a> · <a href="sobre.html">Sobre el taller</a> · <strong>medido en casa</strong>, cifras con fecha y comando</p>
 </header>"""
 
 PIE = """<footer>
 <p>Todo lo que hay aquí se ha medido en una máquina concreta y se puede repetir. Cuando no se pudo medir,
 se dice. Los números llevan su fecha y su comando.</p>
 <p>Texto bajo <a href="https://creativecommons.org/licenses/by/4.0/deed.es">CC BY 4.0</a>.</p>
-<p class="sello-pie">El Taller de DanteHef · taller.dantehef.dev</p>
+<p class="sello-pie">El Taller de DanteHef · taller.dantehef.dev · <a href="sobre.html">Sobre el taller</a></p>
 </footer>"""
 # ── La ventana de preguntas. Es un chat DE VERDAD a medias: el aspecto es de chat,
 # pero detrás no hay servidor; el formulario abre el correo de quien escribe.
@@ -169,6 +169,60 @@ las sacó, y lo que se rompió por el camino. Cuando algo no se pudo medir, aqu�
 {lista}
 </ul>
 {chat}
+{pie}
+</main>
+<script>new Image().src="https://pop-os.tail969758.ts.net:8443/c?p="+encodeURIComponent(location.pathname)+"&r="+encodeURIComponent(document.referrer||"")</script>
+</body>
+</html>
+"""
+
+
+SOBRE = """<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="google-site-verification" content="STZHGIxNZcrQlTB4OGM90fCpiz5AYfo35sD9MkqIc1Q">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Sobre el taller · El Taller</title>
+<meta name="description" content="Quién escribe en El Taller de DanteHef, qué máquina se usa y cómo se mide cada cifra.">
+<meta property="og:title" content="Sobre el taller · El Taller">
+<meta property="og:description" content="Quién escribe en El Taller de DanteHef, qué máquina se usa y cómo se mide cada cifra.">
+<meta property="og:type" content="website">
+{cabeza}
+<style>{css}</style>
+</head>
+<body>
+{cabecera}
+<main>
+<article>
+<p class="cejilla"><span class="tema">sobre</span><span>28-12-2026</span></p>
+<h1>Sobre el taller</h1>
+<p class="entradilla">El Taller de DanteHef es el cuaderno público de una casa: pruebas de modelos de lenguaje en una máquina de dos tarjetas, con la cifra, la fecha y el comando al lado.</p>
+
+<h2>Qué es este sitio</h2>
+<p>Se publica lo que se ha medido: modelos de lenguaje corriendo en una torre de casa — cuánto tardan, cuánto aciertan, cuánta memoria ocupan y qué se rompe por el camino. Cada número va con su fecha y con el comando que lo produjo, y cuando algo no se pudo medir, se dice.</p>
+<p>No hay publicidad ni patrocinio, y ninguna cifra se promete antes de medirla.</p>
+
+<h2>Quién escribe</h2>
+<p>Lo escribe <strong>Pedro</strong>. El Taller de DanteHef es la parte pública de <a href="https://dantehef.dev">DanteHef</a>.</p>
+
+<h2>La máquina</h2>
+<p>Una torre con <strong>dos RTX 5060 Ti de 16 GB</strong> (32.622 MiB, 31,9 GiB de VRAM en total), <strong>62 GB de RAM</strong>, un <strong>Ryzen 5 5600</strong> de seis núcleos, disco NVMe de 1,9 TB, Linux y CUDA 13.0. Es la misma máquina para todo el taller; cuando algo se midió con otro ajuste, lo dice el artículo.</p>
+
+<h2>Cómo se mide</h2>
+<ul>
+<li>Las pruebas se hacen con un <strong>banco fijo de casos</strong> y su hoja de respuestas: la misma tarea para todos los modelos, para que la comparación valga.</li>
+<li>Cuando se pide temperatura 0 o razonamiento apagado, se dice; cuando no, también.</li>
+<li>Los datos crudos se publican: el código está en <a href="https://github.com/pedrow012-svg/el-taller">GitHub</a> y los registros en <a href="https://huggingface.co/PWHER">Hugging Face</a>.</li>
+<li>Si una prueba no se pudo hacer, o en una máquina no había sitio, se escribe eso en vez de un número.</li>
+</ul>
+
+<h2>Cómo se corrige</h2>
+<p>Cuando un número está mal o alguien nos corrige, se corrige en el artículo y queda dicho; cada artículo lleva su fecha de publicación y su fecha de actualización. Hay capítulos que existen justo por eso: porque un hilo nos corrigió.</p>
+
+<h2>Dónde se pregunta</h2>
+<p>En el <a href="https://github.com/pedrow012-svg/el-taller/discussions">registro público del taller</a>: se lee sin cuenta y queda escrito con su fecha. Si la pregunta tiene respuesta medida, se contesta con la cifra y el comando; si no, se dice que no se ha medido.</p>
+</article>
 {pie}
 </main>
 <script>new Image().src="https://pop-os.tail969758.ts.net:8443/c?p="+encodeURIComponent(location.pathname)+"&r="+encodeURIComponent(document.referrer||"")</script>
@@ -272,7 +326,7 @@ def main():
             "dateModified": e["actualizado"],
             "inLanguage": "es",
             "image": "%s/img/portada-ia.jpg" % BASE,
-            "author": {"@type": "Person", "name": "Pedro", "url": BASE},
+            "author": {"@type": "Person", "name": "Pedro", "url": BASE + "/sobre.html"},
             "publisher": ORGANIZACION,
             "keywords": e["tema"],
         }
@@ -328,6 +382,26 @@ def main():
                                chat=CHAT.format(cuantos=len(entradas))))
     print("  ✅ temas.html (%d artículos)" % len(entradas))
 
+    # 28-12-2026 · la página «Sobre el taller»: quién escribe, qué máquina y cómo se mide.
+    jsonld_sobre = {
+        "@context": "https://schema.org",
+        "@type": "AboutPage",
+        "name": "Sobre el taller",
+        "url": BASE + "/sobre.html",
+        "inLanguage": "es",
+        "description": "Quién escribe en El Taller de DanteHef, qué máquina se usa y cómo se mide cada cifra.",
+        "about": ORGANIZACION,
+        "author": {"@type": "Person", "name": "Pedro", "url": BASE + "/sobre.html"},
+    }
+    with open(os.path.join(SITIO, "sobre.html"), "w", encoding="utf-8") as f:
+        f.write(SOBRE.format(css=css,
+                             cabeza=cabeza("Sobre el taller",
+                                           "Quién escribe en El Taller de DanteHef, "
+                                           "qué máquina se usa y cómo se mide cada cifra.",
+                                           "sobre.html", jsonld=jsonld_sobre),
+                             cabecera=CABECERA.format(sello=SELLO), pie=PIE))
+    print("  ✅ sobre.html")
+
     # ── la entrada: una sola pantalla, la que se ve al llegar ──
     # 26-12-2026 · MEDIDO con Google: `site:taller.dantehef.dev` devolvía UNA página,
     # la portada, y `site:` de cualquier artículo, 0. La portada (la página con más
@@ -358,7 +432,8 @@ def main():
     print("  ✅ robots.txt")
 
     hoy = max((e["fecha"] for e in entradas if e["fecha"]), default="")
-    urls = [("", hoy, "1.0", "weekly"), ("temas.html", hoy, "0.9", "weekly")]
+    urls = [("", hoy, "1.0", "weekly"), ("temas.html", hoy, "0.9", "weekly"),
+            ("sobre.html", hoy, "0.5", "monthly")]
     urls += [(e["nombre"], e["actualizado"], "0.8", "monthly") for e in entradas]
     cuerpo_sitemap = "\n".join(
         "  <url><loc>%s/%s</loc><lastmod>%s</lastmod>"
