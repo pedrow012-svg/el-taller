@@ -6,16 +6,16 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>El Taller de DanteHef · pruebas de modelos de lenguaje sobre máquina casera</title>
 <meta name="description" content="Pruebas de modelos de lenguaje sobre máquina casera. Datos públicos y contrastables.">
-<link rel="canonical" href="https://taller.dantehef.dev/">
-<link rel="alternate" hreflang="es" href="https://taller.dantehef.dev/">
+<link rel="canonical" href="https://taller.dantehef.dev/es/">
+<link rel="alternate" hreflang="es" href="https://taller.dantehef.dev/es/">
 <link rel="alternate" hreflang="en" href="https://taller.dantehef.dev/en/">
-<link rel="alternate" hreflang="x-default" href="https://taller.dantehef.dev/">
+<link rel="alternate" hreflang="x-default" href="https://taller.dantehef.dev/en/">
 <meta name="theme-color" content="#0a0a0a">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="El Taller de DanteHef">
 <meta property="og:locale" content="es_ES">
-<meta property="og:url" content="https://taller.dantehef.dev/">
+<meta property="og:url" content="https://taller.dantehef.dev/es/">
 <meta property="og:title" content="El Taller de DanteHef · pruebas de modelos de lenguaje sobre máquina casera">
 <meta property="og:description" content="Pruebas de modelos de lenguaje sobre máquina casera. Datos públicos y contrastables.">
 <meta property="og:image" content="https://taller.dantehef.dev/img/portada-ia.jpg">
@@ -24,9 +24,9 @@
 <script type="application/ld+json">
 {"@context":"https://schema.org","@type":"WebSite","name":"El Taller de DanteHef",
  "alternateName":"El Taller",
- "url":"https://taller.dantehef.dev/","inLanguage":"es",
+ "url":"https://taller.dantehef.dev/es/","inLanguage":"es",
  "description":"Pruebas de modelos de lenguaje sobre máquina casera. Datos públicos y contrastables.",
- "publisher":{"@type":"Organization","name":"El Taller de DanteHef","url":"https://taller.dantehef.dev/",
+ "publisher":{"@type":"Organization","name":"El Taller de DanteHef","url":"https://taller.dantehef.dev/es/",
   "sameAs":["https://dantehef.dev","https://piel.dantehef.dev"],
   "parentOrganization":{"@type":"Organization","name":"DanteHef","url":"https://dantehef.dev"}}}
 </script>
@@ -157,9 +157,9 @@ body{
 
 <div class="fondo">
   <picture>
-    <source media="(max-width: 820px)" srcset="img/portada-ia-1280.webp" type="image/webp">
-    <source srcset="img/portada-ia.webp" type="image/webp">
-    <img src="img/portada-ia.jpg" alt="" aria-hidden="true">
+    <source media="(max-width: 820px)" srcset="../img/portada-ia-1280.webp" type="image/webp">
+    <source srcset="../img/portada-ia.webp" type="image/webp">
+    <img src="../img/portada-ia.jpg" alt="" aria-hidden="true">
   </picture>
 </div>
 <div class="estrellas"></div>
@@ -171,8 +171,8 @@ body{
     <p class="lema">Pruebas de modelos de lenguaje sobre <span class="fuerte">máquina casera</span>.<br>
       Datos <span class="fuerte">públicos</span> y <span class="fuerte">contrastables</span>.</p>
     <p class="direccion">taller.dantehef.dev</p>
-    <p class="direccion">o en <a href="en/index.html" hreflang="en" lang="en" onclick="localStorage.setItem('taller_idioma','en')">English</a></p>
-    <a class="entrar" href="temas.html">Entrar <span class="flecha">→</span></a>
+    <p class="direccion">o en <a href="../en/index.html" hreflang="en" lang="en">English</a></p>
+    <a class="entrar" href="../temas.html">Entrar <span class="flecha">→</span></a>
     <nav class="ultimos">
       <h2>Lo último</h2>
       {ultimos}
@@ -181,26 +181,10 @@ body{
 </main>
 
 <div class="pie">
-  <span><a href="https://taller.dantehef.dev">taller.dantehef.dev</a> · <a href="sobre.html">Sobre el taller</a> · <a href="en/index.html" hreflang="en" lang="en">English</a> · medido en casa, sin patrocinio</span>
+  <span><a href="https://taller.dantehef.dev/es/">taller.dantehef.dev</a> · <a href="../sobre.html">Sobre el taller</a> · <a href="../en/index.html" hreflang="en" lang="en">English</a> · medido en casa, sin patrocinio</span>
   <span>Imagen: <a href="https://commons.wikimedia.org/wiki/File:Artificial-Intelligence.jpg">Pixabay · CC0</a> · vía Wikimedia Commons</span>
 </div>
 
 <script>new Image().src="https://pop-os.tail969758.ts.net:8447/c?p="+encodeURIComponent(location.pathname)+"&r="+encodeURIComponent(document.referrer||"")</script>
-<script>
-/* 31-12-2026 · el que llega con el navegador en inglés, a la versión inglesa.
-   Palabra de 👑: lo abrió en el móvil, sin wifi, y le salió en castellano.
-   NO se redirige a un buscador (Googlebot va en inglés y se escondería el español),
-   ni a quien ha elegido castellano a mano (localStorage), ni a quien pide ?es */
-(function(){
-  try{
-    var guardado = localStorage.getItem('taller_idioma');
-    var lista = (navigator.languages && navigator.languages.length) ? navigator.languages : [navigator.language || ''];
-    var prefiere = String(lista[0] || '').toLowerCase();
-    var buscador = /bot|crawler|spider|slurp|preview|facebookexternalhit|bingpreview/i.test(navigator.userAgent || '');
-    if(!prefiere || buscador || guardado === 'es' || /(\?|&)es(=|&|$)/.test(location.search)) return;
-    if(prefiere.indexOf('es') !== 0) location.replace('en/index.html' + location.search + location.hash);
-  }catch(e){}
-})();
-</script>
 </body>
 </html>

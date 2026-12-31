@@ -16,6 +16,11 @@ ARTICULOS = os.path.join(AQUI, "articulos")
 ARTICULOS_EN = os.path.join(AQUI, "articulos", "en")
 SITIO = os.path.join(AQUI, "sitio")
 SITIO_EN = os.path.join(SITIO, "en")
+# 31-12-2026 · EL INGLÉS ES EL IDIOMA POR DEFECTO (palabra de 👑: «quiero que el idioma
+# por defecto el inglés»). La raíz manda a /en/ y la portada española pasa a /es/.
+# Los artículos en español NO se mueven: siguen en la raíz, que es donde los tiene
+# Google desde noviembre, y hreflang ya los empareja con los de /en/.
+SITIO_ES = os.path.join(SITIO, "es")
 CSS = os.path.join(AQUI, "plantilla", "estilo.css")
 ENTRADA = os.path.join(AQUI, "plantilla", "entrada.html")
 INDEXNOW_CLAVE = "ef712d55bfa6505f1a85ce7d9ef26244"   # clave de IndexNow (indexnow.org, 20-11-2026)
@@ -85,7 +90,7 @@ SELLO = """<svg viewBox="0 0 32 32" width="26" height="26" aria-hidden="true"><d
 
 CABECERA = """<header class="casa">
 <p class="marca">{sello}<a href="temas.html">El Taller</a></p>
-<p class="lema"><a href="index.html">Portada</a> · <a href="sobre.html">Sobre el taller</a> · <strong>medido en casa</strong>, cifras con fecha y comando · {cambio}</p>
+<p class="lema"><a href="es/index.html">Portada</a> · <a href="sobre.html">Sobre el taller</a> · <strong>medido en casa</strong>, cifras con fecha y comando · {cambio}</p>
 </header>"""
 
 CABECERA_EN = """<header class="casa">
@@ -403,6 +408,28 @@ SOBRE_EN = """<!doctype html>
 """
 
 
+RAIZ_A_INGLES = """<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>El Taller de DanteHef</title>
+<link rel="canonical" href="{base}/en/">
+<link rel="alternate" hreflang="es" href="{base}/es/">
+<link rel="alternate" hreflang="en" href="{base}/en/">
+<link rel="alternate" hreflang="x-default" href="{base}/en/">
+<meta http-equiv="refresh" content="0; url=en/">
+<meta name="robots" content="noindex, follow">
+<script>location.replace("en/" + location.search + location.hash)</script>
+</head>
+<body>
+<p>El Taller de DanteHef · <a href="en/">English</a> · <a href="es/">Español</a></p>
+<script>new Image().src="https://pop-os.tail969758.ts.net:8447/c?p="+encodeURIComponent(location.pathname)+"&r="+encodeURIComponent(document.referrer||"")</script>
+</body>
+</html>
+"""
+
+
 def parte_cabecera(texto):
     """Separa `clave: valor` del principio del fichero. Devuelve (meta, cuerpo)."""
     meta, lineas = {}, texto.split("\n")
@@ -537,10 +564,10 @@ def main():
             cuerpo=cuerpo_html,
             cabecera=CABECERA.format(sello=SELLO, cambio=(
                 '<a href="en/%s" hreflang="en" lang="en" '
-                'onclick="localStorage.setItem(\'taller_idioma\',\'en\')">English</a>' % e["nombre"]
+                '>English</a>' % e["nombre"]
                 if e["nombre"] in nombres_en
                 else '<a href="en/index.html" hreflang="en" lang="en" '
-                     'onclick="localStorage.setItem(\'taller_idioma\',\'en\')">English</a>')),
+                     '>English</a>')),
             vecinos="\n".join(vecinos),
             pie=PIE,
             css=css,
@@ -597,7 +624,7 @@ def main():
             cuerpo=cuerpo_html,
             cabecera=CABECERA_EN.format(sello=SELLO, cambio=(
                 '<a href="../%s" hreflang="es" lang="es" '
-                'onclick="localStorage.setItem(\'taller_idioma\',\'es\')">Español</a>' % e["nombre"])),
+                '>Español</a>' % e["nombre"])),
             vecinos="\n".join(vecinos),
             pie=PIE_EN,
             css=css,
@@ -637,7 +664,7 @@ def main():
                                cabecera=CABECERA.format(
                                    sello=SELLO,
                                    cambio='<a href="en/index.html" hreflang="en" lang="en" '
-                                          'onclick="localStorage.setItem(\'taller_idioma\',\'en\')">English</a>'),
+                                          '>English</a>'),
                                pie=PIE,
                                chat=CHAT.format(cuantos=len(entradas))))
     print("  ✅ temas.html (%d artículos)" % len(entradas))
@@ -663,7 +690,7 @@ def main():
                              cabecera=CABECERA.format(
                                  sello=SELLO,
                                  cambio='<a href="en/sobre.html" hreflang="en" lang="en" '
-                                        'onclick="localStorage.setItem(\'taller_idioma\',\'en\')">English</a>'),
+                                        '>English</a>'),
                              pie=PIE))
     print("  ✅ sobre.html")
 
@@ -695,11 +722,12 @@ def main():
             f.write(PORTADA_EN.format(
                 css=css, lista=lista_en, cuantos=len(entradas_en),
                 cabeza=cabeza("Topics", "Real measurements of language models on home hardware.",
-                              "en/index.html", jsonld=jsonld_indice_en, lang="en", alt="index.html"),
+                              "en/index.html", jsonld=jsonld_indice_en, lang="en",
+                              alt="es/index.html"),
                 cabecera=CABECERA_EN.format(
                     sello=SELLO,
-                    cambio='<a href="../index.html" hreflang="es" lang="es" '
-                           'onclick="localStorage.setItem(\'taller_idioma\',\'es\')">Español</a>'),
+                    cambio='<a href="../es/index.html" hreflang="es" lang="es" '
+                           '>Español</a>'),
                 pie=PIE_EN, chat=CHAT_EN.format(cuantos=len(entradas_en))))
         print("  ✅ en/index.html (%d artículos)" % len(entradas_en))
 
@@ -725,7 +753,7 @@ def main():
                 cabecera=CABECERA_EN.format(
                     sello=SELLO,
                     cambio='<a href="../sobre.html" hreflang="es" lang="es" '
-                           'onclick="localStorage.setItem(\'taller_idioma\',\'es\')">Español</a>'),
+                           '>Español</a>'),
                 pie=PIE_EN))
         print("  ✅ en/sobre.html")
 
@@ -735,16 +763,25 @@ def main():
     # autoridad del dominio) no enlazaba ni a un artículo: todo pasaba por temas.html.
     # Se le ponen los tres últimos, con su fecha y su título corto de buscador.
     ultimos = "\n      ".join(
-        '<a href="%s"><span class="f">%s-%s</span>%s</a>'
+        '<a href="../%s"><span class="f">%s-%s</span>%s</a>'
         % (e["nombre"], e["fecha"][8:10], e["fecha"][5:7],
            html.escape(limpia_titulo(e["titulo_seo"])))
         for e in entradas[:3])
     with open(ENTRADA, encoding="utf-8") as f:
         entrada = (f.read().replace("{cuantos}", str(len(entradas)))
                    .replace("{ultimos}", ultimos))
-    with open(os.path.join(SITIO, "index.html"), "w", encoding="utf-8") as f:
+    # 31-12-2026 · la portada española pasa a es/ (antes era la raíz)
+    os.makedirs(SITIO_ES, exist_ok=True)
+    with open(os.path.join(SITIO_ES, "index.html"), "w", encoding="utf-8") as f:
         f.write(entrada)
-    print("  ✅ index.html (la entrada)")
+    print("  ✅ es/index.html (la portada en español)")
+
+    # ── la raíz: el inglés es el idioma por defecto, así que manda a /en/ ──
+    # Página de paso (meta refresh + location.replace, sin JavaScript obligatorio),
+    # canónica a /en/ y con el píxel del contador, que también cuenta esta entrada.
+    with open(os.path.join(SITIO, "index.html"), "w", encoding="utf-8") as f:
+        f.write(RAIZ_A_INGLES.format(base=BASE))
+    print("  ✅ index.html (la raíz manda a /en/)")
 
     # 17-11-2026 · El nombre propio del taller. GitHub Pages lee esto para saber
     # qué dominio sirve: si se pierde al reconstruir, el sitio vuelve a la dirección
@@ -759,12 +796,14 @@ def main():
     print("  ✅ robots.txt")
 
     hoy = max((e["fecha"] for e in entradas if e["fecha"]), default="")
-    urls = [("", hoy, "1.0", "weekly"), ("temas.html", hoy, "0.9", "weekly"),
+    urls = [("en/", max((e["fecha"] for e in entradas_en if e["fecha"]), default=hoy),
+             "1.0", "weekly"),
+            ("temas.html", hoy, "0.9", "weekly"), ("es/", hoy, "0.8", "monthly"),
             ("sobre.html", "2026-12-28", "0.5", "monthly")]
     urls += [(e["nombre"], e["actualizado"], "0.8", "monthly") for e in entradas]
     if entradas_en:
         hoy_en = max((e["fecha"] for e in entradas_en if e["fecha"]), default="")
-        urls += [("en/", hoy_en, "0.9", "weekly"), ("en/sobre.html", "2026-12-31", "0.5", "monthly")]
+        urls += [("en/sobre.html", "2026-12-31", "0.5", "monthly")]
         urls += [("en/" + e["nombre"], e["actualizado"], "0.8", "monthly") for e in entradas_en]
     cuerpo_sitemap = "\n".join(
         "  <url><loc>%s/%s</loc><lastmod>%s</lastmod>"
