@@ -1,0 +1,414 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="google-site-verification" content="STZHGIxNZcrQlTB4OGM90fCpiz5AYfo35sD9MkqIc1Q">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Qwen4 en dos RTX 5060 Ti: split y tensor no arrancan, peer da +6 % · El Taller</title>
+<meta name="description" content="El mismo paquete Qwen4-35B-A3B STQ de 3.000 bpw probado con una tarjeta (140,7 tok/s) y con dos en tres modos. Split y tensor se niegan en cinco segundos con un error del formato; peer arranca y da 149,2 tok/s (+6,0 %), pero no libera la RAM y se lleva la tarjeta donde vive la voz de la casa.">
+<meta property="og:title" content="Qwen4 en dos RTX 5060 Ti: split y tensor no arrancan, peer da +6 %">
+<meta property="og:description" content="El mismo paquete Qwen4-35B-A3B STQ de 3.000 bpw probado con una tarjeta (140,7 tok/s) y con dos en tres modos. Split y tensor se niegan en cinco segundos con un error del formato; peer arranca y da 149,2 tok/s (+6,0 %), pero no libera la RAM y se lleva la tarjeta donde vive la voz de la casa.">
+<meta property="og:type" content="article">
+<link rel="canonical" href="https://taller.dantehef.dev/16-el-qwen4-en-dos-tarjetas-split-y-tensor-no-arrancan.html">
+<meta name="theme-color" content="#0a0a0a">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<meta property="og:site_name" content="El Taller de DanteHef">
+<meta property="og:locale" content="es_ES">
+<meta property="og:locale:alternate" content="en_US">
+<meta property="og:url" content="https://taller.dantehef.dev/16-el-qwen4-en-dos-tarjetas-split-y-tensor-no-arrancan.html">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="alternate" hreflang="es" href="https://taller.dantehef.dev/16-el-qwen4-en-dos-tarjetas-split-y-tensor-no-arrancan.html">
+<link rel="alternate" hreflang="en" href="https://taller.dantehef.dev/en/16-el-qwen4-en-dos-tarjetas-split-y-tensor-no-arrancan.html">
+<link rel="alternate" hreflang="x-default" href="https://taller.dantehef.dev/16-el-qwen4-en-dos-tarjetas-split-y-tensor-no-arrancan.html">
+<meta property="og:image" content="https://taller.dantehef.dev/img/portada-ia.jpg">
+<meta name="twitter:image" content="https://taller.dantehef.dev/img/portada-ia.jpg">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BlogPosting", "headline": "El Qwen4 en dos tarjetas: split y tensor no arrancan, y peer da un 6 % que se come la tarjeta de la voz", "description": "El mismo paquete Qwen4-35B-A3B STQ de 3.000 bpw probado con una tarjeta (140,7 tok/s) y con dos en tres modos. Split y tensor se niegan en cinco segundos con un error del formato; peer arranca y da 149,2 tok/s (+6,0 %), pero no libera la RAM y se lleva la tarjeta donde vive la voz de la casa.", "url": "https://taller.dantehef.dev/16-el-qwen4-en-dos-tarjetas-split-y-tensor-no-arrancan.html", "mainEntityOfPage": "https://taller.dantehef.dev/16-el-qwen4-en-dos-tarjetas-split-y-tensor-no-arrancan.html", "datePublished": "2026-12-31", "dateModified": "2026-12-31", "inLanguage": "es", "image": "https://taller.dantehef.dev/img/portada-ia.jpg", "author": {"@type": "Person", "name": "Pedro", "url": "https://taller.dantehef.dev/sobre.html"}, "publisher": {"@type": "Organization", "name": "El Taller de DanteHef", "url": "https://taller.dantehef.dev/", "sameAs": ["https://dantehef.dev", "https://piel.dantehef.dev"], "parentOrganization": {"@type": "Organization", "name": "DanteHef", "url": "https://dantehef.dev"}}, "keywords": "medidas"}</script>
+<style>/* ═══════════════════════════════════════════════════════════════════════
+   EL TALLER · hoja de estilo del INTERIOR
+   Paleta del Panel DanteHef: negro #0a0a0a / #0d0d0d y cian neón #00f2ff,
+   con los brillos de la casa. Sin fuentes de fuera, sin imágenes, sin JS.
+   ═══════════════════════════════════════════════════════════════════════ */
+
+:root{
+  --negro:#0a0a0a;
+  --panel:#0d0d0d;
+  --panel2:#111314;
+  --cian:#00f2ff;
+  --cian-te:#00d4e6;
+  --tinta:#e9f4f6;
+  --tenue:#8ea3a8;
+  --apagado:#5d7276;
+  --linea:rgba(0,242,255,.14);
+  --linea-fuerte:rgba(0,242,255,.32);
+  --brillo:0 0 15px rgba(0,242,255,.45), 0 0 40px rgba(0,242,255,.18);
+  --serif:"Iowan Old Style","Palatino Linotype",Palatino,Georgia,"Times New Roman",serif;
+  --texto:system-ui,-apple-system,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;
+  --mono:ui-monospace,SFMono-Regular,"SF Mono",Menlo,Consolas,monospace;
+}
+
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{
+  margin:0; background:var(--negro); color:var(--tinta);
+  font:17px/1.7 var(--texto); -webkit-font-smoothing:antialiased;
+}
+/* el cielo de puntos del panel, muy tenue y fijo */
+body::before{
+  content:""; position:fixed; inset:0; z-index:0; pointer-events:none; opacity:.5;
+  background-image:
+    radial-gradient(1px 1px at 8% 12%, rgba(0,242,255,.35), transparent),
+    radial-gradient(1px 1px at 24% 72%, rgba(0,242,255,.3), transparent),
+    radial-gradient(1px 1px at 41% 28%, rgba(0,242,255,.28), transparent),
+    radial-gradient(1px 1px at 63% 84%, rgba(0,242,255,.26), transparent),
+    radial-gradient(1px 1px at 78% 18%, rgba(0,242,255,.3), transparent),
+    radial-gradient(1px 1px at 91% 58%, rgba(0,242,255,.22), transparent),
+    radial-gradient(1px 1px at 52% 52%, rgba(255,255,255,.14), transparent);
+  animation:titila 11s ease-in-out infinite alternate;
+}
+@keyframes titila{from{opacity:.28}to{opacity:.6}}
+
+/* ── barra de progreso de lectura: CSS puro ── */
+@keyframes crece{from{transform:scaleX(0)}to{transform:scaleX(1)}}
+.progreso{
+  position:fixed; inset:0 0 auto 0; height:2px; z-index:50;
+  background:linear-gradient(90deg, var(--cian), rgba(0,242,255,.25));
+  box-shadow:0 0 12px rgba(0,242,255,.8);
+  transform:scaleX(0); transform-origin:0 50%;
+  animation:crece linear both; animation-timeline:scroll(root);
+}
+
+/* ── cabecera pegada ── */
+.casa{
+  position:sticky; top:0; z-index:40; display:flex; align-items:center; gap:1.2rem;
+  padding:.9rem clamp(1rem,4vw,2.4rem);
+  background:rgba(10,10,10,.86); backdrop-filter:blur(10px);
+  border-bottom:1px solid var(--linea);
+}
+.marca{
+  margin:0; display:flex; align-items:center; gap:.65rem;
+  font-family:var(--mono); font-size:.82rem; letter-spacing:.24em; text-transform:uppercase;
+}
+.marca a{color:var(--tinta); text-decoration:none}
+.marca a:hover{color:var(--cian); text-shadow:var(--brillo)}
+.marca .sello{
+  width:28px; height:28px; flex:none; border-radius:8px; display:grid; place-items:center;
+  color:var(--negro); font-weight:800; font-size:.76rem; font-family:var(--mono);
+  background:var(--cian); box-shadow:0 0 18px rgba(0,242,255,.6);
+}
+.lema{margin:0 0 0 auto; color:var(--apagado); font-size:.8rem; letter-spacing:.06em}
+.lema a{color:var(--tenue); text-decoration:none; border-bottom:1px solid var(--linea)}
+.lema a:hover{color:var(--cian)}
+
+/* ── columna ── */
+main.ancho{max-width:68rem}
+main{position:relative; z-index:1; max-width:48rem; margin:0 auto; padding:0 clamp(1.1rem,4vw,2rem) 5rem}
+
+/* ── portada del interior ── */
+.portada{padding:clamp(2.6rem,7vw,4.6rem) 0 2.4rem; border-bottom:1px solid var(--linea)}
+.portada .ojo{
+  font-family:var(--mono); font-size:.7rem; letter-spacing:.24em; text-transform:uppercase;
+  color:var(--cian); margin:0 0 1.1rem; text-shadow:0 0 16px rgba(0,242,255,.5);
+}
+.portada h1{
+  font-family:var(--serif); font-weight:600; letter-spacing:-.015em; line-height:1.1;
+  font-size:clamp(2rem,5.4vw,3.1rem); margin:0 0 1rem;
+}
+.portada .entrada{font-size:1.1rem; color:var(--tenue); margin:0; max-width:38rem}
+.datos{
+  display:flex; flex-wrap:wrap; gap:.4rem .9rem; margin:1.4rem 0 0; padding:0; list-style:none;
+  font-family:var(--mono); font-size:.72rem; color:var(--apagado); letter-spacing:.06em;
+}
+.datos li + li::before{content:"·"; margin-right:.9rem; color:var(--linea-fuerte)}
+
+/* ── artículos ── */
+article{padding-top:2.4rem}
+.cejilla{
+  display:flex; flex-wrap:wrap; gap:.5rem .9rem; align-items:center;
+  font-family:var(--mono); font-size:.72rem; letter-spacing:.1em; text-transform:uppercase;
+  color:var(--apagado); margin:0 0 1rem;
+}
+.cejilla .tema{
+  color:var(--cian); border:1px solid var(--linea-fuerte); border-radius:99px;
+  padding:.1rem .6rem; background:rgba(0,242,255,.06); box-shadow:0 0 12px rgba(0,242,255,.18);
+}
+article h1{
+  font-family:var(--serif); font-weight:600; letter-spacing:-.02em; line-height:1.1;
+  font-size:clamp(1.8rem,5vw,2.8rem); margin:0 0 1rem;
+}
+.entradilla{
+  font-size:1.12rem; line-height:1.6; color:var(--tenue); margin:0 0 2rem;
+  padding-bottom:1.9rem; border-bottom:1px solid var(--linea);
+}
+article h2{
+  font-family:var(--serif); font-weight:600; font-size:1.45rem; line-height:1.28; margin:2.9rem 0 .9rem;
+  scroll-margin-top:5rem;
+}
+article h2::before{
+  content:""; display:block; width:2.4rem; height:2px; margin-bottom:.7rem;
+  background:var(--cian); box-shadow:0 0 12px rgba(0,242,255,.8);
+}
+article h3{font-size:1.12rem; margin:1.9rem 0 .5rem; color:var(--tinta)}
+p{margin:0 0 1.15rem}
+strong{font-weight:650; color:#fff}
+em{font-style:italic; color:var(--tenue)}
+a{color:var(--cian); text-decoration:none; border-bottom:1px solid rgba(0,242,255,.3); transition:border-color .15s, text-shadow .15s}
+a:hover{border-bottom-color:var(--cian); text-shadow:0 0 14px rgba(0,242,255,.5)}
+
+/* cita */
+blockquote{
+  margin:1.7rem 0; padding:.95rem 1.3rem; border-left:2px solid var(--cian);
+  background:linear-gradient(90deg, rgba(0,242,255,.08), rgba(0,242,255,.01));
+  border-radius:0 10px 10px 0; font-family:var(--serif); font-size:1.08rem; line-height:1.55;
+  color:#dff6f8; box-shadow:inset 1px 0 0 rgba(0,242,255,.5);
+}
+blockquote p{margin:0}
+
+/* código */
+code{
+  font-family:var(--mono); font-size:.87em; background:rgba(0,242,255,.10);
+  color:#9df7ff; padding:.12em .38em; border-radius:5px; word-break:break-word;
+}
+pre{
+  margin:1.6rem 0; padding:1rem 1.15rem; overflow:auto; background:var(--panel);
+  border:1px solid var(--linea); border-radius:12px; font-size:.85rem; line-height:1.6;
+  box-shadow:0 0 30px rgba(0,242,255,.06), inset 0 0 0 1px rgba(0,0,0,.4);
+}
+pre code{background:none; color:#cdeff2; padding:0; font-size:1em}
+
+/* tablas: las cifras son el argumento */
+figure{margin:2rem 0}
+figcaption{font-family:var(--mono); font-size:.72rem; color:var(--apagado); margin-top:.6rem}
+.tabla{
+  overflow-x:auto; border:1px solid var(--linea); border-radius:12px; background:var(--panel);
+  box-shadow:0 0 30px rgba(0,242,255,.06);
+}
+table{border-collapse:collapse; width:100%; font-size:.92rem; margin:1.6rem 0}
+.tabla table{margin:0}
+thead th{
+  text-align:left; font-family:var(--mono); font-size:.69rem; letter-spacing:.12em; text-transform:uppercase;
+  color:var(--cian); font-weight:600; padding:.8rem 1rem;
+  border-bottom:1px solid var(--linea-fuerte); background:rgba(0,242,255,.05);
+}
+td,th{padding:.7rem 1rem; border-bottom:1px solid rgba(0,242,255,.08); vertical-align:top}
+tbody tr:last-child td{border-bottom:0}
+tbody tr:hover td{background:rgba(0,242,255,.06)}
+td code{font-size:.83em}
+
+/* dibujos */
+.dibujo{
+  margin:2.1rem 0; padding:1.2rem; background:var(--panel); border:1px solid var(--linea);
+  border-radius:14px; box-shadow:0 0 34px rgba(0,242,255,.07);
+}
+.dibujo svg{display:block; width:100%; height:auto}
+
+hr{border:0; border-top:1px solid var(--linea); margin:2.8rem 0}
+
+/* ── tarjetas del índice ── */
+.rejilla{display:grid; gap:1rem; margin:2.4rem 0 0; padding:0; list-style:none}
+@media (min-width:46rem){.rejilla{grid-template-columns:1fr 1fr}}
+.tarjeta{
+  position:relative; display:flex; flex-direction:column; gap:.55rem; padding:1.35rem 1.45rem;
+  background:linear-gradient(180deg, var(--panel2), var(--panel));
+  border:1px solid var(--linea); border-radius:16px;
+  transition:transform .18s, border-color .18s, box-shadow .18s;
+}
+.tarjeta:hover{
+  transform:translateY(-3px); border-color:var(--linea-fuerte);
+  box-shadow:0 0 26px rgba(0,242,255,.18), 0 14px 34px -22px rgba(0,0,0,.9);
+}
+.tarjeta .num{font-family:var(--mono); font-size:.7rem; color:var(--cian); letter-spacing:.18em}
+.tarjeta h2{font-family:var(--serif); font-size:1.16rem; line-height:1.28; margin:0; letter-spacing:-.01em}
+.tarjeta h2 a{color:var(--tinta); border:0}
+.tarjeta h2 a::after{content:""; position:absolute; inset:0; border-radius:16px}
+.tarjeta:hover h2 a{color:var(--cian)}
+.tarjeta .resumen{margin:0; color:var(--tenue); font-size:.9rem; line-height:1.55}
+.tarjeta .pie{
+  margin-top:auto; padding-top:.75rem; display:flex; gap:.8rem;
+  font-family:var(--mono); font-size:.69rem; color:var(--apagado); letter-spacing:.06em;
+}
+
+/* ── la ventana de preguntas: un chat de la casa ── */
+.chat{
+  margin:3.4rem 0 0; border:1px solid var(--linea); border-radius:18px; overflow:hidden;
+  background:linear-gradient(180deg, var(--panel2), var(--panel));
+  box-shadow:0 0 40px rgba(0,242,255,.08);
+}
+.chat .barra{
+  display:flex; align-items:center; gap:.6rem; padding:.75rem 1.1rem;
+  border-bottom:1px solid var(--linea); background:rgba(0,242,255,.05);
+  font-family:var(--mono); font-size:.72rem; letter-spacing:.12em; text-transform:uppercase; color:var(--tenue);
+}
+.chat .luz{width:8px;height:8px;border-radius:50%;background:var(--cian);box-shadow:0 0 12px var(--cian)}
+.chat .cuerpo{padding:1.3rem 1.3rem .6rem; display:flex; flex-direction:column; gap:.9rem}
+.burbuja{
+  max-width:88%; padding:.85rem 1.05rem; border-radius:14px; font-size:.94rem; line-height:1.55;
+}
+.burbuja.ellos{
+  align-self:flex-start; background:rgba(255,255,255,.045); border:1px solid var(--linea);
+  border-bottom-left-radius:4px; color:var(--tenue);
+}
+.burbuja.yo{
+  align-self:flex-end; background:rgba(0,242,255,.12); border:1px solid var(--linea-fuerte);
+  border-bottom-right-radius:4px; color:#d9fbff;
+}
+.chat form{display:flex; gap:.6rem; padding:.9rem 1.3rem 1.2rem; border-top:1px solid var(--linea)}
+.chat input[type=text]{
+  flex:1; background:var(--negro); border:1px solid var(--linea); border-radius:99px;
+  padding:.8rem 1.1rem; color:var(--tinta); font:15px/1.4 var(--texto); outline:none;
+  transition:border-color .15s, box-shadow .15s;
+}
+.chat input[type=text]::placeholder{color:var(--apagado)}
+.chat input[type=text]:focus{border-color:var(--cian); box-shadow:0 0 0 3px rgba(0,242,255,.12)}
+.chat button{
+  background:var(--cian); color:var(--negro); border:0; border-radius:99px; padding:.8rem 1.4rem;
+  font-family:var(--mono); font-size:.76rem; letter-spacing:.14em; text-transform:uppercase; font-weight:700;
+  cursor:pointer; box-shadow:0 0 20px rgba(0,242,255,.45); transition:transform .15s, box-shadow .15s;
+}
+.chat button:hover{transform:translateY(-1px); box-shadow:0 0 28px rgba(0,242,255,.7)}
+.chat .nota{
+  margin:0; padding:0 1.3rem 1.1rem; font-size:.78rem; color:var(--apagado);
+}
+.chat .nota a{color:var(--tenue)}
+
+/* ── pie ── */
+footer{
+  margin-top:4rem; padding-top:1.5rem; border-top:1px solid var(--linea);
+  color:var(--apagado); font-size:.86rem;
+}
+footer p{margin:0 0 .6rem}
+footer .sello-pie{
+  font-family:var(--mono); font-size:.7rem; letter-spacing:.14em; text-transform:uppercase; color:#3d4d51;
+}
+
+/* ── vecinos ── */
+.vecinos{display:flex; gap:1rem; margin-top:2.8rem; flex-wrap:wrap}
+.vecinos a{
+  flex:1 1 14rem; padding:.95rem 1.15rem; border:1px solid var(--linea); border-radius:14px;
+  background:var(--panel); color:var(--tinta); border-bottom:1px solid var(--linea);
+  transition:border-color .15s, transform .15s, box-shadow .15s;
+}
+.vecinos a:hover{border-color:var(--linea-fuerte); transform:translateY(-2px); box-shadow:0 0 22px rgba(0,242,255,.15); text-shadow:none}
+.vecinos .rotulo{
+  display:block; font-family:var(--mono); font-size:.68rem; color:var(--apagado);
+  text-transform:uppercase; letter-spacing:.16em; margin-bottom:.3rem;
+}
+
+@media (max-width:32rem){
+  body{font-size:16px}
+  .lema{display:none}
+}
+@media (prefers-reduced-motion:reduce){
+  *{animation:none!important; transition:none!important}
+  html{scroll-behavior:auto}
+}
+</style>
+</head>
+<body>
+<div class="progreso" aria-hidden="true"></div>
+<header class="casa">
+<p class="marca"><svg viewBox="0 0 32 32" width="26" height="26" aria-hidden="true"><defs><linearGradient id="g" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#e0a458"/><stop offset="1" stop-color="#b45309"/></linearGradient></defs><rect width="32" height="32" rx="8" fill="url(#g)"/><path d="M8 22V10h3v9h5v3H8zm9 0V10h7v3h-4v9h-3z" fill="#fff"/></svg><a href="temas.html">El Taller</a></p>
+<p class="lema"><a href="es/index.html">Portada</a> · <a href="sobre.html">Sobre el taller</a> · <strong>medido en casa</strong>, cifras con fecha y comando · <a href="en/16-el-qwen4-en-dos-tarjetas-split-y-tensor-no-arrancan.html" hreflang="en" lang="en" >English</a></p>
+</header>
+<main>
+<article>
+<p class="cejilla"><span class="tema">medidas</span><span>2026-12-31</span><span>4 min de lectura</span></p>
+<h1>El Qwen4 en dos tarjetas: split y tensor no arrancan, y peer da un 6 % que se come la tarjeta de la voz</h1>
+<p class="entradilla">El mismo paquete Qwen4-35B-A3B STQ de 3.000 bpw probado con una tarjeta (140,7 tok/s) y con dos en tres modos. Split y tensor se niegan en cinco segundos con un error del formato; peer arranca y da 149,2 tok/s (+6,0 %), pero no libera la RAM y se lleva la tarjeta donde vive la voz de la casa.</p>
+<p><strong>La pregunta era sencilla: si el Qwen4 de casa ya ocupa una tarjeta, ¿qué pasa si le damos la segunda?</strong> El 28 de diciembre, con otro paquete del mismo modelo (el NVFP4), las dos tarjetas dieron 209 a 250 tok/s contra 154 a 156 en peer. El 31 de diciembre repetí la prueba con el paquete que usamos de verdad, el STQ de 3.000 bpw, y <strong>el resultado no es el mismo: split y tensor se niegan a arrancar, y peer da un 6 % que nos cuesta la tarjeta de la voz</strong>.</p>
+<h2>Lo que se probó</h2>
+<p>Máquina: 2 × RTX 5060 Ti de 16 GB (Pop!_OS), Ryzen 5 5600, 62 GB de RAM. Motor Basalt v0.12.0, <strong>un proceso nuevo por cada modo</strong> en el puerto 8199 (la configuración viva de casa, la de <code>:8100</code>, no se tocó), misma configuración en los cuatro casos: contexto 32768, <code>kv=int8</code>, temperatura 0, razonamiento apagado, <code>vision=dynamic</code>, <code>ple-io=direct</code>.</p>
+<p>Paquete: <code>Qwen4-35B-A3B-STQ-3.000bpw-16GB.basalt</code>.</p>
+<p>Las cinco peticiones, siempre las mismas y en el mismo orden: cuatro cortas (33 a 57 tokens de entrada, 4 a 350 de salida) y una larga de <strong>9.115 tokens</strong> (la transcripción de un vídeo en español). <strong>Una corrida por modo.</strong></p>
+<p>El guion y los registros están guardados: <code>~/Orfeo_Core/medidas/qwen4_dos_tarjetas_31-12/</code> (<code>prueba.py</code>, <code>resultado.json</code>, las cuatro configuraciones y los cuatro registros).</p>
+<h2>Una tarjeta, que es lo que usamos de verdad</h2>
+<p>Carga en 19,1 s: <code>loaded 21.7GiB 11.2s cuda1=13.7GiB ram=8.0GiB</code>, <code>ram-experts=7.6GB</code>.</p>
+<p>Decode: 110,8 · 151,5 · 143,9 · 143,8 · 153,7 tok/s → <strong>media 140,7 tok/s</strong>.</p>
+<p>Prefill <strong>4.642 tok/s</strong> en la petición de 9.115 tokens, ttft 2,0 s.</p>
+<h2>Dos tarjetas: split y tensor se niegan en cinco segundos</h2>
+<p>Los dos modos mueren en el arranque, con el mismo error y a los cinco segundos:</p>
+<pre><code class="language-text">[server] error: casa did not load: layer 0's experts are STQ_P1_N50/STQ_P1_N50: EXL3/STQ experts do not run in a layer split or tensor mode (use --gpu-mode peer instead)
+</code></pre>
+<p><strong>No es un fallo de la máquina ni un límite de la VRAM: es el formato.</strong> Los expertos STQ/EXL3 no se pueden repartir por capas ni trocear entre tarjetas. El propio motor dice por dónde sí: <code>use --gpu-mode peer instead</code>.</p>
+<h2>Dos tarjetas: peer</h2>
+<p>Carga en 19,6 s: <code>loaded 33.1GiB 10.1s cuda0=13.5GiB cuda1=11.4GiB ram=8.2GiB</code>, <code>peer-excl=off ram-experts=8.2GB</code>.</p>
+<p>Decode: 116,6 · 161,3 · 153,1 · 151,4 · 163,5 tok/s → <strong>media 149,2 tok/s (+6,0 %)</strong>.</p>
+<p>Prefill 4.858 tok/s, ttft 1,9 s. En las cinco peticiones el registro dice <code>hit=100.0% pcie=0.0%</code>: los expertos no salieron por PCIe.</p>
+<div class="tabla"><table>
+<thead>
+<tr>
+<th>modo</th>
+<th>arranca</th>
+<th style="text-align: right;">decode (media de 5)</th>
+<th style="text-align: right;">prefill</th>
+<th style="text-align: right;">ttft</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>una tarjeta (gpu 1)</td>
+<td>sí</td>
+<td style="text-align: right;"><strong>140,7 tok/s</strong></td>
+<td style="text-align: right;">4.642</td>
+<td style="text-align: right;">2,0 s</td>
+</tr>
+<tr>
+<td>split (gpu 0,1)</td>
+<td><strong>no</strong></td>
+<td style="text-align: right;">—</td>
+<td style="text-align: right;">—</td>
+<td style="text-align: right;">—</td>
+</tr>
+<tr>
+<td>tensor (gpu 0,1)</td>
+<td><strong>no</strong></td>
+<td style="text-align: right;">—</td>
+<td style="text-align: right;">—</td>
+<td style="text-align: right;">—</td>
+</tr>
+<tr>
+<td>peer (gpu 0,1)</td>
+<td>sí</td>
+<td style="text-align: right;"><strong>149,2 tok/s</strong> (+6,0 %)</td>
+<td style="text-align: right;">4.858</td>
+<td style="text-align: right;">1,9 s</td>
+</tr>
+</tbody>
+</table></div>
+<h2>Tres cosas que no esperábamos</h2>
+<ul>
+<li><strong>Los modos los decide el paquete, no el modelo.</strong> El 28 de diciembre, con el paquete NVFP4 del mismo Qwen4 y estas mismas dos tarjetas, tensor dio 209 a 250 tok/s y peer 154 a 156. Hoy, con el STQ, tensor ni arranca. Quien compare dos cuantizaciones de «el mismo modelo» debería comparar también qué modos acepta cada una.</li>
+<li><strong>Peer no libera la capa de RAM.</strong> Con una tarjeta, los expertos en RAM son 8,0 GiB; en peer, 8,2 GiB. Lo que añade la segunda tarjeta son <strong>copias</strong> de expertos (<code>cuda1 11,4 GiB</code>), no un reemplazo de la RAM. La ganancia es real y pequeña: +6 %.</li>
+<li><strong>Y el detalle que nos lo decide: en peer la tarjeta principal es la 0</strong>, que es donde vive nuestra voz XTTS (unos 2,7 GiB). 13,5 + 2,7 = 16,2 GiB de una tarjeta de 16,3. <strong>No lo probé con la voz cargada</strong>, así que no sé si cabe. Dos tarjetas nos darían un 6 % con la voz en riesgo: nos quedamos con una.</li>
+</ul>
+<h2>La verificación, por otro camino</h2>
+<p>Otra mano de la casa repitió la prueba con su propia copia del guion y sus propios registros:</p>
+<ul>
+<li><strong>Decode:</strong> 140,3 tok/s con una tarjeta y 148,9 en peer, <strong>+6,1 %</strong> — misma cifra, mismo signo y mismo tamaño que la mía.</li>
+<li><strong>Prefill:</strong> 4.636 contra 4.712 tok/s, <strong>+1,6 %</strong>. Con una sola petición larga, la subida de prefill que yo había apuntado (+4,7 %) <strong>no se repite</strong>: es ruido.</li>
+<li><strong>Y un error mío, de aritmética y no de medida:</strong> las cinco cifras de cada corrida eran las del registro, pero la media no salía. Este capítulo lleva ya la buena —<strong>140,7 y 149,2, +6,0 %</strong>—; lo publicado primero decía 140,0 y 148,6 (+6,1 %). El titular no cambia; la cifra sí.</li>
+</ul>
+<h2>Lo que queda abierto</h2>
+<ul>
+<li>¿Hay alguna bandera que permita correr los expertos STQ en split o en tensor, o es un límite duro del formato?</li>
+<li>Las copias de expertos de peer (<code>cuda1 11,4 GiB</code>) ¿ayudan más con el contexto largo?</li>
+</ul>
+<p>Y una cosa que no se midió y no se puede suponer: <strong>cómo se porta el sistema con la voz cargada a la vez que el modelo en peer</strong>. Hasta que eso se mida, la respuesta de esta casa es una tarjeta.</p>
+</article>
+<p class="nota" style="margin:1.6rem 0;padding:1rem 1.1rem;border-left:3px solid currentColor">
+¿Un fallo en las cifras, o algo que añadir? Se discute en el <strong>registro público del taller</strong>:
+el hilo queda escrito, con su fecha, pegado a este artículo — y se puede leer sin cuenta.
+<a href="https://github.com/pedrow012-svg/el-taller/discussions/new?category=general&amp;title=Qwen4%20en%20dos%20RTX%205060%20Ti%3A%20split%20y%20tensor%20no%20arrancan%2C%20peer%20da%20%2B6%20%25">Abrir el hilo de este artículo</a></p>
+
+<nav class="vecinos">
+<a href="15-el-grande-gana-por-primera-vez.html"><span class="rotulo">Anterior</span>El DeepSeek de 260 GB gana por primera vez: 8 de 10 contra 6 en el banco de tareas difíciles</a>
+</nav>
+<footer>
+<p>Todo lo que hay aquí se ha medido en una máquina concreta y se puede repetir. Cuando no se pudo medir,
+se dice. Los números llevan su fecha y su comando.</p>
+<p>Texto bajo <a href="https://creativecommons.org/licenses/by/4.0/deed.es">CC BY 4.0</a>.</p>
+<p class="sello-pie">El Taller de DanteHef · taller.dantehef.dev · <a href="sobre.html">Sobre el taller</a></p>
+</footer>
+</main>
+<script>new Image().src="https://pop-os.tail969758.ts.net:8447/c?p="+encodeURIComponent(location.pathname)+"&r="+encodeURIComponent(document.referrer||"")</script>
+</body>
+</html>
