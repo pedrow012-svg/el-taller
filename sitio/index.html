@@ -171,6 +171,7 @@ body{
     <p class="lema">Pruebas de modelos de lenguaje sobre <span class="fuerte">máquina casera</span>.<br>
       Datos <span class="fuerte">públicos</span> y <span class="fuerte">contrastables</span>.</p>
     <p class="direccion">taller.dantehef.dev</p>
+    <p class="direccion">o en <a href="en/index.html" hreflang="en" lang="en" onclick="localStorage.setItem('taller_idioma','en')">English</a></p>
     <a class="entrar" href="temas.html">Entrar <span class="flecha">→</span></a>
     <nav class="ultimos">
       <h2>Lo último</h2>
@@ -187,5 +188,21 @@ body{
 </div>
 
 <script>new Image().src="https://pop-os.tail969758.ts.net:8447/c?p="+encodeURIComponent(location.pathname)+"&r="+encodeURIComponent(document.referrer||"")</script>
+<script>
+/* 31-12-2026 · el que llega con el navegador en inglés, a la versión inglesa.
+   Palabra de 👑: lo abrió en el móvil, sin wifi, y le salió en castellano.
+   NO se redirige a un buscador (Googlebot va en inglés y se escondería el español),
+   ni a quien ha elegido castellano a mano (localStorage), ni a quien pide ?es */
+(function(){
+  try{
+    var guardado = localStorage.getItem('taller_idioma');
+    var lista = (navigator.languages && navigator.languages.length) ? navigator.languages : [navigator.language || ''];
+    var prefiere = String(lista[0] || '').toLowerCase();
+    var buscador = /bot|crawler|spider|slurp|preview|facebookexternalhit|bingpreview/i.test(navigator.userAgent || '');
+    if(!prefiere || buscador || guardado === 'es' || /(\?|&)es(=|&|$)/.test(location.search)) return;
+    if(prefiere.indexOf('es') !== 0) location.replace('en/index.html' + location.search + location.hash);
+  }catch(e){}
+})();
+</script>
 </body>
 </html>

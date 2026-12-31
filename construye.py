@@ -536,9 +536,11 @@ def main():
             minutos=e["minutos"],
             cuerpo=cuerpo_html,
             cabecera=CABECERA.format(sello=SELLO, cambio=(
-                '<a href="en/%s" hreflang="en" lang="en">English</a>' % e["nombre"]
+                '<a href="en/%s" hreflang="en" lang="en" '
+                'onclick="localStorage.setItem(\'taller_idioma\',\'en\')">English</a>' % e["nombre"]
                 if e["nombre"] in nombres_en
-                else '<a href="en/index.html" hreflang="en" lang="en">English</a>')),
+                else '<a href="en/index.html" hreflang="en" lang="en" '
+                     'onclick="localStorage.setItem(\'taller_idioma\',\'en\')">English</a>')),
             vecinos="\n".join(vecinos),
             pie=PIE,
             css=css,
@@ -594,7 +596,8 @@ def main():
             minutos=e["minutos"],
             cuerpo=cuerpo_html,
             cabecera=CABECERA_EN.format(sello=SELLO, cambio=(
-                '<a href="../%s" hreflang="es" lang="es">Español</a>' % e["nombre"])),
+                '<a href="../%s" hreflang="es" lang="es" '
+                'onclick="localStorage.setItem(\'taller_idioma\',\'es\')">Español</a>' % e["nombre"])),
             vecinos="\n".join(vecinos),
             pie=PIE_EN,
             css=css,
@@ -633,7 +636,8 @@ def main():
                                              jsonld=jsonld_indice),
                                cabecera=CABECERA.format(
                                    sello=SELLO,
-                                   cambio='<a href="en/index.html" hreflang="en" lang="en">English</a>'),
+                                   cambio='<a href="en/index.html" hreflang="en" lang="en" '
+                                          'onclick="localStorage.setItem(\'taller_idioma\',\'en\')">English</a>'),
                                pie=PIE,
                                chat=CHAT.format(cuantos=len(entradas))))
     print("  ✅ temas.html (%d artículos)" % len(entradas))
@@ -658,7 +662,8 @@ def main():
                                            alt=("en/sobre.html" if entradas_en else "")),
                              cabecera=CABECERA.format(
                                  sello=SELLO,
-                                 cambio='<a href="en/sobre.html" hreflang="en" lang="en">English</a>'),
+                                 cambio='<a href="en/sobre.html" hreflang="en" lang="en" '
+                                        'onclick="localStorage.setItem(\'taller_idioma\',\'en\')">English</a>'),
                              pie=PIE))
     print("  ✅ sobre.html")
 
@@ -693,7 +698,8 @@ def main():
                               "en/index.html", jsonld=jsonld_indice_en, lang="en", alt="index.html"),
                 cabecera=CABECERA_EN.format(
                     sello=SELLO,
-                    cambio='<a href="../index.html" hreflang="es" lang="es">Español</a>'),
+                    cambio='<a href="../index.html" hreflang="es" lang="es" '
+                           'onclick="localStorage.setItem(\'taller_idioma\',\'es\')">Español</a>'),
                 pie=PIE_EN, chat=CHAT_EN.format(cuantos=len(entradas_en))))
         print("  ✅ en/index.html (%d artículos)" % len(entradas_en))
 
@@ -718,7 +724,8 @@ def main():
                               lang="en", alt="sobre.html"),
                 cabecera=CABECERA_EN.format(
                     sello=SELLO,
-                    cambio='<a href="../sobre.html" hreflang="es" lang="es">Español</a>'),
+                    cambio='<a href="../sobre.html" hreflang="es" lang="es" '
+                           'onclick="localStorage.setItem(\'taller_idioma\',\'es\')">Español</a>'),
                 pie=PIE_EN))
         print("  ✅ en/sobre.html")
 
