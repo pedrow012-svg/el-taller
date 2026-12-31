@@ -133,7 +133,7 @@ el hilo queda escrito, con su fecha, pegado a este artículo — y se puede leer
 {vecinos}
 {pie}
 </main>
-<script>new Image().src="https://pop-os.tail969758.ts.net:8443/c?p="+encodeURIComponent(location.pathname)+"&r="+encodeURIComponent(document.referrer||"")</script>
+<script>new Image().src="https://pop-os.tail969758.ts.net:8447/c?p="+encodeURIComponent(location.pathname)+"&r="+encodeURIComponent(document.referrer||"")</script>
 </body>
 </html>
 """
@@ -171,7 +171,7 @@ las sacó, y lo que se rompió por el camino. Cuando algo no se pudo medir, aqu�
 {chat}
 {pie}
 </main>
-<script>new Image().src="https://pop-os.tail969758.ts.net:8443/c?p="+encodeURIComponent(location.pathname)+"&r="+encodeURIComponent(document.referrer||"")</script>
+<script>new Image().src="https://pop-os.tail969758.ts.net:8447/c?p="+encodeURIComponent(location.pathname)+"&r="+encodeURIComponent(document.referrer||"")</script>
 </body>
 </html>
 """
@@ -225,7 +225,7 @@ SOBRE = """<!doctype html>
 </article>
 {pie}
 </main>
-<script>new Image().src="https://pop-os.tail969758.ts.net:8443/c?p="+encodeURIComponent(location.pathname)+"&r="+encodeURIComponent(document.referrer||"")</script>
+<script>new Image().src="https://pop-os.tail969758.ts.net:8447/c?p="+encodeURIComponent(location.pathname)+"&r="+encodeURIComponent(document.referrer||"")</script>
 </body>
 </html>
 """
