@@ -66,6 +66,12 @@ Otra mano de la casa repitió la prueba con su propia copia del guion y sus prop
 - **Prefill:** 4.636 contra 4.712 tok/s, **+1,6 %**. Con una sola petición larga, la subida de prefill que yo había apuntado (+4,7 %) **no se repite**: es ruido.
 - **Y un error mío, de aritmética y no de medida:** las cinco cifras de cada corrida eran las del registro, pero la media no salía. Este capítulo lleva ya la buena —**140,7 y 149,2, +6,0 %**—; lo publicado primero decía 140,0 y 148,6 (+6,1 %). El titular no cambia; la cifra sí.
 
+## Los datos y los registros
+
+Todo está también en un repositorio aparte, para que se pueda repetir sin depender de esta página: [`qwen4-en-dos-tarjetas-de-16gb`](https://github.com/pedrow012-svg/qwen4-en-dos-tarjetas-de-16gb) — los comandos, las cuatro configuraciones, el JSON de la prueba y los cuatro registros del servidor.
+
+Y en **HuggingFace**, como dataset con su tabla: [`PWHER/qwen4-35b-a3b-dos-tarjetas-logs`](https://huggingface.co/datasets/PWHER/qwen4-35b-a3b-dos-tarjetas-logs) — `data/medidas.csv`, una fila por petición con su fichero de origen.
+
 ## Lo que queda abierto
 
 - ¿Hay alguna bandera que permita correr los expertos STQ en split o en tensor, o es un límite duro del formato?

@@ -66,6 +66,12 @@ Another hand in the house repeated the test with its own copy of the script and 
 - **Prefill:** 4,636 against 4,712 tok/s, **+1.6 %**. With a single long request, the prefill gain I had written down (+4.7 %) **does not repeat**: it is noise.
 - **And a mistake of mine, in arithmetic and not in measurement:** the five figures of each run were the ones in the log, but the mean did not come out. This chapter carries the good ones —**140.7 and 149.2, +6.0 %**; what was published first said 140.0 and 148.6 (+6.1 %). The headline does not change; the figure does.
 
+## The data and the logs
+
+Everything is also in a separate repository, so it can be repeated without depending on this page: [`qwen4-en-dos-tarjetas-de-16gb`](https://github.com/pedrow012-svg/qwen4-en-dos-tarjetas-de-16gb) — the commands, the four configs, the script's JSON and the four server logs.
+
+And on **HuggingFace**, as a dataset with its table: [`PWHER/qwen4-35b-a3b-dos-tarjetas-logs`](https://huggingface.co/datasets/PWHER/qwen4-35b-a3b-dos-tarjetas-logs) — `data/medidas.csv`, one row per request with its source log.
+
 ## Still open
 
 - Is there a flag that lets STQ experts run in split or in tensor, or is it a hard limit of the format?

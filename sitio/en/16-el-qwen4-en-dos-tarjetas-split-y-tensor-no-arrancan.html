@@ -311,7 +311,7 @@ footer .sello-pie{
 </header>
 <main>
 <article>
-<p class="cejilla"><span class="tema">measurements</span><span>2026-12-31</span><span>4 min read</span></p>
+<p class="cejilla"><span class="tema">measurements</span><span>2026-12-31</span><span>5 min read</span></p>
 <h1>Qwen4 on two cards: split and tensor refuse to load, and peer gives a 6 % that costs us the voice card</h1>
 <p class="entradilla">The same Qwen4-35B-A3B STQ 3.000 bpw pack tested on one card (140.7 tok/s) and on two in three modes. Split and tensor are refused in five seconds by the format itself; peer loads and gives 149.2 tok/s (+6.0 %), but it does not free the RAM tier and it takes the card where our voice lives.</p>
 <p><strong>The question was simple: the house Qwen4 already fills one card, so what happens if we give it the second one?</strong> On 28 December, with another pack of the same model (the NVFP4 one), two cards gave 209 to 250 tok/s against 154 to 156 in peer. On 31 December I repeated the test with the pack we actually run, the STQ at 3.000 bpw, and <strong>the result is not the same: split and tensor refuse to load, and peer gives a 6 % that costs us the card the voice lives on</strong>.</p>
@@ -387,6 +387,9 @@ footer .sello-pie{
 <li><strong>Prefill:</strong> 4,636 against 4,712 tok/s, <strong>+1.6 %</strong>. With a single long request, the prefill gain I had written down (+4.7 %) <strong>does not repeat</strong>: it is noise.</li>
 <li><strong>And a mistake of mine, in arithmetic and not in measurement:</strong> the five figures of each run were the ones in the log, but the mean did not come out. This chapter carries the good ones —<strong>140.7 and 149.2, +6.0 %</strong>; what was published first said 140.0 and 148.6 (+6.1 %). The headline does not change; the figure does.</li>
 </ul>
+<h2>The data and the logs</h2>
+<p>Everything is also in a separate repository, so it can be repeated without depending on this page: <a href="https://github.com/pedrow012-svg/qwen4-en-dos-tarjetas-de-16gb"><code>qwen4-en-dos-tarjetas-de-16gb</code></a> — the commands, the four configs, the script&rsquo;s JSON and the four server logs.</p>
+<p>And on <strong>HuggingFace</strong>, as a dataset with its table: <a href="https://huggingface.co/datasets/PWHER/qwen4-35b-a3b-dos-tarjetas-logs"><code>PWHER/qwen4-35b-a3b-dos-tarjetas-logs</code></a> — <code>data/medidas.csv</code>, one row per request with its source log.</p>
 <h2>Still open</h2>
 <ul>
 <li>Is there a flag that lets STQ experts run in split or in tensor, or is it a hard limit of the format?</li>
