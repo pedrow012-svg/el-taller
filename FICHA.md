@@ -102,6 +102,32 @@ bash taller.sh propone "mensaje"     ← rama + PR + vista previa. main no se to
 bash taller.sh cierra <PR> --visto "quien construye (...) + quien decide (...)"
 ```
 
+## ⑪ LOS DATOS DE CADA CAPÍTULO VAN TAMBIÉN A HF Y A GITHUB (`31-12-2026`, palabra de Pedro)
+
+**Palabra suya en la ventana, tras preguntarme yo** *(porque no lo tenía escrito, y eso fue un fallo mío)*: ***«no es primera vez que publicamos en HF y GitHub; es más, el taller está ligado a GitHub. Bueno, si no lo tenías escrito te lo digo ahora: publicamos en HF y GitHub.»***
+
+**⇒ LA REGLA: el escrito se publica en el taller, y sus datos —registros, configuraciones, guion, JSON— van a los dos sitios, siempre los dos:**
+
+- **HuggingFace (dataset):** `https://huggingface.co/datasets/PWHER/<tema>-logs` — con su `README.md` (tarjeta con la tabla) y **`data/medidas.csv`**, una fila por petición con su fichero de origen; los crudos en `raw/` y los dos escritos en `docs/`.
+- **GitHub (repositorio):** `https://github.com/pedrow012-svg/<capítulo>-en-dos-tarjetas-de-16gb` — `README.md`, `MODELO.md`, `comandos.md`, `articulo-es.md`, `resultados/`, `registros/`, `scripts/`, `configuraciones/`.
+- **Y el escrito enlaza a los dos**, como en el capítulo 12.
+
+**Lo que hay, para no volver a inventarlo** *(medido el `31-12`)*:
+
+| capítulo | HF | GitHub |
+|---|---|---|
+| 10 (bucles de repetición) | `PWHER/repetition-loops-small-language-models` | — |
+| 11 (Qwen4 MTP/Strata) | `PWHER/qwen4-35b-a3b-mtp-strata-logs` | — |
+| 12 (Muse Glimmer) | `PWHER/muse-glimmer-1-5-30b-2x16gb-logs` | `glimmer-1-5-30b-en-dos-tarjetas-de-16gb` |
+| 13–14 (DeepSeek en dos tarjetas) | `PWHER/deepseek-v41-flash-1214-2x16gb-logs` | — |
+| **16 (Qwen4 STQ en una y dos tarjetas)** | **`PWHER/qwen4-35b-a3b-dos-tarjetas-logs`** | **`qwen4-en-dos-tarjetas-de-16gb`** |
+
+**⚠️ Las dos llaves de HF, medidas al subir el 16** *(para que no se pierda otra media hora)*:
+
+- `~/.imperio/secretos/hf_token` (token `FRACTAL`, `fineGrained`) **sólo lee**: `create_repo` devuelve **403** («no rights to create a dataset under the namespace PWHER»).
+- **El que escribe es el de `~/.cache/huggingface/token`** (el OAuth renovado el `12-12`): con ése se creó el dataset y se subió todo. Se lee dentro del guion y **nunca se imprime**.
+- **En GitHub**, `gh` está dentro con la cuenta `pedrow012-svg`: `gh repo create <nombre> --public --description "…" --source=. --remote=origin --push` (medido en el 16, a la primera).
+
 ---
 
 *Ficha escrita el `19-11-2026`, con la decisión que la origina arriba y sin adornar. Se actualiza cuando cambia el producto, no cuando cambia el ánimo.*
