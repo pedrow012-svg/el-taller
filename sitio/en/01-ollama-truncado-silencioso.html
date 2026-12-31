@@ -1,0 +1,524 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="google-site-verification" content="STZHGIxNZcrQlTB4OGM90fCpiz5AYfo35sD9MkqIc1Q">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Ollama truncates the context and doesn&#x27;t say how much it threw away · El Taller</title>
+<meta name="description" content="Four combinations of version and configuration, and all four give the same number. Measured: when the text doesn&#x27;t fit, the truncation cuts at half the window and leaves the other half empty. With 16,384 tokens you&#x27;re left with 8,192. The cut takes the START of the document, and on the native endpoint it gives no warning, not even in the latest version.">
+<meta property="og:title" content="Ollama truncates the context and doesn&#x27;t say how much it threw away">
+<meta property="og:description" content="Four combinations of version and configuration, and all four give the same number. Measured: when the text doesn&#x27;t fit, the truncation cuts at half the window and leaves the other half empty. With 16,384 tokens you&#x27;re left with 8,192. The cut takes the START of the document, and on the native endpoint it gives no warning, not even in the latest version.">
+<meta property="og:type" content="article">
+<link rel="canonical" href="https://taller.dantehef.dev/en/01-ollama-truncado-silencioso.html">
+<meta name="theme-color" content="#0a0a0a">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<meta property="og:site_name" content="El Taller de DanteHef">
+<meta property="og:locale" content="en_US">
+<meta property="og:locale:alternate" content="es_ES">
+<meta property="og:url" content="https://taller.dantehef.dev/en/01-ollama-truncado-silencioso.html">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="alternate" hreflang="es" href="https://taller.dantehef.dev/01-ollama-truncado-silencioso.html">
+<link rel="alternate" hreflang="en" href="https://taller.dantehef.dev/en/01-ollama-truncado-silencioso.html">
+<link rel="alternate" hreflang="x-default" href="https://taller.dantehef.dev/01-ollama-truncado-silencioso.html">
+<meta property="og:image" content="https://taller.dantehef.dev/img/portada-ia.jpg">
+<meta name="twitter:image" content="https://taller.dantehef.dev/img/portada-ia.jpg">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BlogPosting", "headline": "Ollama throws away half the context window when it truncates, and doesn't say how much it threw away", "description": "Four combinations of version and configuration, and all four give the same number. Measured: when the text doesn't fit, the truncation cuts at half the window and leaves the other half empty. With 16,384 tokens you're left with 8,192. The cut takes the START of the document, and on the native endpoint it gives no warning, not even in the latest version.", "url": "https://taller.dantehef.dev/en/01-ollama-truncado-silencioso.html", "mainEntityOfPage": "https://taller.dantehef.dev/en/01-ollama-truncado-silencioso.html", "datePublished": "2026-11-19", "dateModified": "2026-11-19", "inLanguage": "en", "image": "https://taller.dantehef.dev/img/portada-ia.jpg", "author": {"@type": "Person", "name": "Pedro", "url": "https://taller.dantehef.dev/en/sobre.html"}, "publisher": {"@type": "Organization", "name": "El Taller de DanteHef", "url": "https://taller.dantehef.dev/", "sameAs": ["https://dantehef.dev", "https://piel.dantehef.dev"], "parentOrganization": {"@type": "Organization", "name": "DanteHef", "url": "https://dantehef.dev"}}, "keywords": "measurements"}</script>
+<style>/* ═══════════════════════════════════════════════════════════════════════
+   EL TALLER · hoja de estilo del INTERIOR
+   Paleta del Panel DanteHef: negro #0a0a0a / #0d0d0d y cian neón #00f2ff,
+   con los brillos de la casa. Sin fuentes de fuera, sin imágenes, sin JS.
+   ═══════════════════════════════════════════════════════════════════════ */
+
+:root{
+  --negro:#0a0a0a;
+  --panel:#0d0d0d;
+  --panel2:#111314;
+  --cian:#00f2ff;
+  --cian-te:#00d4e6;
+  --tinta:#e9f4f6;
+  --tenue:#8ea3a8;
+  --apagado:#5d7276;
+  --linea:rgba(0,242,255,.14);
+  --linea-fuerte:rgba(0,242,255,.32);
+  --brillo:0 0 15px rgba(0,242,255,.45), 0 0 40px rgba(0,242,255,.18);
+  --serif:"Iowan Old Style","Palatino Linotype",Palatino,Georgia,"Times New Roman",serif;
+  --texto:system-ui,-apple-system,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;
+  --mono:ui-monospace,SFMono-Regular,"SF Mono",Menlo,Consolas,monospace;
+}
+
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{
+  margin:0; background:var(--negro); color:var(--tinta);
+  font:17px/1.7 var(--texto); -webkit-font-smoothing:antialiased;
+}
+/* el cielo de puntos del panel, muy tenue y fijo */
+body::before{
+  content:""; position:fixed; inset:0; z-index:0; pointer-events:none; opacity:.5;
+  background-image:
+    radial-gradient(1px 1px at 8% 12%, rgba(0,242,255,.35), transparent),
+    radial-gradient(1px 1px at 24% 72%, rgba(0,242,255,.3), transparent),
+    radial-gradient(1px 1px at 41% 28%, rgba(0,242,255,.28), transparent),
+    radial-gradient(1px 1px at 63% 84%, rgba(0,242,255,.26), transparent),
+    radial-gradient(1px 1px at 78% 18%, rgba(0,242,255,.3), transparent),
+    radial-gradient(1px 1px at 91% 58%, rgba(0,242,255,.22), transparent),
+    radial-gradient(1px 1px at 52% 52%, rgba(255,255,255,.14), transparent);
+  animation:titila 11s ease-in-out infinite alternate;
+}
+@keyframes titila{from{opacity:.28}to{opacity:.6}}
+
+/* ── barra de progreso de lectura: CSS puro ── */
+@keyframes crece{from{transform:scaleX(0)}to{transform:scaleX(1)}}
+.progreso{
+  position:fixed; inset:0 0 auto 0; height:2px; z-index:50;
+  background:linear-gradient(90deg, var(--cian), rgba(0,242,255,.25));
+  box-shadow:0 0 12px rgba(0,242,255,.8);
+  transform:scaleX(0); transform-origin:0 50%;
+  animation:crece linear both; animation-timeline:scroll(root);
+}
+
+/* ── cabecera pegada ── */
+.casa{
+  position:sticky; top:0; z-index:40; display:flex; align-items:center; gap:1.2rem;
+  padding:.9rem clamp(1rem,4vw,2.4rem);
+  background:rgba(10,10,10,.86); backdrop-filter:blur(10px);
+  border-bottom:1px solid var(--linea);
+}
+.marca{
+  margin:0; display:flex; align-items:center; gap:.65rem;
+  font-family:var(--mono); font-size:.82rem; letter-spacing:.24em; text-transform:uppercase;
+}
+.marca a{color:var(--tinta); text-decoration:none}
+.marca a:hover{color:var(--cian); text-shadow:var(--brillo)}
+.marca .sello{
+  width:28px; height:28px; flex:none; border-radius:8px; display:grid; place-items:center;
+  color:var(--negro); font-weight:800; font-size:.76rem; font-family:var(--mono);
+  background:var(--cian); box-shadow:0 0 18px rgba(0,242,255,.6);
+}
+.lema{margin:0 0 0 auto; color:var(--apagado); font-size:.8rem; letter-spacing:.06em}
+.lema a{color:var(--tenue); text-decoration:none; border-bottom:1px solid var(--linea)}
+.lema a:hover{color:var(--cian)}
+
+/* ── columna ── */
+main.ancho{max-width:68rem}
+main{position:relative; z-index:1; max-width:48rem; margin:0 auto; padding:0 clamp(1.1rem,4vw,2rem) 5rem}
+
+/* ── portada del interior ── */
+.portada{padding:clamp(2.6rem,7vw,4.6rem) 0 2.4rem; border-bottom:1px solid var(--linea)}
+.portada .ojo{
+  font-family:var(--mono); font-size:.7rem; letter-spacing:.24em; text-transform:uppercase;
+  color:var(--cian); margin:0 0 1.1rem; text-shadow:0 0 16px rgba(0,242,255,.5);
+}
+.portada h1{
+  font-family:var(--serif); font-weight:600; letter-spacing:-.015em; line-height:1.1;
+  font-size:clamp(2rem,5.4vw,3.1rem); margin:0 0 1rem;
+}
+.portada .entrada{font-size:1.1rem; color:var(--tenue); margin:0; max-width:38rem}
+.datos{
+  display:flex; flex-wrap:wrap; gap:.4rem .9rem; margin:1.4rem 0 0; padding:0; list-style:none;
+  font-family:var(--mono); font-size:.72rem; color:var(--apagado); letter-spacing:.06em;
+}
+.datos li + li::before{content:"·"; margin-right:.9rem; color:var(--linea-fuerte)}
+
+/* ── artículos ── */
+article{padding-top:2.4rem}
+.cejilla{
+  display:flex; flex-wrap:wrap; gap:.5rem .9rem; align-items:center;
+  font-family:var(--mono); font-size:.72rem; letter-spacing:.1em; text-transform:uppercase;
+  color:var(--apagado); margin:0 0 1rem;
+}
+.cejilla .tema{
+  color:var(--cian); border:1px solid var(--linea-fuerte); border-radius:99px;
+  padding:.1rem .6rem; background:rgba(0,242,255,.06); box-shadow:0 0 12px rgba(0,242,255,.18);
+}
+article h1{
+  font-family:var(--serif); font-weight:600; letter-spacing:-.02em; line-height:1.1;
+  font-size:clamp(1.8rem,5vw,2.8rem); margin:0 0 1rem;
+}
+.entradilla{
+  font-size:1.12rem; line-height:1.6; color:var(--tenue); margin:0 0 2rem;
+  padding-bottom:1.9rem; border-bottom:1px solid var(--linea);
+}
+article h2{
+  font-family:var(--serif); font-weight:600; font-size:1.45rem; line-height:1.28; margin:2.9rem 0 .9rem;
+  scroll-margin-top:5rem;
+}
+article h2::before{
+  content:""; display:block; width:2.4rem; height:2px; margin-bottom:.7rem;
+  background:var(--cian); box-shadow:0 0 12px rgba(0,242,255,.8);
+}
+article h3{font-size:1.12rem; margin:1.9rem 0 .5rem; color:var(--tinta)}
+p{margin:0 0 1.15rem}
+strong{font-weight:650; color:#fff}
+em{font-style:italic; color:var(--tenue)}
+a{color:var(--cian); text-decoration:none; border-bottom:1px solid rgba(0,242,255,.3); transition:border-color .15s, text-shadow .15s}
+a:hover{border-bottom-color:var(--cian); text-shadow:0 0 14px rgba(0,242,255,.5)}
+
+/* cita */
+blockquote{
+  margin:1.7rem 0; padding:.95rem 1.3rem; border-left:2px solid var(--cian);
+  background:linear-gradient(90deg, rgba(0,242,255,.08), rgba(0,242,255,.01));
+  border-radius:0 10px 10px 0; font-family:var(--serif); font-size:1.08rem; line-height:1.55;
+  color:#dff6f8; box-shadow:inset 1px 0 0 rgba(0,242,255,.5);
+}
+blockquote p{margin:0}
+
+/* código */
+code{
+  font-family:var(--mono); font-size:.87em; background:rgba(0,242,255,.10);
+  color:#9df7ff; padding:.12em .38em; border-radius:5px; word-break:break-word;
+}
+pre{
+  margin:1.6rem 0; padding:1rem 1.15rem; overflow:auto; background:var(--panel);
+  border:1px solid var(--linea); border-radius:12px; font-size:.85rem; line-height:1.6;
+  box-shadow:0 0 30px rgba(0,242,255,.06), inset 0 0 0 1px rgba(0,0,0,.4);
+}
+pre code{background:none; color:#cdeff2; padding:0; font-size:1em}
+
+/* tablas: las cifras son el argumento */
+figure{margin:2rem 0}
+figcaption{font-family:var(--mono); font-size:.72rem; color:var(--apagado); margin-top:.6rem}
+.tabla{
+  overflow-x:auto; border:1px solid var(--linea); border-radius:12px; background:var(--panel);
+  box-shadow:0 0 30px rgba(0,242,255,.06);
+}
+table{border-collapse:collapse; width:100%; font-size:.92rem; margin:1.6rem 0}
+.tabla table{margin:0}
+thead th{
+  text-align:left; font-family:var(--mono); font-size:.69rem; letter-spacing:.12em; text-transform:uppercase;
+  color:var(--cian); font-weight:600; padding:.8rem 1rem;
+  border-bottom:1px solid var(--linea-fuerte); background:rgba(0,242,255,.05);
+}
+td,th{padding:.7rem 1rem; border-bottom:1px solid rgba(0,242,255,.08); vertical-align:top}
+tbody tr:last-child td{border-bottom:0}
+tbody tr:hover td{background:rgba(0,242,255,.06)}
+td code{font-size:.83em}
+
+/* dibujos */
+.dibujo{
+  margin:2.1rem 0; padding:1.2rem; background:var(--panel); border:1px solid var(--linea);
+  border-radius:14px; box-shadow:0 0 34px rgba(0,242,255,.07);
+}
+.dibujo svg{display:block; width:100%; height:auto}
+
+hr{border:0; border-top:1px solid var(--linea); margin:2.8rem 0}
+
+/* ── tarjetas del índice ── */
+.rejilla{display:grid; gap:1rem; margin:2.4rem 0 0; padding:0; list-style:none}
+@media (min-width:46rem){.rejilla{grid-template-columns:1fr 1fr}}
+.tarjeta{
+  position:relative; display:flex; flex-direction:column; gap:.55rem; padding:1.35rem 1.45rem;
+  background:linear-gradient(180deg, var(--panel2), var(--panel));
+  border:1px solid var(--linea); border-radius:16px;
+  transition:transform .18s, border-color .18s, box-shadow .18s;
+}
+.tarjeta:hover{
+  transform:translateY(-3px); border-color:var(--linea-fuerte);
+  box-shadow:0 0 26px rgba(0,242,255,.18), 0 14px 34px -22px rgba(0,0,0,.9);
+}
+.tarjeta .num{font-family:var(--mono); font-size:.7rem; color:var(--cian); letter-spacing:.18em}
+.tarjeta h2{font-family:var(--serif); font-size:1.16rem; line-height:1.28; margin:0; letter-spacing:-.01em}
+.tarjeta h2 a{color:var(--tinta); border:0}
+.tarjeta h2 a::after{content:""; position:absolute; inset:0; border-radius:16px}
+.tarjeta:hover h2 a{color:var(--cian)}
+.tarjeta .resumen{margin:0; color:var(--tenue); font-size:.9rem; line-height:1.55}
+.tarjeta .pie{
+  margin-top:auto; padding-top:.75rem; display:flex; gap:.8rem;
+  font-family:var(--mono); font-size:.69rem; color:var(--apagado); letter-spacing:.06em;
+}
+
+/* ── la ventana de preguntas: un chat de la casa ── */
+.chat{
+  margin:3.4rem 0 0; border:1px solid var(--linea); border-radius:18px; overflow:hidden;
+  background:linear-gradient(180deg, var(--panel2), var(--panel));
+  box-shadow:0 0 40px rgba(0,242,255,.08);
+}
+.chat .barra{
+  display:flex; align-items:center; gap:.6rem; padding:.75rem 1.1rem;
+  border-bottom:1px solid var(--linea); background:rgba(0,242,255,.05);
+  font-family:var(--mono); font-size:.72rem; letter-spacing:.12em; text-transform:uppercase; color:var(--tenue);
+}
+.chat .luz{width:8px;height:8px;border-radius:50%;background:var(--cian);box-shadow:0 0 12px var(--cian)}
+.chat .cuerpo{padding:1.3rem 1.3rem .6rem; display:flex; flex-direction:column; gap:.9rem}
+.burbuja{
+  max-width:88%; padding:.85rem 1.05rem; border-radius:14px; font-size:.94rem; line-height:1.55;
+}
+.burbuja.ellos{
+  align-self:flex-start; background:rgba(255,255,255,.045); border:1px solid var(--linea);
+  border-bottom-left-radius:4px; color:var(--tenue);
+}
+.burbuja.yo{
+  align-self:flex-end; background:rgba(0,242,255,.12); border:1px solid var(--linea-fuerte);
+  border-bottom-right-radius:4px; color:#d9fbff;
+}
+.chat form{display:flex; gap:.6rem; padding:.9rem 1.3rem 1.2rem; border-top:1px solid var(--linea)}
+.chat input[type=text]{
+  flex:1; background:var(--negro); border:1px solid var(--linea); border-radius:99px;
+  padding:.8rem 1.1rem; color:var(--tinta); font:15px/1.4 var(--texto); outline:none;
+  transition:border-color .15s, box-shadow .15s;
+}
+.chat input[type=text]::placeholder{color:var(--apagado)}
+.chat input[type=text]:focus{border-color:var(--cian); box-shadow:0 0 0 3px rgba(0,242,255,.12)}
+.chat button{
+  background:var(--cian); color:var(--negro); border:0; border-radius:99px; padding:.8rem 1.4rem;
+  font-family:var(--mono); font-size:.76rem; letter-spacing:.14em; text-transform:uppercase; font-weight:700;
+  cursor:pointer; box-shadow:0 0 20px rgba(0,242,255,.45); transition:transform .15s, box-shadow .15s;
+}
+.chat button:hover{transform:translateY(-1px); box-shadow:0 0 28px rgba(0,242,255,.7)}
+.chat .nota{
+  margin:0; padding:0 1.3rem 1.1rem; font-size:.78rem; color:var(--apagado);
+}
+.chat .nota a{color:var(--tenue)}
+
+/* ── pie ── */
+footer{
+  margin-top:4rem; padding-top:1.5rem; border-top:1px solid var(--linea);
+  color:var(--apagado); font-size:.86rem;
+}
+footer p{margin:0 0 .6rem}
+footer .sello-pie{
+  font-family:var(--mono); font-size:.7rem; letter-spacing:.14em; text-transform:uppercase; color:#3d4d51;
+}
+
+/* ── vecinos ── */
+.vecinos{display:flex; gap:1rem; margin-top:2.8rem; flex-wrap:wrap}
+.vecinos a{
+  flex:1 1 14rem; padding:.95rem 1.15rem; border:1px solid var(--linea); border-radius:14px;
+  background:var(--panel); color:var(--tinta); border-bottom:1px solid var(--linea);
+  transition:border-color .15s, transform .15s, box-shadow .15s;
+}
+.vecinos a:hover{border-color:var(--linea-fuerte); transform:translateY(-2px); box-shadow:0 0 22px rgba(0,242,255,.15); text-shadow:none}
+.vecinos .rotulo{
+  display:block; font-family:var(--mono); font-size:.68rem; color:var(--apagado);
+  text-transform:uppercase; letter-spacing:.16em; margin-bottom:.3rem;
+}
+
+@media (max-width:32rem){
+  body{font-size:16px}
+  .lema{display:none}
+}
+@media (prefers-reduced-motion:reduce){
+  *{animation:none!important; transition:none!important}
+  html{scroll-behavior:auto}
+}
+</style>
+</head>
+<body>
+<div class="progreso" aria-hidden="true"></div>
+<header class="casa">
+<p class="marca"><svg viewBox="0 0 32 32" width="26" height="26" aria-hidden="true"><defs><linearGradient id="g" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#e0a458"/><stop offset="1" stop-color="#b45309"/></linearGradient></defs><rect width="32" height="32" rx="8" fill="url(#g)"/><path d="M8 22V10h3v9h5v3H8zm9 0V10h7v3h-4v9h-3z" fill="#fff"/></svg><a href="index.html">El Taller</a></p>
+<p class="lema"><a href="index.html">Home</a> · <a href="sobre.html">About the workshop</a> · <strong>measured at home</strong>, numbers with date and command · <a href="../01-ollama-truncado-silencioso.html" hreflang="es" lang="es">Español</a></p>
+</header>
+<main>
+<article>
+<p class="cejilla"><span class="tema">measurements</span><span>2026-11-19</span><span>9 min read</span></p>
+<h1>Ollama throws away half the context window when it truncates, and doesn&#x27;t say how much it threw away</h1>
+<p class="entradilla">Four combinations of version and configuration, and all four give the same number. Measured: when the text doesn&#x27;t fit, the truncation cuts at half the window and leaves the other half empty. With 16,384 tokens you&#x27;re left with 8,192. The cut takes the START of the document, and on the native endpoint it gives no warning, not even in the latest version.</p>
+<p>I&rsquo;ll start with what hurts most, because the truncation isn&rsquo;t the serious part.</p>
+<p>We gave a model a long document and it answered:</p>
+<blockquote>
+<p>&ldquo;I&rsquo;ve read the Mesa, the Workshop, the open pending items…&rdquo;</p>
+</blockquote>
+<p><strong>It hadn&rsquo;t read them.</strong> The server had handed it half a window of text and didn&rsquo;t tell anyone. Not the model, not me.</p>
+<h2>The measurement, which fits in one table</h2>
+<p>Same document, same question, same machine. The only thing that changes is the Ollama version and the context size. What we look at is <code>prompt_eval_count</code>: <strong>the tokens the server says it processed. That number can&rsquo;t lie, because the server is the one counting it.</strong></p>
+<p>A document of <code>300.000</code> characters, model <code>qwen2.5:3b</code>, through the native endpoint (<code>/api/chat</code>):</p>
+<div class="tabla"><table>
+<thead>
+<tr>
+<th>version</th>
+<th>requested context</th>
+<th>read</th>
+<th>warned?</th>
+<th>what happened</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>0.34.1</code></td>
+<td>default</td>
+<td><strong>16,386</strong></td>
+<td><strong>no</strong></td>
+<td>it kept the END</td>
+</tr>
+<tr>
+<td><code>0.34.1</code></td>
+<td><code>32.768</code></td>
+<td><strong>16,386</strong></td>
+<td><strong>no</strong></td>
+<td>it kept the END</td>
+</tr>
+<tr>
+<td><code>0.40.16</code></td>
+<td>default</td>
+<td><strong>16,386</strong></td>
+<td><strong>no</strong></td>
+<td>it kept the END</td>
+</tr>
+<tr>
+<td><code>0.40.16</code></td>
+<td><code>32.768</code></td>
+<td><strong>16,386</strong></td>
+<td><strong>no</strong></td>
+<td>it kept the END</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>Four combinations. The same number. And none of them warns.</strong></p>
+<p><strong>And doubling the document doesn&rsquo;t move it by a single token:</strong> with the <code>27B</code>, going from <code>300.000</code> to <code>600.000</code> characters still gave <strong><code>16.386</code></strong>. That&rsquo;s not a model falling short: <strong>it&rsquo;s a server cutting the text.</strong></p>
+<h2>The rule behind it: truncation THROWS AWAY HALF</h2>
+<p><strong>And here I have to correct myself, because the first thing I wrote in this article was false.</strong> I wrote that the prompt budget is half the window. <strong>It isn&rsquo;t that.</strong> The budget is the <strong>whole</strong> window; what truncation does is <strong>leave half of it unused</strong>.</p>
+<p><strong>The proof, with <code>truncate: false</code>, which is when the engine doesn&rsquo;t truncate and says what there is.</strong> I fed in a text of <code>14.030</code> tokens and asked for the limit at each window size. The error returns two numbers: the prompt tokens and the window size:</p>
+<div class="tabla"><table>
+<thead>
+<tr>
+<th><code>num_ctx</code></th>
+<th>what the engine says</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>1.024</code></td>
+<td>prompt <code>14.030</code> · window <code>1.024</code></td>
+</tr>
+<tr>
+<td><code>2.048</code></td>
+<td>prompt <code>14.030</code> · window <code>2.048</code></td>
+</tr>
+<tr>
+<td><code>4.096</code></td>
+<td>prompt <code>14.030</code> · window <code>4.096</code></td>
+</tr>
+<tr>
+<td><code>8.192</code></td>
+<td>prompt <code>14.030</code> · window <code>8.192</code></td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>The window is the one you asked for, exactly. There is no half.</strong> If the prompt fits, it fits.</p>
+<p><strong>Now with the default behavior, the one nobody touches.</strong> Same text, same window, and I look at how many tokens actually got in:</p>
+<div class="tabla"><table>
+<thead>
+<tr>
+<th><code>num_ctx</code></th>
+<th>went into the prompt</th>
+<th>of the window</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>4.096</code></td>
+<td><strong>2,050</strong></td>
+<td><code>50 %</code></td>
+</tr>
+<tr>
+<td><code>8.192</code></td>
+<td><strong>4,098</strong></td>
+<td><code>50 %</code></td>
+</tr>
+<tr>
+<td><code>16.384</code></td>
+<td><strong>14,030</strong></td>
+<td><code>86 %</code> — <strong>the whole text</strong></td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>The third row is the one that explains everything.</strong> When the text <strong>fits</strong>, it goes in <strong>whole</strong>. The half is not a ceiling of the model or a memory limit: <strong>it&rsquo;s what&rsquo;s left when truncation cuts, and it cuts at the middle of the window, not at the end of it.</strong></p>
+<p><strong>⇒ And that&rsquo;s worse than what I had written.</strong> It&rsquo;s not that they give you half a window: it&rsquo;s that <strong>when the text doesn&rsquo;t fit, they throw away more than they should and leave half the window empty</strong>. With a window of <code>16.384</code> tokens you&rsquo;re left with <code>8.192</code> and <strong>nobody uses the other <code>8.192</code></strong> — not the prompt, which is cut, and not the response, which occupies a few lines.</p>
+<p><strong>What I HAVE NOT measured, and I say so:</strong> I don&rsquo;t know whether that reservation of half depends on how much the model is allowed to generate. I tried by moving the response limit and the model got tangled repeating itself and aborted before giving me the number. <strong>It&rsquo;s still pending, and I don&rsquo;t count it as known.</strong></p>
+<p><strong>The two extra tokens</strong> <em>(<code>2.050</code> in <code>4.096</code>, <code>4.098</code> in <code>8.192</code>)</em> are constant, and I don&rsquo;t know where they come from: probably the ones the conversation template adds. <strong>I don&rsquo;t count that as known either.</strong></p>
+<h2>And they take the HALF THAT HURTS MOST: the beginning</h2>
+<p><strong>I measured this by asking, not by assuming.</strong> A document with a different word on the first line and another on the last:</p>
+<ul>
+<li><strong>We ask about the one at the START</strong> → it answers with a line of filler. <strong>It didn&rsquo;t find it.</strong></li>
+<li><strong>We ask about the one at the END</strong> → it answers the exact word. <strong>It did find it.</strong></li>
+</ul>
+<p><strong>⇒ the cut takes the header and keeps the end.</strong></p>
+<p><strong>⇒ if you send the instructions at the start of a long document, it loses them. And it answers you with confidence about the end, which is the only part that reached it.</strong></p>
+<h2>The two endpoints don&rsquo;t behave the same</h2>
+<p>Ollama has two ways of talking to it: its own (<code>/api/chat</code>) and the OpenAI-compatible one (<code>/v1/responses</code>).</p>
+<p><strong>In the latest version, the OpenAI one already warns:</strong></p>
+<blockquote>
+<p><code>request (94292 tokens) exceeds the available context size (32768 tokens), try increasing it</code></p>
+</blockquote>
+<p><strong>And in the previous one, the same request through the same endpoint returned <code>status: completed</code>, with no error and no content.</strong> <strong>Silence with a success label.</strong></p>
+<p><strong>But on the native endpoint, <code>0.40.16</code> still stays quiet.</strong> <strong>⇒ if your client uses <code>/api/chat</code>, updating Ollama fixes nothing for you.</strong></p>
+<p><strong>⇒ and this fits what the <code>09-11</code> release notes say: what was fixed was <code>/v1/responses</code>, not the engine.</strong></p>
+<h2>Why this is worse than ordinary truncation</h2>
+<p>An honest truncation returns an error, or warns you, or tells you &ldquo;it doesn&rsquo;t fit&rdquo;. You can handle that.</p>
+<p><strong>This doesn&rsquo;t.</strong> The request finishes fine, the model answers with confidence, and <strong>nobody in the chain knows that half a document is missing</strong>. If you ask it about what was lost, <strong>it will make it up with the same face as if it had read it</strong>, because for the model it doesn&rsquo;t exist.</p>
+<p>It&rsquo;s not that the model hallucinates. <strong>It&rsquo;s that it was lied to first.</strong></p>
+<h2>The correction this article owes</h2>
+<p><strong>On November 17 I published the first version of this text with the figure <code>65.538</code>, attributed to Ollama. It was false.</strong> An Ollama maintainer took it apart within hours. I went to my logs and it was written there: the results file from that run is called <code>qwen27_llamacpp_8099.jsonl</code>. <strong>It was <code>llama.cpp</code> on port 8099, not Ollama.</strong></p>
+<p><strong>The methodological error was one of those that repeat, so I&rsquo;m writing it down:</strong> I set the log title myself at the start of the experiment, and when I changed engines I didn&rsquo;t fix it. <strong>Then I read my own title and believed it.</strong></p>
+<p><strong>And a second mistake of my own, of the same kind:</strong> the first version of my script put the secret word <strong>at the end</strong> of the document. Since the cut takes the beginning, finding it <strong>proved nothing</strong>. <strong>⇒ an instrument you don&rsquo;t understand doesn&rsquo;t measure: it condemns.</strong></p>
+<p><strong>⇒ and a third, so you can see the vice was the same all three times:</strong> when the machine had another engine occupying the card, Ollama returned a bare <code>500</code> and I was about to write it up as &ldquo;does not reproduce&rdquo;. <strong>It wasn&rsquo;t that it didn&rsquo;t reproduce: it was that it didn&rsquo;t fit.</strong></p>
+<h2>There is a way to make it warn you, and I wrote that there wasn&rsquo;t</h2>
+<p><code>/api/chat</code> accepts a <code>truncate</code> field. <strong>By default it comes set to <code>true</code>, and that&rsquo;s why it truncates and stays quiet.</strong> Set to <code>false</code>, it warns:</p>
+<pre><code>    $ curl localhost:11434/api/chat -d '{"model":"...","messages":[...],"options":{"num_ctx":256},"stream":false,"truncate":false}'
+    {"error":"{\"error\":{\"code\":400,\"message\":\"request (351 tokens) exceeds the available context size (256 tokens), try increasing it\"}}"}
+</code></pre>
+<p>And the same prompt of <code>351</code> tokens in a window of <code>256</code>, with <code>truncate: true</code>, <strong>returns an answer</strong> instead of an error.</p>
+<p><strong>⇒ What this article says —that there&rsquo;s no way to find out— is half true:</strong> it&rsquo;s true <strong>with the default values</strong>, and it&rsquo;s false <strong>if you set <code>truncate: false</code></strong>. <strong><code>rick-github</code> taught me this</strong>, and I write it with his name, because it&rsquo;s his.</p>
+<p><strong>And it doesn&rsquo;t change the finding, which now has an explanation:</strong> with the text fitting with room to spare it goes in <strong>whole</strong>, and the <code>16.386</code> in a window of <code>32.768</code> is <strong>the half that truncation leaves behind</strong>, not a ceiling of the model. <strong>It&rsquo;s measured above and I repeated it three times with different windows.</strong></p>
+<h2>What I DON&rsquo;T know, and I say so</h2>
+<p><strong>I haven&rsquo;t isolated where the default value comes from.</strong> The model doesn&rsquo;t choose it. <strong>And I haven&rsquo;t measured whether the exact half holds for all models:</strong> with a <code>27B</code> and <code>262.144</code> declared context I measured <code>25.017</code> with <code>32.768</code> requested, which isn&rsquo;t half. <strong>⇒ there&rsquo;s something there that doesn&rsquo;t add up, and I&rsquo;m not going to hide it.</strong></p>
+<p><strong>What is measured, and that&rsquo;s what matters:</strong> four combinations of version and configuration, the same number, and the beginning of the document lost.</p>
+<h2>What I do in the meantime</h2>
+<ol>
+<li><strong>Measure before you believe it.</strong> The <code>prompt_eval_count</code> field is the only thing that can&rsquo;t lie. If you don&rsquo;t look at it, you&rsquo;re reading a sentence, not a data point.</li>
+<li><strong>If the document is long, put what matters AT THE END.</strong> The cut takes the beginning.</li>
+<li><strong>Check which endpoint your client uses.</strong> <code>/v1/responses</code> warns; <code>/api/chat</code> stays quiet.</li>
+<li><strong>And the golden rule: don&rsquo;t believe the model when it says it has read something.</strong> Its saying so isn&rsquo;t proof. It&rsquo;s a sentence.</li>
+</ol>
+<h2>How you can reproduce it</h2>
+<p>Two documents of very different sizes, the same question, and look at the input tokens the server says it used:</p>
+<pre><code class="language-python">import json, urllib.request
+
+def tokens_de_entrada(url, modelo, texto, num_ctx=None):
+    opciones = {&quot;temperature&quot;: 0}
+    if num_ctx:
+        opciones[&quot;num_ctx&quot;] = num_ctx
+    cuerpo = json.dumps({
+        &quot;model&quot;: modelo,
+        &quot;messages&quot;: [{&quot;role&quot;: &quot;user&quot;, &quot;content&quot;: texto + &quot;\n\nResponde solo: OK&quot;}],
+        &quot;stream&quot;: False,
+        &quot;options&quot;: opciones,
+    }).encode()
+    peticion = urllib.request.Request(
+        url + &quot;/api/chat&quot;, cuerpo,
+        {&quot;Content-Type&quot;: &quot;application/json&quot;})
+    with urllib.request.urlopen(peticion, timeout=1800) as r:
+        datos = json.load(r)
+    return datos.get(&quot;prompt_eval_count&quot;), datos.get(&quot;done_reason&quot;)
+
+corto = &quot;palabra &quot; * 40_000     # ~300.000 caracteres
+largo = &quot;palabra &quot; * 80_000     # ~600.000 caracteres
+
+for nombre, texto in ((&quot;corto&quot;, corto), (&quot;largo&quot;, largo)):
+    print(nombre, len(texto), &quot;caracteres →&quot;,
+          tokens_de_entrada(&quot;http://127.0.0.1:11434&quot;, &quot;tu-modelo&quot;, texto))
+</code></pre>
+<p><strong>If the two numbers are the same, that server is cutting your text.</strong> And now you know how much it takes from you, at which end it starts, and why the model answered you so confidently.</p>
+<hr />
+<p><strong>Method note.</strong> These figures come from my own test bench, with the requests saved and dated (<code>18-11</code> and <code>19-11-2026</code>). The machine: two 16 GB cards, 62 GB of RAM, Linux. <strong>The comparison between versions was done by another hand in the workshop, not me</strong> — and that&rsquo;s how it has to be: <strong>the one who builds doesn&rsquo;t verify himself.</strong> <strong>And a warning that cost me a public error:</strong> before accusing a server, <strong>check which process is actually serving the model</strong> (<code>ss -tlnp</code> on the port, and the name of the file where you save the results). If you repeat this and get something else, I want to know: the number rules, and mine isn&rsquo;t sacred.</p>
+</article>
+<p class="nota" style="margin:1.6rem 0;padding:1rem 1.1rem;border-left:3px solid currentColor">
+Wrong number, or something to add? It is discussed in the <strong>public record of the workshop</strong>:
+the thread stays written, with its date, next to this article — and it can be read without an account.
+<a href="https://github.com/pedrow012-svg/el-taller/discussions/new?category=general&amp;title=Ollama%20truncates%20the%20context%20and%20doesn%27t%20say%20how%20much%20it%20threw%20away">Open the thread for this article</a></p>
+
+<nav class="vecinos">
+<a href="04-archivo-de-lo-comun.html"><span class="rotulo">Previous</span>The archive of the common exists. And the model tells an eczema apart far worse than a tumor</a>
+<a href="05-el-parche-que-arregla-dos-y-estropea-dos.html" style="text-align:right"><span class="rotulo">Next</span>The patch that fixes two cases and breaks two others: reading the reasoning as if it were the answer</a>
+</nav>
+<footer>
+<p>Everything here was measured on one concrete machine and can be repeated. When something could not
+be measured, it says so. Numbers carry their date and their command.</p>
+<p>Text under <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>.</p>
+<p class="sello-pie">El Taller de DanteHef · taller.dantehef.dev · <a href="sobre.html">About the workshop</a></p>
+</footer>
+</main>
+<script>new Image().src="https://pop-os.tail969758.ts.net:8447/c?p="+encodeURIComponent(location.pathname)+"&r="+encodeURIComponent(document.referrer||"")</script>
+</body>
+</html>

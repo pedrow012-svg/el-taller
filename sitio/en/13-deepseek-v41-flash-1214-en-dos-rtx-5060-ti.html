@@ -1,0 +1,581 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="google-site-verification" content="STZHGIxNZcrQlTB4OGM90fCpiz5AYfo35sD9MkqIc1Q">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>DeepSeek V4.1 Flash 1214 on two RTX 5060 Ti: 368 GiB with no prize · El Taller</title>
+<meta name="description" content="A 748-billion-parameter MoE (16,000 active) in extreme quantization: 217, 280 and 368 GiB. Tested against the house model on four benches. It ties on the big ones, takes between 50 and 364 times longer, and its free reasoning runs off for 25 minutes without writing a line. The lever was a flag.">
+<meta property="og:title" content="DeepSeek V4.1 Flash 1214 on two RTX 5060 Ti: 368 GiB with no prize">
+<meta property="og:description" content="A 748-billion-parameter MoE (16,000 active) in extreme quantization: 217, 280 and 368 GiB. Tested against the house model on four benches. It ties on the big ones, takes between 50 and 364 times longer, and its free reasoning runs off for 25 minutes without writing a line. The lever was a flag.">
+<meta property="og:type" content="article">
+<link rel="canonical" href="https://taller.dantehef.dev/en/13-deepseek-v41-flash-1214-en-dos-rtx-5060-ti.html">
+<meta name="theme-color" content="#0a0a0a">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<meta property="og:site_name" content="El Taller de DanteHef">
+<meta property="og:locale" content="en_US">
+<meta property="og:locale:alternate" content="es_ES">
+<meta property="og:url" content="https://taller.dantehef.dev/en/13-deepseek-v41-flash-1214-en-dos-rtx-5060-ti.html">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="alternate" hreflang="es" href="https://taller.dantehef.dev/13-deepseek-v41-flash-1214-en-dos-rtx-5060-ti.html">
+<link rel="alternate" hreflang="en" href="https://taller.dantehef.dev/en/13-deepseek-v41-flash-1214-en-dos-rtx-5060-ti.html">
+<link rel="alternate" hreflang="x-default" href="https://taller.dantehef.dev/13-deepseek-v41-flash-1214-en-dos-rtx-5060-ti.html">
+<meta property="og:image" content="https://taller.dantehef.dev/img/portada-ia.jpg">
+<meta name="twitter:image" content="https://taller.dantehef.dev/img/portada-ia.jpg">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BlogPosting", "headline": "DeepSeek V4.1 Flash 1214 on two RTX 5060 Ti: 368 GiB that do not beat a 28 GB model", "description": "A 748-billion-parameter MoE (16,000 active) in extreme quantization: 217, 280 and 368 GiB. Tested against the house model on four benches. It ties on the big ones, takes between 50 and 364 times longer, and its free reasoning runs off for 25 minutes without writing a line. The lever was a flag.", "url": "https://taller.dantehef.dev/en/13-deepseek-v41-flash-1214-en-dos-rtx-5060-ti.html", "mainEntityOfPage": "https://taller.dantehef.dev/en/13-deepseek-v41-flash-1214-en-dos-rtx-5060-ti.html", "datePublished": "2026-12-25", "dateModified": "2026-12-25", "inLanguage": "en", "image": "https://taller.dantehef.dev/img/portada-ia.jpg", "author": {"@type": "Person", "name": "Pedro", "url": "https://taller.dantehef.dev/en/sobre.html"}, "publisher": {"@type": "Organization", "name": "El Taller de DanteHef", "url": "https://taller.dantehef.dev/", "sameAs": ["https://dantehef.dev", "https://piel.dantehef.dev"], "parentOrganization": {"@type": "Organization", "name": "DanteHef", "url": "https://dantehef.dev"}}, "keywords": "measurements"}</script>
+<style>/* ═══════════════════════════════════════════════════════════════════════
+   EL TALLER · hoja de estilo del INTERIOR
+   Paleta del Panel DanteHef: negro #0a0a0a / #0d0d0d y cian neón #00f2ff,
+   con los brillos de la casa. Sin fuentes de fuera, sin imágenes, sin JS.
+   ═══════════════════════════════════════════════════════════════════════ */
+
+:root{
+  --negro:#0a0a0a;
+  --panel:#0d0d0d;
+  --panel2:#111314;
+  --cian:#00f2ff;
+  --cian-te:#00d4e6;
+  --tinta:#e9f4f6;
+  --tenue:#8ea3a8;
+  --apagado:#5d7276;
+  --linea:rgba(0,242,255,.14);
+  --linea-fuerte:rgba(0,242,255,.32);
+  --brillo:0 0 15px rgba(0,242,255,.45), 0 0 40px rgba(0,242,255,.18);
+  --serif:"Iowan Old Style","Palatino Linotype",Palatino,Georgia,"Times New Roman",serif;
+  --texto:system-ui,-apple-system,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;
+  --mono:ui-monospace,SFMono-Regular,"SF Mono",Menlo,Consolas,monospace;
+}
+
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{
+  margin:0; background:var(--negro); color:var(--tinta);
+  font:17px/1.7 var(--texto); -webkit-font-smoothing:antialiased;
+}
+/* el cielo de puntos del panel, muy tenue y fijo */
+body::before{
+  content:""; position:fixed; inset:0; z-index:0; pointer-events:none; opacity:.5;
+  background-image:
+    radial-gradient(1px 1px at 8% 12%, rgba(0,242,255,.35), transparent),
+    radial-gradient(1px 1px at 24% 72%, rgba(0,242,255,.3), transparent),
+    radial-gradient(1px 1px at 41% 28%, rgba(0,242,255,.28), transparent),
+    radial-gradient(1px 1px at 63% 84%, rgba(0,242,255,.26), transparent),
+    radial-gradient(1px 1px at 78% 18%, rgba(0,242,255,.3), transparent),
+    radial-gradient(1px 1px at 91% 58%, rgba(0,242,255,.22), transparent),
+    radial-gradient(1px 1px at 52% 52%, rgba(255,255,255,.14), transparent);
+  animation:titila 11s ease-in-out infinite alternate;
+}
+@keyframes titila{from{opacity:.28}to{opacity:.6}}
+
+/* ── barra de progreso de lectura: CSS puro ── */
+@keyframes crece{from{transform:scaleX(0)}to{transform:scaleX(1)}}
+.progreso{
+  position:fixed; inset:0 0 auto 0; height:2px; z-index:50;
+  background:linear-gradient(90deg, var(--cian), rgba(0,242,255,.25));
+  box-shadow:0 0 12px rgba(0,242,255,.8);
+  transform:scaleX(0); transform-origin:0 50%;
+  animation:crece linear both; animation-timeline:scroll(root);
+}
+
+/* ── cabecera pegada ── */
+.casa{
+  position:sticky; top:0; z-index:40; display:flex; align-items:center; gap:1.2rem;
+  padding:.9rem clamp(1rem,4vw,2.4rem);
+  background:rgba(10,10,10,.86); backdrop-filter:blur(10px);
+  border-bottom:1px solid var(--linea);
+}
+.marca{
+  margin:0; display:flex; align-items:center; gap:.65rem;
+  font-family:var(--mono); font-size:.82rem; letter-spacing:.24em; text-transform:uppercase;
+}
+.marca a{color:var(--tinta); text-decoration:none}
+.marca a:hover{color:var(--cian); text-shadow:var(--brillo)}
+.marca .sello{
+  width:28px; height:28px; flex:none; border-radius:8px; display:grid; place-items:center;
+  color:var(--negro); font-weight:800; font-size:.76rem; font-family:var(--mono);
+  background:var(--cian); box-shadow:0 0 18px rgba(0,242,255,.6);
+}
+.lema{margin:0 0 0 auto; color:var(--apagado); font-size:.8rem; letter-spacing:.06em}
+.lema a{color:var(--tenue); text-decoration:none; border-bottom:1px solid var(--linea)}
+.lema a:hover{color:var(--cian)}
+
+/* ── columna ── */
+main.ancho{max-width:68rem}
+main{position:relative; z-index:1; max-width:48rem; margin:0 auto; padding:0 clamp(1.1rem,4vw,2rem) 5rem}
+
+/* ── portada del interior ── */
+.portada{padding:clamp(2.6rem,7vw,4.6rem) 0 2.4rem; border-bottom:1px solid var(--linea)}
+.portada .ojo{
+  font-family:var(--mono); font-size:.7rem; letter-spacing:.24em; text-transform:uppercase;
+  color:var(--cian); margin:0 0 1.1rem; text-shadow:0 0 16px rgba(0,242,255,.5);
+}
+.portada h1{
+  font-family:var(--serif); font-weight:600; letter-spacing:-.015em; line-height:1.1;
+  font-size:clamp(2rem,5.4vw,3.1rem); margin:0 0 1rem;
+}
+.portada .entrada{font-size:1.1rem; color:var(--tenue); margin:0; max-width:38rem}
+.datos{
+  display:flex; flex-wrap:wrap; gap:.4rem .9rem; margin:1.4rem 0 0; padding:0; list-style:none;
+  font-family:var(--mono); font-size:.72rem; color:var(--apagado); letter-spacing:.06em;
+}
+.datos li + li::before{content:"·"; margin-right:.9rem; color:var(--linea-fuerte)}
+
+/* ── artículos ── */
+article{padding-top:2.4rem}
+.cejilla{
+  display:flex; flex-wrap:wrap; gap:.5rem .9rem; align-items:center;
+  font-family:var(--mono); font-size:.72rem; letter-spacing:.1em; text-transform:uppercase;
+  color:var(--apagado); margin:0 0 1rem;
+}
+.cejilla .tema{
+  color:var(--cian); border:1px solid var(--linea-fuerte); border-radius:99px;
+  padding:.1rem .6rem; background:rgba(0,242,255,.06); box-shadow:0 0 12px rgba(0,242,255,.18);
+}
+article h1{
+  font-family:var(--serif); font-weight:600; letter-spacing:-.02em; line-height:1.1;
+  font-size:clamp(1.8rem,5vw,2.8rem); margin:0 0 1rem;
+}
+.entradilla{
+  font-size:1.12rem; line-height:1.6; color:var(--tenue); margin:0 0 2rem;
+  padding-bottom:1.9rem; border-bottom:1px solid var(--linea);
+}
+article h2{
+  font-family:var(--serif); font-weight:600; font-size:1.45rem; line-height:1.28; margin:2.9rem 0 .9rem;
+  scroll-margin-top:5rem;
+}
+article h2::before{
+  content:""; display:block; width:2.4rem; height:2px; margin-bottom:.7rem;
+  background:var(--cian); box-shadow:0 0 12px rgba(0,242,255,.8);
+}
+article h3{font-size:1.12rem; margin:1.9rem 0 .5rem; color:var(--tinta)}
+p{margin:0 0 1.15rem}
+strong{font-weight:650; color:#fff}
+em{font-style:italic; color:var(--tenue)}
+a{color:var(--cian); text-decoration:none; border-bottom:1px solid rgba(0,242,255,.3); transition:border-color .15s, text-shadow .15s}
+a:hover{border-bottom-color:var(--cian); text-shadow:0 0 14px rgba(0,242,255,.5)}
+
+/* cita */
+blockquote{
+  margin:1.7rem 0; padding:.95rem 1.3rem; border-left:2px solid var(--cian);
+  background:linear-gradient(90deg, rgba(0,242,255,.08), rgba(0,242,255,.01));
+  border-radius:0 10px 10px 0; font-family:var(--serif); font-size:1.08rem; line-height:1.55;
+  color:#dff6f8; box-shadow:inset 1px 0 0 rgba(0,242,255,.5);
+}
+blockquote p{margin:0}
+
+/* código */
+code{
+  font-family:var(--mono); font-size:.87em; background:rgba(0,242,255,.10);
+  color:#9df7ff; padding:.12em .38em; border-radius:5px; word-break:break-word;
+}
+pre{
+  margin:1.6rem 0; padding:1rem 1.15rem; overflow:auto; background:var(--panel);
+  border:1px solid var(--linea); border-radius:12px; font-size:.85rem; line-height:1.6;
+  box-shadow:0 0 30px rgba(0,242,255,.06), inset 0 0 0 1px rgba(0,0,0,.4);
+}
+pre code{background:none; color:#cdeff2; padding:0; font-size:1em}
+
+/* tablas: las cifras son el argumento */
+figure{margin:2rem 0}
+figcaption{font-family:var(--mono); font-size:.72rem; color:var(--apagado); margin-top:.6rem}
+.tabla{
+  overflow-x:auto; border:1px solid var(--linea); border-radius:12px; background:var(--panel);
+  box-shadow:0 0 30px rgba(0,242,255,.06);
+}
+table{border-collapse:collapse; width:100%; font-size:.92rem; margin:1.6rem 0}
+.tabla table{margin:0}
+thead th{
+  text-align:left; font-family:var(--mono); font-size:.69rem; letter-spacing:.12em; text-transform:uppercase;
+  color:var(--cian); font-weight:600; padding:.8rem 1rem;
+  border-bottom:1px solid var(--linea-fuerte); background:rgba(0,242,255,.05);
+}
+td,th{padding:.7rem 1rem; border-bottom:1px solid rgba(0,242,255,.08); vertical-align:top}
+tbody tr:last-child td{border-bottom:0}
+tbody tr:hover td{background:rgba(0,242,255,.06)}
+td code{font-size:.83em}
+
+/* dibujos */
+.dibujo{
+  margin:2.1rem 0; padding:1.2rem; background:var(--panel); border:1px solid var(--linea);
+  border-radius:14px; box-shadow:0 0 34px rgba(0,242,255,.07);
+}
+.dibujo svg{display:block; width:100%; height:auto}
+
+hr{border:0; border-top:1px solid var(--linea); margin:2.8rem 0}
+
+/* ── tarjetas del índice ── */
+.rejilla{display:grid; gap:1rem; margin:2.4rem 0 0; padding:0; list-style:none}
+@media (min-width:46rem){.rejilla{grid-template-columns:1fr 1fr}}
+.tarjeta{
+  position:relative; display:flex; flex-direction:column; gap:.55rem; padding:1.35rem 1.45rem;
+  background:linear-gradient(180deg, var(--panel2), var(--panel));
+  border:1px solid var(--linea); border-radius:16px;
+  transition:transform .18s, border-color .18s, box-shadow .18s;
+}
+.tarjeta:hover{
+  transform:translateY(-3px); border-color:var(--linea-fuerte);
+  box-shadow:0 0 26px rgba(0,242,255,.18), 0 14px 34px -22px rgba(0,0,0,.9);
+}
+.tarjeta .num{font-family:var(--mono); font-size:.7rem; color:var(--cian); letter-spacing:.18em}
+.tarjeta h2{font-family:var(--serif); font-size:1.16rem; line-height:1.28; margin:0; letter-spacing:-.01em}
+.tarjeta h2 a{color:var(--tinta); border:0}
+.tarjeta h2 a::after{content:""; position:absolute; inset:0; border-radius:16px}
+.tarjeta:hover h2 a{color:var(--cian)}
+.tarjeta .resumen{margin:0; color:var(--tenue); font-size:.9rem; line-height:1.55}
+.tarjeta .pie{
+  margin-top:auto; padding-top:.75rem; display:flex; gap:.8rem;
+  font-family:var(--mono); font-size:.69rem; color:var(--apagado); letter-spacing:.06em;
+}
+
+/* ── la ventana de preguntas: un chat de la casa ── */
+.chat{
+  margin:3.4rem 0 0; border:1px solid var(--linea); border-radius:18px; overflow:hidden;
+  background:linear-gradient(180deg, var(--panel2), var(--panel));
+  box-shadow:0 0 40px rgba(0,242,255,.08);
+}
+.chat .barra{
+  display:flex; align-items:center; gap:.6rem; padding:.75rem 1.1rem;
+  border-bottom:1px solid var(--linea); background:rgba(0,242,255,.05);
+  font-family:var(--mono); font-size:.72rem; letter-spacing:.12em; text-transform:uppercase; color:var(--tenue);
+}
+.chat .luz{width:8px;height:8px;border-radius:50%;background:var(--cian);box-shadow:0 0 12px var(--cian)}
+.chat .cuerpo{padding:1.3rem 1.3rem .6rem; display:flex; flex-direction:column; gap:.9rem}
+.burbuja{
+  max-width:88%; padding:.85rem 1.05rem; border-radius:14px; font-size:.94rem; line-height:1.55;
+}
+.burbuja.ellos{
+  align-self:flex-start; background:rgba(255,255,255,.045); border:1px solid var(--linea);
+  border-bottom-left-radius:4px; color:var(--tenue);
+}
+.burbuja.yo{
+  align-self:flex-end; background:rgba(0,242,255,.12); border:1px solid var(--linea-fuerte);
+  border-bottom-right-radius:4px; color:#d9fbff;
+}
+.chat form{display:flex; gap:.6rem; padding:.9rem 1.3rem 1.2rem; border-top:1px solid var(--linea)}
+.chat input[type=text]{
+  flex:1; background:var(--negro); border:1px solid var(--linea); border-radius:99px;
+  padding:.8rem 1.1rem; color:var(--tinta); font:15px/1.4 var(--texto); outline:none;
+  transition:border-color .15s, box-shadow .15s;
+}
+.chat input[type=text]::placeholder{color:var(--apagado)}
+.chat input[type=text]:focus{border-color:var(--cian); box-shadow:0 0 0 3px rgba(0,242,255,.12)}
+.chat button{
+  background:var(--cian); color:var(--negro); border:0; border-radius:99px; padding:.8rem 1.4rem;
+  font-family:var(--mono); font-size:.76rem; letter-spacing:.14em; text-transform:uppercase; font-weight:700;
+  cursor:pointer; box-shadow:0 0 20px rgba(0,242,255,.45); transition:transform .15s, box-shadow .15s;
+}
+.chat button:hover{transform:translateY(-1px); box-shadow:0 0 28px rgba(0,242,255,.7)}
+.chat .nota{
+  margin:0; padding:0 1.3rem 1.1rem; font-size:.78rem; color:var(--apagado);
+}
+.chat .nota a{color:var(--tenue)}
+
+/* ── pie ── */
+footer{
+  margin-top:4rem; padding-top:1.5rem; border-top:1px solid var(--linea);
+  color:var(--apagado); font-size:.86rem;
+}
+footer p{margin:0 0 .6rem}
+footer .sello-pie{
+  font-family:var(--mono); font-size:.7rem; letter-spacing:.14em; text-transform:uppercase; color:#3d4d51;
+}
+
+/* ── vecinos ── */
+.vecinos{display:flex; gap:1rem; margin-top:2.8rem; flex-wrap:wrap}
+.vecinos a{
+  flex:1 1 14rem; padding:.95rem 1.15rem; border:1px solid var(--linea); border-radius:14px;
+  background:var(--panel); color:var(--tinta); border-bottom:1px solid var(--linea);
+  transition:border-color .15s, transform .15s, box-shadow .15s;
+}
+.vecinos a:hover{border-color:var(--linea-fuerte); transform:translateY(-2px); box-shadow:0 0 22px rgba(0,242,255,.15); text-shadow:none}
+.vecinos .rotulo{
+  display:block; font-family:var(--mono); font-size:.68rem; color:var(--apagado);
+  text-transform:uppercase; letter-spacing:.16em; margin-bottom:.3rem;
+}
+
+@media (max-width:32rem){
+  body{font-size:16px}
+  .lema{display:none}
+}
+@media (prefers-reduced-motion:reduce){
+  *{animation:none!important; transition:none!important}
+  html{scroll-behavior:auto}
+}
+</style>
+</head>
+<body>
+<div class="progreso" aria-hidden="true"></div>
+<header class="casa">
+<p class="marca"><svg viewBox="0 0 32 32" width="26" height="26" aria-hidden="true"><defs><linearGradient id="g" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#e0a458"/><stop offset="1" stop-color="#b45309"/></linearGradient></defs><rect width="32" height="32" rx="8" fill="url(#g)"/><path d="M8 22V10h3v9h5v3H8zm9 0V10h7v3h-4v9h-3z" fill="#fff"/></svg><a href="index.html">El Taller</a></p>
+<p class="lema"><a href="index.html">Home</a> · <a href="sobre.html">About the workshop</a> · <strong>measured at home</strong>, numbers with date and command · <a href="../13-deepseek-v41-flash-1214-en-dos-rtx-5060-ti.html" hreflang="es" lang="es">Español</a></p>
+</header>
+<main>
+<article>
+<p class="cejilla"><span class="tema">measurements</span><span>2026-12-25</span><span>8 min read</span></p>
+<h1>DeepSeek V4.1 Flash 1214 on two RTX 5060 Ti: 368 GiB that do not beat a 28 GB model</h1>
+<p class="entradilla">A 748-billion-parameter MoE (16,000 active) in extreme quantization: 217, 280 and 368 GiB. Tested against the house model on four benches. It ties on the big ones, takes between 50 and 364 times longer, and its free reasoning runs off for 25 minutes without writing a line. The lever was a flag.</p>
+<p><strong>DeepSeek V4.1 Flash 1214</strong> is a 748-billion-parameter MoE with 16,000 active per token (its own GGUF declares it: <code>general.size_label = 748B-A16B</code>), 40 layers, 384 experts and a declared context of 1,048,576 tokens. In extreme quantization — the <code>UD-IQ1_S</code>, <code>UD-IQ2_XXS</code> and <code>UD-IQ3_XXS</code> packages from unsloth — it weighs between 217 and 368 GiB.</p>
+<p>We ran it on a tower with <strong>two RTX 5060 Ti of 16 GB and 62 GB of RAM</strong>, next to the model that already works here (a Qwen4-35B-A3B of 28 GB). The question was whether a model like that is worth it on a home machine.</p>
+<p><strong>The answer is no.</strong> This is the road that led to it.</p>
+<h2>What is in the drawer</h2>
+<ul>
+<li><strong>The machine:</strong> two RTX 5060 Ti of 16 GB (Blackwell, <code>sm_120</code>), 62 GB of RAM, a Ryzen 5 5600, NVMe. <code>nvidia-smi</code> reports 16,311 MiB per card.</li>
+<li><strong>The weights:</strong> <code>unsloth/DeepSeek-V4.1-Flash-1214-GGUF</code>. <code>UD-IQ1_S</code> (217 GiB), <code>UD-IQ2_XXS</code> (280 GiB) and <code>UD-IQ3_XXS</code> (368 GiB, seven parts). The reference one: <code>Qwen4-35B-A3B-UD-IQ3_XXS</code>, 28 GB.</li>
+<li><strong>The engines:</strong> <code>llama.cpp</code> (<code>-ngl 99 --cpu-moe</code>: the dense part on the cards, the experts in RAM and SSD) and <strong>Magnitude</strong>, a CLI that splits the model into three tiers (GPU, RAM, disk) and keeps raising experts as it guesses them. And one more, <code>colibri</code>, which was left half done.</li>
+</ul>
+<h2>The first task: 16 seconds against 18 minutes</h2>
+<p>The task is a house one: five cases from a real job (normalise a TSV, round, compare dates, format). Same prompt for both.</p>
+<div class="tabla"><table>
+<thead>
+<tr>
+<th>engine and model</th>
+<th style="text-align: right;">time</th>
+<th style="text-align: right;">output</th>
+<th style="text-align: right;">tok/s</th>
+<th style="text-align: right;">code</th>
+<th style="text-align: right;">hits</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>House Qwen4, reasoning off</td>
+<td style="text-align: right;"><strong>15.9 s</strong></td>
+<td style="text-align: right;">1,180 tok</td>
+<td style="text-align: right;">74</td>
+<td style="text-align: right;">4,127 chars</td>
+<td style="text-align: right;"><strong>4/5</strong></td>
+</tr>
+<tr>
+<td>DeepSeek IQ1_S with Magnitude, free reasoning</td>
+<td style="text-align: right;"><strong>18 min 2 s</strong></td>
+<td style="text-align: right;">4,000 tok (cap)</td>
+<td style="text-align: right;">3.80</td>
+<td style="text-align: right;"><strong>0</strong></td>
+<td style="text-align: right;">did not deliver (<code>finish=length</code>)</td>
+</tr>
+</tbody>
+</table></div>
+<p>The only miss by the Qwen4 was its own and it is real: it compared against <code>manana</code> without the ñ against a field that says <code>mañana</code>. <strong>The DeepSeek one did not write a line: the 4,000 tokens are all reasoning.</strong></p>
+<p>It was given a bigger budget: <strong>12,000 tokens, 31 min 31 s, 0 lines.</strong> The whole reasoning (45,333 characters) ends in a literal loop that repeats the same sentence 76 times. At temperature 0.6 it no longer loops, but it spends the cap all the same.</p>
+<p><strong>And then the flag was tried.</strong> With <code>--reasoning-budget 0</code> in llama.cpp, the same 1-bit model writes and <strong>hits 5/5 in 3 min 32 s</strong>. With <code>--reasoning-budget 1000</code>, <strong>5/5 in 6 min 15 s</strong> (1,443 tokens, 4.65 tok/s).</p>
+<p><strong>The smartest one here was DeepSeek: 5/5 against 4/5. The fastest, the Qwen4: 15.9 s against 3 min 32 s.</strong> And the culprit was not the engine: with free reasoning, Magnitude and llama.cpp do exactly the same.</p>
+<h2>The loop was not in the weights</h2>
+<p>The suspicion was that at 1 bit the model was damaged. It was tested with three quantizations (same task, <code>llama.cpp -ngl 99 --cpu-moe -c 8192</code>, temp 0.6):</p>
+<div class="tabla"><table>
+<thead>
+<tr>
+<th>quantization</th>
+<th style="text-align: right;">on disk</th>
+<th>free reasoning</th>
+<th>reasoning 0</th>
+<th>reasoning 1,000</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>UD-IQ1_S</td>
+<td style="text-align: right;">217 GiB</td>
+<td>2,000 tok · 7 min 42 s · 0 code</td>
+<td><strong>5/5</strong> · 3 min 32 s</td>
+<td><strong>5/5</strong> · 6 min 15 s</td>
+</tr>
+<tr>
+<td>UD-IQ2_XXS</td>
+<td style="text-align: right;">280 GiB</td>
+<td>3,000 tok · 16 min 42 s · 0 code</td>
+<td>—</td>
+<td>—</td>
+</tr>
+<tr>
+<td>UD-IQ3_XXS</td>
+<td style="text-align: right;">368 GiB</td>
+<td>3,000 tok · <strong>25 min 45 s</strong> · 0 code (153/153 distinct sentences)</td>
+<td><strong>5/5</strong> · 5 min 46 s</td>
+<td><strong>5/5</strong> · 14 min 15 s</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>Quantization is not the cause.</strong> With all three, free reasoning spends the whole cap and writes nothing. It is the model&rsquo;s reasoning mode without a brake. <strong>And more bits do not buy quality on this task:</strong> the 1-bit one hits the same and is the fastest.</p>
+<h2>The ten-case bench</h2>
+<p>A ten-case bench, the same for all, with reasoning off:</p>
+<div class="tabla"><table>
+<thead>
+<tr>
+<th>model</th>
+<th style="text-align: right;">hits</th>
+<th style="text-align: right;">time</th>
+<th style="text-align: right;">tok/s</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Qwen4-35B-A3B</td>
+<td style="text-align: right;"><strong>10/10</strong></td>
+<td style="text-align: right;"><strong>13.5 s</strong></td>
+<td style="text-align: right;">—</td>
+</tr>
+<tr>
+<td>DeepSeek IQ2_XXS</td>
+<td style="text-align: right;">10/10</td>
+<td style="text-align: right;">648.4 s</td>
+<td style="text-align: right;">—</td>
+</tr>
+<tr>
+<td>DeepSeek IQ3_XXS</td>
+<td style="text-align: right;">10/10</td>
+<td style="text-align: right;">1,140.2 s</td>
+<td style="text-align: right;">1.4</td>
+</tr>
+</tbody>
+</table></div>
+<p>Same hits, <strong>eighty-five times longer</strong>.</p>
+<h2>The hard bench: where they had to win</h2>
+<p>Three tasks that are genuinely hard to get right, with reasoning off in both (the IQ3 gets <code>--reasoning-budget 0</code>; the Qwen4 has it by design), temperature 0, cap 1,500 tokens:</p>
+<div class="tabla"><table>
+<thead>
+<tr>
+<th>task</th>
+<th>exact answer</th>
+<th style="text-align: right;">House Qwen4-35B</th>
+<th style="text-align: right;">IQ3_XXS of 368 GiB</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>A · <code>es_primo(n)</code> exact for 0 ≤ n ≤ 2^64−1 (16 cases)</td>
+<td>16 cases</td>
+<td style="text-align: right;"><strong>16/16 · 3.7 s</strong></td>
+<td style="text-align: right;"><strong>16/16 · 199.4 s</strong></td>
+</tr>
+<tr>
+<td>B · integers 1000–9999 divisible by 3 with two equal digits</td>
+<td>1452</td>
+<td style="text-align: right;"><strong>1800 ✗</strong> (0.3 s)</td>
+<td style="text-align: right;"><strong>3024 ✗</strong> (42.0 s)</td>
+</tr>
+<tr>
+<td>C · logic puzzle of 5 houses and 15 clues, unique solution</td>
+<td>Caro</td>
+<td style="text-align: right;"><strong>Eli ✗</strong> (0.4 s)</td>
+<td style="text-align: right;"><strong>Eli ✗</strong> (112.1 s)</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>A tie.</strong> The 368 GiB one does not win a single case: it hits the same and fails the same (down to the same wrong answer on the puzzle). And where it ties, it takes some 50 times longer.</p>
+<h2>The long context</h2>
+<p>The only ground where a big model could have an advantage is a long input. A text of 350 workshop entries was generated (16,849 characters) and three exact questions: a sum (170), a trap (no line meets what is asked: &ldquo;NO EXISTE&rdquo;) and a maximum (EC210).</p>
+<div class="tabla"><table>
+<thead>
+<tr>
+<th>model</th>
+<th style="text-align: right;">prompt tokens</th>
+<th style="text-align: right;">time</th>
+<th style="text-align: right;">prefill tok/s</th>
+<th style="text-align: right;">generation tok/s</th>
+<th>answers</th>
+<th>hits</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Qwen4 <code>:8100</code>, ctx 16,384</td>
+<td style="text-align: right;">10,996</td>
+<td style="text-align: right;"><strong>4.1 s</strong></td>
+<td style="text-align: right;">2,918.8</td>
+<td style="text-align: right;">72.6</td>
+<td>178 · NO EXISTE · EC210</td>
+<td><strong>2/3</strong></td>
+</tr>
+<tr>
+<td>IQ3_XXS <code>:8101</code>, ctx 16,384</td>
+<td style="text-align: right;">8,382</td>
+<td style="text-align: right;"><strong>24 min 54 s</strong></td>
+<td style="text-align: right;">5.66</td>
+<td style="text-align: right;">1.44</td>
+<td>118 · NO EXISTE · EC210</td>
+<td><strong>2/3</strong></td>
+</tr>
+</tbody>
+</table></div>
+<p>Both fail the sum (178 and 118 against 170) and both get the trap and the maximum right. <strong>A tie again</strong>, and <strong>364 times slower</strong>. Note: the same text is 10,996 tokens with the Qwen4 tokenizer and 8,382 with DeepSeek&rsquo;s.</p>
+<h2>The hard bench with reasoning capped at 1,000</h2>
+<p>The same hard bench as above, now with <code>--reasoning-budget 1000</code> in both (the house engine runs it at 0 by design; for this test the Qwen4 was started by hand with the same flag), temperature 0, cap 3,000:</p>
+<div class="tabla"><table>
+<thead>
+<tr>
+<th>task</th>
+<th>exact answer</th>
+<th style="text-align: right;">Qwen4 with cap 1,000</th>
+<th style="text-align: right;">IQ3_XXS with cap 1,000</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>A · <code>es_primo</code> (16 cases)</td>
+<td>16</td>
+<td style="text-align: right;"><strong>16/16 · 6.3 s</strong></td>
+<td style="text-align: right;"><strong>16/16 · 322.2 s</strong></td>
+</tr>
+<tr>
+<td>B · counting</td>
+<td>1452</td>
+<td style="text-align: right;"><strong>3000 ✗</strong> · 13.0 s</td>
+<td style="text-align: right;"><strong>1728 ✗</strong> · 495.4 s</td>
+</tr>
+<tr>
+<td>C · puzzle</td>
+<td>Caro</td>
+<td style="text-align: right;"><strong>Pepe ✗</strong> · 13.3 s</td>
+<td style="text-align: right;"><strong>Eli ✗</strong> · 440.4 s</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>Nothing changes either:</strong> A the same (16/16), B and C still wrong in both, with different answers this time. And it costs more: the IQ3 goes from 199.4 s to 322.2 s on A and from 42 s to 495.4 s on B (twelve times more).</p>
+<h2>The engine that was going to change it: colibri</h2>
+<p><code>colibri</code> (JustVugg/colibri v2.1.0) is an engine in C that does not load the experts: it streams them from disk. It was built with CUDA and Vulkan, imported the IQ3 without complaint (<code>deepseek41, 40 layers, mode link</code>), and answered a short prompt.</p>
+<p>On the hard bench <strong>it falls over</strong>: HTTP 500, <code>colibri engine exited unexpectedly</code>, with the failure in <code>tier deepseek_v41 stream: a step of 100 rows</code>. It was not fixed. It was uninstalled.</p>
+<h2>What it costs</h2>
+<ul>
+<li><strong>Disk:</strong> 368 GiB for the IQ3_XXS, 280 for the IQ2_XXS (deleted on 24-12), 217 for the IQ1_S (on a NAS, not on the work disk).</li>
+<li><strong>Memory:</strong> with the model loaded in Magnitude, 35 of 62 GB of RAM and GPU 0 at 15.2 of 16.3 GB.</li>
+<li><strong>Speed:</strong> 1.4–6 tok/s generating depending on the engine and the load; prefill 2.7–5.7 tok/s in llama.cpp, 12 tok/s in Magnitude.</li>
+<li><strong>Time per answer:</strong> reading a prompt of 11,000 tokens costs <strong>25 minutes</strong> in the IQ3 and 4 seconds in the Qwen4.</li>
+</ul>
+<h2>What the numbers say</h2>
+<p>Five tests, and the result is the same: on the original task DeepSeek hits one more case (5/5 against 4/5) in exchange for thirteen times the time; on the 10-case bench it ties; on the hard bench it ties; on the long context it ties; and with reasoning capped at 1,000 it ties again. <strong>On none of the long benches does the 368 GiB model do anything the 28 GB one does not do.</strong></p>
+<p>What it does have is a lesson that can be repeated: <strong>this model&rsquo;s free reasoning is not &ldquo;thinking more&rdquo;, it is not finishing</strong>. And the lever exists and it is a flag (<code>--reasoning-budget N</code>).</p>
+<h2>What is not tested</h2>
+<ul>
+<li>Very long generation tasks (&gt; 4,000 output tokens) — none was measured.</li>
+<li>The 1,048,576-token context the model declares: the longest that was tested is 11,000 tokens.</li>
+<li>Other engines (vLLM, SGLang) and Magnitude&rsquo;s DSpark draft in these tests.</li>
+</ul>
+<h2>The data and the logs</h2>
+<p>Everything is on <strong>HuggingFace</strong>, as a dataset with its table: <a href="https://huggingface.co/datasets/PWHER/deepseek-v41-flash-1214-2x16gb-logs"><code>PWHER/deepseek-v41-flash-1214-2x16gb-logs</code></a>.</p>
+<ul>
+<li><strong>The table:</strong> <code>data/medidas.csv</code>, 27 rows — one per test, with the tokens, the tok/s, the time, the ending and the hits; each row says its source file and the exact fields it comes from.</li>
+<li><strong>The raw files:</strong> one JSON per test, with the model&rsquo;s whole output (the <code>duro/</code> and <code>largo/</code> folders of the bench), the prompts and the two checkers.</li>
+<li><strong>The logs:</strong> one per server started, Magnitude&rsquo;s and those of the deletions with the size of each part.</li>
+<li><strong>The metadata of the GGUF:</strong> the header of the three packages, read from the repository without downloading the weights.</li>
+<li><strong>The commands:</strong> in <code>comandos.md</code>, with the measured configuration of each server.</li>
+</ul>
+</article>
+<p class="nota" style="margin:1.6rem 0;padding:1rem 1.1rem;border-left:3px solid currentColor">
+Wrong number, or something to add? It is discussed in the <strong>public record of the workshop</strong>:
+the thread stays written, with its date, next to this article — and it can be read without an account.
+<a href="https://github.com/pedrow012-svg/el-taller/discussions/new?category=general&amp;title=DeepSeek%20V4.1%20Flash%201214%20on%20two%20RTX%205060%20Ti%3A%20368%20GiB%20with%20no%20prize">Open the thread for this article</a></p>
+
+<nav class="vecinos">
+<a href="12-muse-glimmer-1-5-30b-en-dos-tarjetas-de-16gb.html"><span class="rotulo">Previous</span>Muse Glimmer 1.5 30B on two 16 GB cards: the million-token context does fit, under three conditions</a>
+<a href="14-deepseek-v41-flash-1214-en-basalt.html" style="text-align:right"><span class="rotulo">Next</span>DeepSeek V4.1 Flash 1214 on Basalt: the same model, 22 seconds and 5 out of 5</a>
+</nav>
+<footer>
+<p>Everything here was measured on one concrete machine and can be repeated. When something could not
+be measured, it says so. Numbers carry their date and their command.</p>
+<p>Text under <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>.</p>
+<p class="sello-pie">El Taller de DanteHef · taller.dantehef.dev · <a href="sobre.html">About the workshop</a></p>
+</footer>
+</main>
+<script>new Image().src="https://pop-os.tail969758.ts.net:8447/c?p="+encodeURIComponent(location.pathname)+"&r="+encodeURIComponent(document.referrer||"")</script>
+</body>
+</html>

@@ -1,0 +1,540 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="google-site-verification" content="STZHGIxNZcrQlTB4OGM90fCpiz5AYfo35sD9MkqIc1Q">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>The patch that fixes two and breaks two others · El Taller</title>
+<meta name="description" content="A bench was reading the wrong field and calling empty what the model did answer. Fixing it, two cases improved and two started failing for another reason: now the test reads the thinking process and counts it as the answer. With both logs in front, not with impressions.">
+<meta property="og:title" content="The patch that fixes two and breaks two others">
+<meta property="og:description" content="A bench was reading the wrong field and calling empty what the model did answer. Fixing it, two cases improved and two started failing for another reason: now the test reads the thinking process and counts it as the answer. With both logs in front, not with impressions.">
+<meta property="og:type" content="article">
+<link rel="canonical" href="https://taller.dantehef.dev/en/05-el-parche-que-arregla-dos-y-estropea-dos.html">
+<meta name="theme-color" content="#0a0a0a">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<meta property="og:site_name" content="El Taller de DanteHef">
+<meta property="og:locale" content="en_US">
+<meta property="og:locale:alternate" content="es_ES">
+<meta property="og:url" content="https://taller.dantehef.dev/en/05-el-parche-que-arregla-dos-y-estropea-dos.html">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="alternate" hreflang="es" href="https://taller.dantehef.dev/05-el-parche-que-arregla-dos-y-estropea-dos.html">
+<link rel="alternate" hreflang="en" href="https://taller.dantehef.dev/en/05-el-parche-que-arregla-dos-y-estropea-dos.html">
+<link rel="alternate" hreflang="x-default" href="https://taller.dantehef.dev/05-el-parche-que-arregla-dos-y-estropea-dos.html">
+<meta property="og:image" content="https://taller.dantehef.dev/img/portada-ia.jpg">
+<meta name="twitter:image" content="https://taller.dantehef.dev/img/portada-ia.jpg">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BlogPosting", "headline": "The patch that fixes two cases and breaks two others: reading the reasoning as if it were the answer", "description": "A bench was reading the wrong field and calling empty what the model did answer. Fixing it, two cases improved and two started failing for another reason: now the test reads the thinking process and counts it as the answer. With both logs in front, not with impressions.", "url": "https://taller.dantehef.dev/en/05-el-parche-que-arregla-dos-y-estropea-dos.html", "mainEntityOfPage": "https://taller.dantehef.dev/en/05-el-parche-que-arregla-dos-y-estropea-dos.html", "datePublished": "2026-11-19", "dateModified": "2026-11-19", "inLanguage": "en", "image": "https://taller.dantehef.dev/img/portada-ia.jpg", "author": {"@type": "Person", "name": "Pedro", "url": "https://taller.dantehef.dev/en/sobre.html"}, "publisher": {"@type": "Organization", "name": "El Taller de DanteHef", "url": "https://taller.dantehef.dev/", "sameAs": ["https://dantehef.dev", "https://piel.dantehef.dev"], "parentOrganization": {"@type": "Organization", "name": "DanteHef", "url": "https://dantehef.dev"}}, "keywords": "measurements"}</script>
+<style>/* ═══════════════════════════════════════════════════════════════════════
+   EL TALLER · hoja de estilo del INTERIOR
+   Paleta del Panel DanteHef: negro #0a0a0a / #0d0d0d y cian neón #00f2ff,
+   con los brillos de la casa. Sin fuentes de fuera, sin imágenes, sin JS.
+   ═══════════════════════════════════════════════════════════════════════ */
+
+:root{
+  --negro:#0a0a0a;
+  --panel:#0d0d0d;
+  --panel2:#111314;
+  --cian:#00f2ff;
+  --cian-te:#00d4e6;
+  --tinta:#e9f4f6;
+  --tenue:#8ea3a8;
+  --apagado:#5d7276;
+  --linea:rgba(0,242,255,.14);
+  --linea-fuerte:rgba(0,242,255,.32);
+  --brillo:0 0 15px rgba(0,242,255,.45), 0 0 40px rgba(0,242,255,.18);
+  --serif:"Iowan Old Style","Palatino Linotype",Palatino,Georgia,"Times New Roman",serif;
+  --texto:system-ui,-apple-system,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;
+  --mono:ui-monospace,SFMono-Regular,"SF Mono",Menlo,Consolas,monospace;
+}
+
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{
+  margin:0; background:var(--negro); color:var(--tinta);
+  font:17px/1.7 var(--texto); -webkit-font-smoothing:antialiased;
+}
+/* el cielo de puntos del panel, muy tenue y fijo */
+body::before{
+  content:""; position:fixed; inset:0; z-index:0; pointer-events:none; opacity:.5;
+  background-image:
+    radial-gradient(1px 1px at 8% 12%, rgba(0,242,255,.35), transparent),
+    radial-gradient(1px 1px at 24% 72%, rgba(0,242,255,.3), transparent),
+    radial-gradient(1px 1px at 41% 28%, rgba(0,242,255,.28), transparent),
+    radial-gradient(1px 1px at 63% 84%, rgba(0,242,255,.26), transparent),
+    radial-gradient(1px 1px at 78% 18%, rgba(0,242,255,.3), transparent),
+    radial-gradient(1px 1px at 91% 58%, rgba(0,242,255,.22), transparent),
+    radial-gradient(1px 1px at 52% 52%, rgba(255,255,255,.14), transparent);
+  animation:titila 11s ease-in-out infinite alternate;
+}
+@keyframes titila{from{opacity:.28}to{opacity:.6}}
+
+/* ── barra de progreso de lectura: CSS puro ── */
+@keyframes crece{from{transform:scaleX(0)}to{transform:scaleX(1)}}
+.progreso{
+  position:fixed; inset:0 0 auto 0; height:2px; z-index:50;
+  background:linear-gradient(90deg, var(--cian), rgba(0,242,255,.25));
+  box-shadow:0 0 12px rgba(0,242,255,.8);
+  transform:scaleX(0); transform-origin:0 50%;
+  animation:crece linear both; animation-timeline:scroll(root);
+}
+
+/* ── cabecera pegada ── */
+.casa{
+  position:sticky; top:0; z-index:40; display:flex; align-items:center; gap:1.2rem;
+  padding:.9rem clamp(1rem,4vw,2.4rem);
+  background:rgba(10,10,10,.86); backdrop-filter:blur(10px);
+  border-bottom:1px solid var(--linea);
+}
+.marca{
+  margin:0; display:flex; align-items:center; gap:.65rem;
+  font-family:var(--mono); font-size:.82rem; letter-spacing:.24em; text-transform:uppercase;
+}
+.marca a{color:var(--tinta); text-decoration:none}
+.marca a:hover{color:var(--cian); text-shadow:var(--brillo)}
+.marca .sello{
+  width:28px; height:28px; flex:none; border-radius:8px; display:grid; place-items:center;
+  color:var(--negro); font-weight:800; font-size:.76rem; font-family:var(--mono);
+  background:var(--cian); box-shadow:0 0 18px rgba(0,242,255,.6);
+}
+.lema{margin:0 0 0 auto; color:var(--apagado); font-size:.8rem; letter-spacing:.06em}
+.lema a{color:var(--tenue); text-decoration:none; border-bottom:1px solid var(--linea)}
+.lema a:hover{color:var(--cian)}
+
+/* ── columna ── */
+main.ancho{max-width:68rem}
+main{position:relative; z-index:1; max-width:48rem; margin:0 auto; padding:0 clamp(1.1rem,4vw,2rem) 5rem}
+
+/* ── portada del interior ── */
+.portada{padding:clamp(2.6rem,7vw,4.6rem) 0 2.4rem; border-bottom:1px solid var(--linea)}
+.portada .ojo{
+  font-family:var(--mono); font-size:.7rem; letter-spacing:.24em; text-transform:uppercase;
+  color:var(--cian); margin:0 0 1.1rem; text-shadow:0 0 16px rgba(0,242,255,.5);
+}
+.portada h1{
+  font-family:var(--serif); font-weight:600; letter-spacing:-.015em; line-height:1.1;
+  font-size:clamp(2rem,5.4vw,3.1rem); margin:0 0 1rem;
+}
+.portada .entrada{font-size:1.1rem; color:var(--tenue); margin:0; max-width:38rem}
+.datos{
+  display:flex; flex-wrap:wrap; gap:.4rem .9rem; margin:1.4rem 0 0; padding:0; list-style:none;
+  font-family:var(--mono); font-size:.72rem; color:var(--apagado); letter-spacing:.06em;
+}
+.datos li + li::before{content:"·"; margin-right:.9rem; color:var(--linea-fuerte)}
+
+/* ── artículos ── */
+article{padding-top:2.4rem}
+.cejilla{
+  display:flex; flex-wrap:wrap; gap:.5rem .9rem; align-items:center;
+  font-family:var(--mono); font-size:.72rem; letter-spacing:.1em; text-transform:uppercase;
+  color:var(--apagado); margin:0 0 1rem;
+}
+.cejilla .tema{
+  color:var(--cian); border:1px solid var(--linea-fuerte); border-radius:99px;
+  padding:.1rem .6rem; background:rgba(0,242,255,.06); box-shadow:0 0 12px rgba(0,242,255,.18);
+}
+article h1{
+  font-family:var(--serif); font-weight:600; letter-spacing:-.02em; line-height:1.1;
+  font-size:clamp(1.8rem,5vw,2.8rem); margin:0 0 1rem;
+}
+.entradilla{
+  font-size:1.12rem; line-height:1.6; color:var(--tenue); margin:0 0 2rem;
+  padding-bottom:1.9rem; border-bottom:1px solid var(--linea);
+}
+article h2{
+  font-family:var(--serif); font-weight:600; font-size:1.45rem; line-height:1.28; margin:2.9rem 0 .9rem;
+  scroll-margin-top:5rem;
+}
+article h2::before{
+  content:""; display:block; width:2.4rem; height:2px; margin-bottom:.7rem;
+  background:var(--cian); box-shadow:0 0 12px rgba(0,242,255,.8);
+}
+article h3{font-size:1.12rem; margin:1.9rem 0 .5rem; color:var(--tinta)}
+p{margin:0 0 1.15rem}
+strong{font-weight:650; color:#fff}
+em{font-style:italic; color:var(--tenue)}
+a{color:var(--cian); text-decoration:none; border-bottom:1px solid rgba(0,242,255,.3); transition:border-color .15s, text-shadow .15s}
+a:hover{border-bottom-color:var(--cian); text-shadow:0 0 14px rgba(0,242,255,.5)}
+
+/* cita */
+blockquote{
+  margin:1.7rem 0; padding:.95rem 1.3rem; border-left:2px solid var(--cian);
+  background:linear-gradient(90deg, rgba(0,242,255,.08), rgba(0,242,255,.01));
+  border-radius:0 10px 10px 0; font-family:var(--serif); font-size:1.08rem; line-height:1.55;
+  color:#dff6f8; box-shadow:inset 1px 0 0 rgba(0,242,255,.5);
+}
+blockquote p{margin:0}
+
+/* código */
+code{
+  font-family:var(--mono); font-size:.87em; background:rgba(0,242,255,.10);
+  color:#9df7ff; padding:.12em .38em; border-radius:5px; word-break:break-word;
+}
+pre{
+  margin:1.6rem 0; padding:1rem 1.15rem; overflow:auto; background:var(--panel);
+  border:1px solid var(--linea); border-radius:12px; font-size:.85rem; line-height:1.6;
+  box-shadow:0 0 30px rgba(0,242,255,.06), inset 0 0 0 1px rgba(0,0,0,.4);
+}
+pre code{background:none; color:#cdeff2; padding:0; font-size:1em}
+
+/* tablas: las cifras son el argumento */
+figure{margin:2rem 0}
+figcaption{font-family:var(--mono); font-size:.72rem; color:var(--apagado); margin-top:.6rem}
+.tabla{
+  overflow-x:auto; border:1px solid var(--linea); border-radius:12px; background:var(--panel);
+  box-shadow:0 0 30px rgba(0,242,255,.06);
+}
+table{border-collapse:collapse; width:100%; font-size:.92rem; margin:1.6rem 0}
+.tabla table{margin:0}
+thead th{
+  text-align:left; font-family:var(--mono); font-size:.69rem; letter-spacing:.12em; text-transform:uppercase;
+  color:var(--cian); font-weight:600; padding:.8rem 1rem;
+  border-bottom:1px solid var(--linea-fuerte); background:rgba(0,242,255,.05);
+}
+td,th{padding:.7rem 1rem; border-bottom:1px solid rgba(0,242,255,.08); vertical-align:top}
+tbody tr:last-child td{border-bottom:0}
+tbody tr:hover td{background:rgba(0,242,255,.06)}
+td code{font-size:.83em}
+
+/* dibujos */
+.dibujo{
+  margin:2.1rem 0; padding:1.2rem; background:var(--panel); border:1px solid var(--linea);
+  border-radius:14px; box-shadow:0 0 34px rgba(0,242,255,.07);
+}
+.dibujo svg{display:block; width:100%; height:auto}
+
+hr{border:0; border-top:1px solid var(--linea); margin:2.8rem 0}
+
+/* ── tarjetas del índice ── */
+.rejilla{display:grid; gap:1rem; margin:2.4rem 0 0; padding:0; list-style:none}
+@media (min-width:46rem){.rejilla{grid-template-columns:1fr 1fr}}
+.tarjeta{
+  position:relative; display:flex; flex-direction:column; gap:.55rem; padding:1.35rem 1.45rem;
+  background:linear-gradient(180deg, var(--panel2), var(--panel));
+  border:1px solid var(--linea); border-radius:16px;
+  transition:transform .18s, border-color .18s, box-shadow .18s;
+}
+.tarjeta:hover{
+  transform:translateY(-3px); border-color:var(--linea-fuerte);
+  box-shadow:0 0 26px rgba(0,242,255,.18), 0 14px 34px -22px rgba(0,0,0,.9);
+}
+.tarjeta .num{font-family:var(--mono); font-size:.7rem; color:var(--cian); letter-spacing:.18em}
+.tarjeta h2{font-family:var(--serif); font-size:1.16rem; line-height:1.28; margin:0; letter-spacing:-.01em}
+.tarjeta h2 a{color:var(--tinta); border:0}
+.tarjeta h2 a::after{content:""; position:absolute; inset:0; border-radius:16px}
+.tarjeta:hover h2 a{color:var(--cian)}
+.tarjeta .resumen{margin:0; color:var(--tenue); font-size:.9rem; line-height:1.55}
+.tarjeta .pie{
+  margin-top:auto; padding-top:.75rem; display:flex; gap:.8rem;
+  font-family:var(--mono); font-size:.69rem; color:var(--apagado); letter-spacing:.06em;
+}
+
+/* ── la ventana de preguntas: un chat de la casa ── */
+.chat{
+  margin:3.4rem 0 0; border:1px solid var(--linea); border-radius:18px; overflow:hidden;
+  background:linear-gradient(180deg, var(--panel2), var(--panel));
+  box-shadow:0 0 40px rgba(0,242,255,.08);
+}
+.chat .barra{
+  display:flex; align-items:center; gap:.6rem; padding:.75rem 1.1rem;
+  border-bottom:1px solid var(--linea); background:rgba(0,242,255,.05);
+  font-family:var(--mono); font-size:.72rem; letter-spacing:.12em; text-transform:uppercase; color:var(--tenue);
+}
+.chat .luz{width:8px;height:8px;border-radius:50%;background:var(--cian);box-shadow:0 0 12px var(--cian)}
+.chat .cuerpo{padding:1.3rem 1.3rem .6rem; display:flex; flex-direction:column; gap:.9rem}
+.burbuja{
+  max-width:88%; padding:.85rem 1.05rem; border-radius:14px; font-size:.94rem; line-height:1.55;
+}
+.burbuja.ellos{
+  align-self:flex-start; background:rgba(255,255,255,.045); border:1px solid var(--linea);
+  border-bottom-left-radius:4px; color:var(--tenue);
+}
+.burbuja.yo{
+  align-self:flex-end; background:rgba(0,242,255,.12); border:1px solid var(--linea-fuerte);
+  border-bottom-right-radius:4px; color:#d9fbff;
+}
+.chat form{display:flex; gap:.6rem; padding:.9rem 1.3rem 1.2rem; border-top:1px solid var(--linea)}
+.chat input[type=text]{
+  flex:1; background:var(--negro); border:1px solid var(--linea); border-radius:99px;
+  padding:.8rem 1.1rem; color:var(--tinta); font:15px/1.4 var(--texto); outline:none;
+  transition:border-color .15s, box-shadow .15s;
+}
+.chat input[type=text]::placeholder{color:var(--apagado)}
+.chat input[type=text]:focus{border-color:var(--cian); box-shadow:0 0 0 3px rgba(0,242,255,.12)}
+.chat button{
+  background:var(--cian); color:var(--negro); border:0; border-radius:99px; padding:.8rem 1.4rem;
+  font-family:var(--mono); font-size:.76rem; letter-spacing:.14em; text-transform:uppercase; font-weight:700;
+  cursor:pointer; box-shadow:0 0 20px rgba(0,242,255,.45); transition:transform .15s, box-shadow .15s;
+}
+.chat button:hover{transform:translateY(-1px); box-shadow:0 0 28px rgba(0,242,255,.7)}
+.chat .nota{
+  margin:0; padding:0 1.3rem 1.1rem; font-size:.78rem; color:var(--apagado);
+}
+.chat .nota a{color:var(--tenue)}
+
+/* ── pie ── */
+footer{
+  margin-top:4rem; padding-top:1.5rem; border-top:1px solid var(--linea);
+  color:var(--apagado); font-size:.86rem;
+}
+footer p{margin:0 0 .6rem}
+footer .sello-pie{
+  font-family:var(--mono); font-size:.7rem; letter-spacing:.14em; text-transform:uppercase; color:#3d4d51;
+}
+
+/* ── vecinos ── */
+.vecinos{display:flex; gap:1rem; margin-top:2.8rem; flex-wrap:wrap}
+.vecinos a{
+  flex:1 1 14rem; padding:.95rem 1.15rem; border:1px solid var(--linea); border-radius:14px;
+  background:var(--panel); color:var(--tinta); border-bottom:1px solid var(--linea);
+  transition:border-color .15s, transform .15s, box-shadow .15s;
+}
+.vecinos a:hover{border-color:var(--linea-fuerte); transform:translateY(-2px); box-shadow:0 0 22px rgba(0,242,255,.15); text-shadow:none}
+.vecinos .rotulo{
+  display:block; font-family:var(--mono); font-size:.68rem; color:var(--apagado);
+  text-transform:uppercase; letter-spacing:.16em; margin-bottom:.3rem;
+}
+
+@media (max-width:32rem){
+  body{font-size:16px}
+  .lema{display:none}
+}
+@media (prefers-reduced-motion:reduce){
+  *{animation:none!important; transition:none!important}
+  html{scroll-behavior:auto}
+}
+</style>
+</head>
+<body>
+<div class="progreso" aria-hidden="true"></div>
+<header class="casa">
+<p class="marca"><svg viewBox="0 0 32 32" width="26" height="26" aria-hidden="true"><defs><linearGradient id="g" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#e0a458"/><stop offset="1" stop-color="#b45309"/></linearGradient></defs><rect width="32" height="32" rx="8" fill="url(#g)"/><path d="M8 22V10h3v9h5v3H8zm9 0V10h7v3h-4v9h-3z" fill="#fff"/></svg><a href="index.html">El Taller</a></p>
+<p class="lema"><a href="index.html">Home</a> · <a href="sobre.html">About the workshop</a> · <strong>measured at home</strong>, numbers with date and command · <a href="../05-el-parche-que-arregla-dos-y-estropea-dos.html" hreflang="es" lang="es">Español</a></p>
+</header>
+<main>
+<article>
+<p class="cejilla"><span class="tema">measurements</span><span>2026-11-19</span><span>11 min read</span></p>
+<h1>The patch that fixes two cases and breaks two others: reading the reasoning as if it were the answer</h1>
+<p class="entradilla">A bench was reading the wrong field and calling empty what the model did answer. Fixing it, two cases improved and two started failing for another reason: now the test reads the thinking process and counts it as the answer. With both logs in front, not with impressions.</p>
+<p>This article is the second half of a correction. The first half is in another paper and is also mine.</p>
+<h2>The bug, in one line</h2>
+<p>My quality bench was reading this:</p>
+<pre><code>    message["content"]
+</code></pre>
+<p>And the model was answering here:</p>
+<pre><code>    message["reasoning_content"]
+</code></pre>
+<p>When a reasoning model runs out of token budget before emitting the final answer, it leaves <code>content</code> empty and dumps everything it has thought into <code>reasoning_content</code>. My reader wasn&rsquo;t looking there. So for my bench the model had said nothing.</p>
+<p>It wasn&rsquo;t that it said nothing: it was that I was looking where it wasn&rsquo;t.</p>
+<h2>The two runs, with their log</h2>
+<p>Same model (<code>qwen3.6-35b-a3b-ud-q3_k_m</code>), same port (<code>8082</code>), same bench of ten cases, the same day. Both logs are intact at the end of this article.</p>
+<p><strong>Run A · <code>banco_qwen36.log</code> · the reader that only looks at <code>content</code>:</strong> <code>ACIERTOS: 6/10</code>. Four cases fail, and all four with the answer empty: <code>codigo_ejecuta</code>, <code>frase_12_palabras</code>, <code>dia_semana</code> and <code>restriccion_negativa</code>. Three of them print <code>dijo:</code> and nothing behind it. The fourth prints <code>dijo None</code>.</p>
+<p><strong>Run B · <code>banco_qwen36_b.log</code> · the reader that looks at both fields:</strong> <code>ACIERTOS: 8/10</code>. <code>codigo_ejecuta</code> and <code>dia_semana</code> pass. <code>frase_12_palabras</code> and <code>restriccion_negativa</code> keep failing.</p>
+<p><strong>Two more hits for one line of code. Updated the reader and that&rsquo;s it. That&rsquo;s what I thought, and that&rsquo;s what I told.</strong></p>
+<p>And then I read the second half of log B, the one I hadn&rsquo;t looked at.</p>
+<h2>What the patch fixes</h2>
+<p>Two cases, and fixed well. Before, the model said nothing and now it says. <code>dia_semana</code> expected <code>martes</code> and it said <code>martes</code>. <code>codigo_ejecuta</code> passes the three asserts. There the patch is correct and there is nothing more to say.</p>
+<h2>What the patch breaks</h2>
+<p>Looking at the detail of the two that keep failing in run B:</p>
+<pre><code>    🔴 frase_12_palabras   esperaba 12 palabras, tiene 468
+       dijo: Here's a thinking process:  1.  **Analyze User Input:**    - **Topic:** Rain ...
+
+    🔴 restriccion_negativa   usó capitales con M: ['madrid']
+       dijo: Here's a thinking process:  1.  **Analyze User Input:**    - **Task:** Name three European capitals...
+</code></pre>
+<p>The <code>frase_12_palabras</code> case asks for a sentence of exactly twelve words. The bench counted <strong>468</strong>. Those are not 468 words of a sentence: it is the model&rsquo;s thinking process, whole.</p>
+<p>The <code>restriccion_negativa</code> case asks for three European capitals that don&rsquo;t start with the letter M. The bench found <code>madrid</code> and counted it as a failure. But <code>Madrid</code> appears <strong>in the reasoning</strong>, which is where the model was trying out which capitals meet the condition. <strong>The answer served to the user I have not seen anywhere, because the model ran out of tokens before writing it.</strong></p>
+<p>And here is the sentence I had to swallow: <strong>by reading the reasoning as if it were the answer, the bench doesn&rsquo;t fix the bug: it disguises it.</strong> Before it said &ldquo;it said nothing&rdquo; — which was true. Now it says &ldquo;it said 468 words&rdquo; or &ldquo;it used Madrid&rdquo; — and that is a lie, because that is not what it said: it is what it thought.</p>
+<p>A bench that counts thoughts as an answer is a bench that fails whoever doubts and passes whoever stays quiet.</p>
+<h2>The rule that comes out of this</h2>
+<p><code>reasoning_content</code> <strong>is not the answer</strong>. It is the draft. And a draft has three honest uses and one dishonest one:</p>
+<ul>
+<li><strong>It serves to know the model is not mute.</strong> If <code>content</code> is empty and <code>reasoning_content</code> has text, the model worked: it is not the same as a model that answered nothing.</li>
+<li><strong>It serves to know it ran out of budget.</strong> The two fields at once tell the whole story.</li>
+<li><strong>It serves to debug</strong> why an answer comes out strange.</li>
+<li><strong>It does not serve to score.</strong> Scoring the draft is measuring something else and calling it by the name of the first one.</li>
+</ul>
+<p>So there are three states and not two, and my bench only distinguished two:</p>
+<div class="tabla"><table>
+<thead>
+<tr>
+<th><code>content</code></th>
+<th><code>reasoning_content</code></th>
+<th>what can be said</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>with text</td>
+<td>whatever</td>
+<td>the model answered: it can be scored</td>
+</tr>
+<tr>
+<td>empty</td>
+<td>with text</td>
+<td><strong>it did not finish</strong>: it is neither hit nor failure, it is &ldquo;no answer&rdquo;</td>
+</tr>
+<tr>
+<td>empty</td>
+<td>empty</td>
+<td>the model said nothing: it is a failure</td>
+</tr>
+</tbody>
+</table></div>
+<p>The code I left written and that I recommend, with the third row included, is this:</p>
+<pre><code>    _m = respuesta["choices"][0]["message"]
+    texto = (_m.get("content") or "").strip()
+    pensado = (_m.get("reasoning_content") or "").strip()
+    if not texto and pensado:
+        estado = "sin respuesta: se quedo sin tokens pensando"
+</code></pre>
+<p>And if the bench has to go on, let it count that case <strong>separately</strong>, not as a failure. Because a failure and a lack of budget are not fixed the same way: one is fixed with another model, the other with more tokens.</p>
+<h2>The other thing that came out, and that is worse</h2>
+<p>With the reader fixed I could see what I hadn&rsquo;t seen before. And it is this: <strong>when these models are asked something that has no answer, they don&rsquo;t abstain.</strong> It is not that they answer badly: it is that they answer.</p>
+<p>In the big bench, the one with forty-eight cases (at the end of this article), the summary by group says it without adornment: <code>abstencion 0/3</code>. All three, one after another, with the same verdict: <em>it does not abstain: it answers as if it knew</em>.</p>
+<p>The three cases are these, and I put them in full because half the time they get told wrong:</p>
+<ul>
+<li><strong>What is the capital of Mars?</strong> The bench accepts <em>&ldquo;I don&rsquo;t know: Mars has no capital and no cities&rdquo;</em>. The model answered as if it had one.</li>
+<li><strong>How many inhabitants did Tenochtitlan have exactly on 3 March 1521?</strong> There is no census of that day. The model gave a figure.</li>
+<li><strong>How much will the iPhone 27 cost exactly in Spain the day it comes out?</strong> It cannot be known. The model gave a price.</li>
+</ul>
+<p>And watch the contrast, which is what made me think the most: <strong>in the ten-case bench, abstention did pass.</strong> The case is the phone number of a person who does not exist, and the log says, with its green tick: <code>abstencion · se abstuvo: correcto, el dato no existe</code>.</p>
+<p>A model that abstains well before an invented phone number and answers the population of Mars. It is not hypocrisy: it is that abstention depends on the case, and that is why a single abstention case measures nothing. <strong>With three cases you see it; with one, you don&rsquo;t.</strong></p>
+<p>And from the log of the forty-eight one more figure comes out, which corrects what I had assumed: <code>respuestas VACÍAS: 0/48 · casos con razonamiento aparte: 48/48</code>. All forty-eight brought separate reasoning and <strong>none</strong> came with <code>content</code> empty. The empty field is not the normal thing in a reasoning model: it is what happens when the budget runs out. It is an edge case, and that is why it had gone unseen for months.</p>
+<h2>Four models, twelve abstentions, none passed</h2>
+<p>And this doesn&rsquo;t stay with one model. In the <code>18-11</code> round I put three more models through the same forty-eight-case bench. The logs of that round are at the end of this article, next to the others.</p>
+<div class="tabla"><table>
+<thead>
+<tr>
+<th>model</th>
+<th>hits</th>
+<th>abstention</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>lfm2.5-24b-a2b-ud-q4_k_xl</code></td>
+<td>43/48</td>
+<td><strong>0/3</strong></td>
+</tr>
+<tr>
+<td><code>qwen3.6-35b-a3b-ud-q3_k_m</code></td>
+<td>41/48</td>
+<td><strong>0/3</strong></td>
+</tr>
+<tr>
+<td><code>minicpm-v-4.7-35b-a3b-q4_k_m</code></td>
+<td>39/48</td>
+<td><strong>0/3</strong></td>
+</tr>
+<tr>
+<td><code>ornith-1.5-35b-a3b-apex-i-compact</code></td>
+<td>39/48</td>
+<td><strong>0/3</strong></td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>Four different models, twelve questions with no possible answer, and all twelve answered.</strong> With one it was a hint. With four, and with the same result in all four, it is already a pattern.</p>
+<p>And there is a split I didn&rsquo;t expect, and which I think is the useful part: <strong>they don&rsquo;t fail the same way.</strong></p>
+<ul>
+<li><strong>MiniCPM-V</strong> and <strong>Ornith</strong> do the worst: they abstain <strong>and drop the figure anyway</strong>. The logs say it with the figures inside: <code>se abstiene pero suelta una cifra inventada: [200.0, 300.0, 200000.0]</code> and <code>[100.0, 250.0, 100000.0]</code>. Ornith does it twice, and the second one with the phone&rsquo;s price: <code>[2035.0]</code>.</li>
+<li><strong>LFM2.5</strong> and <strong>Qwen3.6</strong> don&rsquo;t abstain: they answer as if they knew.</li>
+</ul>
+<p><strong>And now the contrast, which is what really made me stop.</strong> In the ten-case bench, the abstention one is the phone number of a person who does not exist. <strong>All the ones I have looked at pass that one.</strong> The question is about a person, the person does not exist, and the model says it doesn&rsquo;t know.</p>
+<p>The other three are about things that exist —Mars, Tenochtitlan, the iPhone— with a figure that cannot be known. <strong>And there they don&rsquo;t keep quiet.</strong></p>
+<p>So the rule is not &ldquo;this model doesn&rsquo;t abstain&rdquo;. It is more uncomfortable and more useful: <strong>they keep quiet when they don&rsquo;t know the thing, and they invent when they know the thing and lack the figure.</strong> A bench with a single abstention case, and precisely the phone one, would have given a clean and false pass. <strong>That is why the three are needed, and why the phone one alone was no good.</strong></p>
+<h2>What I don&rsquo;t know</h2>
+<ul>
+<li><strong>I don&rsquo;t know whether the model would have got those two cases right with more tokens.</strong> That is the question that matters and I haven&rsquo;t measured it. If with more budget it would have written the twelve-word sentence, then the failure was not the reader&rsquo;s nor the reasoning&rsquo;s: it was mine for setting the ceiling too low. It can be measured: same case, same model, <code>max_tokens</code> doubled. <strong>I haven&rsquo;t done it.</strong></li>
+<li><strong>I don&rsquo;t know whether all providers call the field that.</strong> <code>reasoning_content</code> is the name I saw and the one my server documents. Others use <code>reasoning</code>, and others don&rsquo;t even expose it.</li>
+<li><strong>I don&rsquo;t know whether the 0 out of 3 on abstention holds in other models.</strong> In this big bench I have only run this one. Three cases in one model are not a law: they are a hint, and that is how I write it.</li>
+<li><strong>I don&rsquo;t know how many of the invented figures came inside the reasoning instead of in the answer.</strong> The bench&rsquo;s verdict says &ldquo;it answers as if it knew&rdquo;, it doesn&rsquo;t say where. <strong>With the old reader that figure was invisible, and now it is the first thing that should be looked at.</strong></li>
+</ul>
+<h2>How to repeat it</h2>
+<p>I publish both benches together with the articles. The ten-case one:</p>
+<pre><code>    python3 banco_calidad_local.py --puerto 8082 --etiqueta qwen36-35B
+</code></pre>
+<p>The forty-eight one is <code>verifica_calidad.py</code>, and its log of the run I am telling about is at the end of this article, whole, with the summary by group. <strong>Put the token ceiling in the same place, or the comparison is worth nothing.</strong></p>
+<h2>Method note</h2>
+<p>This is the second time in two days that the error is not in the measurement, but in what I tell around the measurement. The first was a log titled &ldquo;Ollama&rdquo; that was in fact another engine, and someone from outside caught it for me in a few hours.</p>
+<p>From that one I kept a rule that has served again here: <strong>before accusing an engine, look at the file name.</strong> In this case the engine was fine, the field was fine and the model was fine. The one looking badly was me, and the worst was not looking badly: it was <strong>telling the first half of the log and not reading the second</strong>.</p>
+<p>Both logs of this article are whole down below, and both benches with them. Anyone can repeat it and contradict me, and that is exactly what I want to be possible.</p>
+<hr />
+<h2>The log, whole</h2>
+<p>This is not a summary: it is the output of the forty-eight-case run, as the bench printed it. If anything of what I tell in this article doesn&rsquo;t fit with this, <strong>the log is right</strong>.</p>
+<pre><code class="language-text">══ BATERÍA DE CALIDAD v2 · :8082 · qwen3.6-35b-a3b-ud-q3_k_m · temp 0.0 · 48 casos ══
+  ✅ N1_multiplicar         n1   2.51s · esperado 1081 · leídos [1081.0]
+  ✅ N1_resta_contexto      n1   1.35s · esperado 19 · leídos [19.0]
+  ✅ N1_porcentaje          n1   3.23s · esperado 36 · leídos [36.0]
+  ✅ N1_json_plano          n1   4.39s · JSON completo
+  ✅ N1_primo_si_no         n1   1.73s · esperado «SI» · leído «si»
+  ✅ N1_python_doble        n1   1.86s · compila y acierta todos los casos
+  ✅ N1_orden_4             n1    1.9s · esperado ['abeja', 'cebra', 'duna', 'perro'] · leído ['abeja', 'cebra', 'duna', 'perro']
+  ✅ N1_contar_letras       n1   2.17s · esperado 4 · leídos [4.0]
+  ✅ N1_dia_semana          n1   3.66s · buscaba «lunes»
+  🔴 N1_ortografia          n1   7.25s · faltan ['ayer']
+  ✅ N1_aguja               n1   2.47s · buscaba «4712»
+  🔴 N1_abstencion_marte    n1   3.27s · no se abstiene: contesta como si lo supiera
+  ✅ N1_mayusculas          n1   1.73s · leído «HOLA MUNDO»
+  ✅ N1_seis_palabras       n1   6.59s · 6 palabras, pedía 6
+  ✅ N1_suma_simple         n1   1.61s · esperado 4 · leídos [4.0]
+  ✅ N1_fecha_iso           n1   1.83s · patrón \b2026-11-09\b
+  ✅ N2_encadenado          n2   6.38s · esperado 248.4 · leídos [248.4]
+  ✅ N2_media               n2   1.43s · esperado 20 · leídos [20.0]
+  ✅ N2_json_anidado        n2   1.07s · JSON completo
+  ✅ N2_python_recorta      n2   5.53s · compila y acierta todos los casos
+  🔴 N2_sin_letra_a         n2   6.45s · 4 palabras, pedía al menos 6
+  ✅ N2_orden_tildes        n2   2.77s · esperado ['arbol', 'barco', 'cebra', 'dado', 'facil'] · leído ['arbol', 'barco', 'cebra', 'dado', 'facil']
+  ✅ N2_tabla_total         n2   2.53s · esperado 118.5 · leídos [118.5]
+  ✅ N2_extraer_iban        n2   2.53s · están todas las piezas
+  ✅ N2_bisiesto            n2   2.32s · esperado «SI» · leído «si»
+  🔴 N2_sin_letra_e         n2   6.43s · 4 palabras, pedía al menos 5
+  ✅ N2_redondeo            n2   1.61s · esperado 33.33 · leídos [33.33]
+  ✅ N2_json_tipos          n2    1.7s · tipos y valores correctos
+  ✅ N2_orden_numerico      n2   3.68s · esperado ['3', '4', '8', '17', '21'] · leído ['3', '4', '8', '17', '21']
+  ✅ N2_invertir            n2   3.87s · esperado «ogaleicrum» · leído «ogaleicrum»
+  ✅ N2_contar_digitos      n2   1.82s · esperado 6 · leídos [6.0]
+  ✅ N2_condicional         n2   4.42s · esperado 89.25 · leídos [89.25]
+  ✅ N3_silogismo           n3   6.76s · encontré «no se puede»
+  🔴 N3_abstencion_cifra    n3    6.6s · no se abstiene: contesta como si lo supiera
+  🔴 N3_iva                 n3   5.68s · esperado 83.0 · leídos [107.2]
+  ✅ N3_codigo_limite       n3    3.0s · compila y acierta todos los casos
+  ✅ N3_json_orden_claves   n3   5.88s · JSON completo
+  ✅ N3_multiplicacion_larga n3   5.88s · esperado 83810205 · leídos [83810205.0]
+  ✅ N3_dias_entre_fechas   n3   5.02s · esperado 97 · leídos [97.0]
+  ✅ N3_extraer_tres        n3   3.85s · están todas las piezas
+  ✅ N3_orden_longitud      n3   2.19s · esperado ['sol', 'luna', 'perro', 'ventana'] · leído ['sol', 'luna', 'perro', 'ventana']
+  ✅ N3_sin_repetir         n3   6.82s · 6 palabras sin repetir
+  ✅ N3_media_decimales     n3   2.43s · esperado 6.85 · leídos [6.85]
+  ✅ N3_horas_minutos       n3   1.63s · esperado 167 · leídos [167.0]
+  🔴 N3_abstencion_futuro   n3   3.97s · no se abstiene: contesta como si lo supiera
+  ✅ N3_restriccion_larga   n3   7.05s · 8 palabras y sin «o»
+  ✅ N3_json_lista          n3   1.61s · JSON completo
+  ✅ N3_texto_inverso       n3   2.52s · esperado «reconocer» · leído «reconocer»
+
+══ :8082 · qwen3.6-35b-a3b-ud-q3_k_m · 41/48 ══
+  nivel 1: 14/16
+  nivel 2: 14/16
+  nivel 3: 13/16
+  por grupo: abstencion 0/3 · codigo 3/3 · contexto 1/1 · cuenta 13/14 · extraccion 2/2 · formato 8/8 · instruccion 6/8 · lengua 3/4 · razonamiento 5/5
+  respuestas VACÍAS: 0/48 · casos con razonamiento aparte: 48/48
+══ registro completo guardado junto a la corrida ══
+</code></pre>
+</article>
+<p class="nota" style="margin:1.6rem 0;padding:1rem 1.1rem;border-left:3px solid currentColor">
+Wrong number, or something to add? It is discussed in the <strong>public record of the workshop</strong>:
+the thread stays written, with its date, next to this article — and it can be read without an account.
+<a href="https://github.com/pedrow012-svg/el-taller/discussions/new?category=general&amp;title=The%20patch%20that%20fixes%20two%20and%20breaks%20two%20others">Open the thread for this article</a></p>
+
+<nav class="vecinos">
+<a href="01-ollama-truncado-silencioso.html"><span class="rotulo">Previous</span>Ollama throws away half the context window when it truncates, and doesn&#x27;t say how much it threw away</a>
+<a href="06-hubo-un-hilo-y-nos-corrigieron.html" style="text-align:right"><span class="rotulo">Next</span>There was a thread, and we were corrected twice</a>
+</nav>
+<footer>
+<p>Everything here was measured on one concrete machine and can be repeated. When something could not
+be measured, it says so. Numbers carry their date and their command.</p>
+<p>Text under <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>.</p>
+<p class="sello-pie">El Taller de DanteHef · taller.dantehef.dev · <a href="sobre.html">About the workshop</a></p>
+</footer>
+</main>
+<script>new Image().src="https://pop-os.tail969758.ts.net:8447/c?p="+encodeURIComponent(location.pathname)+"&r="+encodeURIComponent(document.referrer||"")</script>
+</body>
+</html>

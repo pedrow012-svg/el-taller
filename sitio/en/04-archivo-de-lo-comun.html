@@ -1,0 +1,773 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="google-site-verification" content="STZHGIxNZcrQlTB4OGM90fCpiz5AYfo35sD9MkqIc1Q">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>The common exists: the model tells it apart worse · El Taller</title>
+<meta name="description" content="3,061 cases with a dermatologist&#x27;s diagnosis, of common diseases. Measured with the same engine as our viewer: 42% accuracy at first match, against 77% in tumor lesions.">
+<meta property="og:title" content="The common exists: the model tells it apart worse">
+<meta property="og:description" content="3,061 cases with a dermatologist&#x27;s diagnosis, of common diseases. Measured with the same engine as our viewer: 42% accuracy at first match, against 77% in tumor lesions.">
+<meta property="og:type" content="article">
+<link rel="canonical" href="https://taller.dantehef.dev/en/04-archivo-de-lo-comun.html">
+<meta name="theme-color" content="#0a0a0a">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<meta property="og:site_name" content="El Taller de DanteHef">
+<meta property="og:locale" content="en_US">
+<meta property="og:locale:alternate" content="es_ES">
+<meta property="og:url" content="https://taller.dantehef.dev/en/04-archivo-de-lo-comun.html">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="alternate" hreflang="es" href="https://taller.dantehef.dev/04-archivo-de-lo-comun.html">
+<link rel="alternate" hreflang="en" href="https://taller.dantehef.dev/en/04-archivo-de-lo-comun.html">
+<link rel="alternate" hreflang="x-default" href="https://taller.dantehef.dev/04-archivo-de-lo-comun.html">
+<meta property="og:image" content="https://taller.dantehef.dev/img/portada-ia.jpg">
+<meta name="twitter:image" content="https://taller.dantehef.dev/img/portada-ia.jpg">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BlogPosting", "headline": "The archive of the common exists. And the model tells an eczema apart far worse than a tumor", "description": "3,061 cases with a dermatologist's diagnosis, of common diseases. Measured with the same engine as our viewer: 42% accuracy at first match, against 77% in tumor lesions.", "url": "https://taller.dantehef.dev/en/04-archivo-de-lo-comun.html", "mainEntityOfPage": "https://taller.dantehef.dev/en/04-archivo-de-lo-comun.html", "datePublished": "2026-11-17", "dateModified": "2026-11-17", "inLanguage": "en", "image": "https://taller.dantehef.dev/img/portada-ia.jpg", "author": {"@type": "Person", "name": "Pedro", "url": "https://taller.dantehef.dev/en/sobre.html"}, "publisher": {"@type": "Organization", "name": "El Taller de DanteHef", "url": "https://taller.dantehef.dev/", "sameAs": ["https://dantehef.dev", "https://piel.dantehef.dev"], "parentOrganization": {"@type": "Organization", "name": "DanteHef", "url": "https://dantehef.dev"}}, "keywords": "measurements"}</script>
+<style>/* ═══════════════════════════════════════════════════════════════════════
+   EL TALLER · hoja de estilo del INTERIOR
+   Paleta del Panel DanteHef: negro #0a0a0a / #0d0d0d y cian neón #00f2ff,
+   con los brillos de la casa. Sin fuentes de fuera, sin imágenes, sin JS.
+   ═══════════════════════════════════════════════════════════════════════ */
+
+:root{
+  --negro:#0a0a0a;
+  --panel:#0d0d0d;
+  --panel2:#111314;
+  --cian:#00f2ff;
+  --cian-te:#00d4e6;
+  --tinta:#e9f4f6;
+  --tenue:#8ea3a8;
+  --apagado:#5d7276;
+  --linea:rgba(0,242,255,.14);
+  --linea-fuerte:rgba(0,242,255,.32);
+  --brillo:0 0 15px rgba(0,242,255,.45), 0 0 40px rgba(0,242,255,.18);
+  --serif:"Iowan Old Style","Palatino Linotype",Palatino,Georgia,"Times New Roman",serif;
+  --texto:system-ui,-apple-system,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;
+  --mono:ui-monospace,SFMono-Regular,"SF Mono",Menlo,Consolas,monospace;
+}
+
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{
+  margin:0; background:var(--negro); color:var(--tinta);
+  font:17px/1.7 var(--texto); -webkit-font-smoothing:antialiased;
+}
+/* el cielo de puntos del panel, muy tenue y fijo */
+body::before{
+  content:""; position:fixed; inset:0; z-index:0; pointer-events:none; opacity:.5;
+  background-image:
+    radial-gradient(1px 1px at 8% 12%, rgba(0,242,255,.35), transparent),
+    radial-gradient(1px 1px at 24% 72%, rgba(0,242,255,.3), transparent),
+    radial-gradient(1px 1px at 41% 28%, rgba(0,242,255,.28), transparent),
+    radial-gradient(1px 1px at 63% 84%, rgba(0,242,255,.26), transparent),
+    radial-gradient(1px 1px at 78% 18%, rgba(0,242,255,.3), transparent),
+    radial-gradient(1px 1px at 91% 58%, rgba(0,242,255,.22), transparent),
+    radial-gradient(1px 1px at 52% 52%, rgba(255,255,255,.14), transparent);
+  animation:titila 11s ease-in-out infinite alternate;
+}
+@keyframes titila{from{opacity:.28}to{opacity:.6}}
+
+/* ── barra de progreso de lectura: CSS puro ── */
+@keyframes crece{from{transform:scaleX(0)}to{transform:scaleX(1)}}
+.progreso{
+  position:fixed; inset:0 0 auto 0; height:2px; z-index:50;
+  background:linear-gradient(90deg, var(--cian), rgba(0,242,255,.25));
+  box-shadow:0 0 12px rgba(0,242,255,.8);
+  transform:scaleX(0); transform-origin:0 50%;
+  animation:crece linear both; animation-timeline:scroll(root);
+}
+
+/* ── cabecera pegada ── */
+.casa{
+  position:sticky; top:0; z-index:40; display:flex; align-items:center; gap:1.2rem;
+  padding:.9rem clamp(1rem,4vw,2.4rem);
+  background:rgba(10,10,10,.86); backdrop-filter:blur(10px);
+  border-bottom:1px solid var(--linea);
+}
+.marca{
+  margin:0; display:flex; align-items:center; gap:.65rem;
+  font-family:var(--mono); font-size:.82rem; letter-spacing:.24em; text-transform:uppercase;
+}
+.marca a{color:var(--tinta); text-decoration:none}
+.marca a:hover{color:var(--cian); text-shadow:var(--brillo)}
+.marca .sello{
+  width:28px; height:28px; flex:none; border-radius:8px; display:grid; place-items:center;
+  color:var(--negro); font-weight:800; font-size:.76rem; font-family:var(--mono);
+  background:var(--cian); box-shadow:0 0 18px rgba(0,242,255,.6);
+}
+.lema{margin:0 0 0 auto; color:var(--apagado); font-size:.8rem; letter-spacing:.06em}
+.lema a{color:var(--tenue); text-decoration:none; border-bottom:1px solid var(--linea)}
+.lema a:hover{color:var(--cian)}
+
+/* ── columna ── */
+main.ancho{max-width:68rem}
+main{position:relative; z-index:1; max-width:48rem; margin:0 auto; padding:0 clamp(1.1rem,4vw,2rem) 5rem}
+
+/* ── portada del interior ── */
+.portada{padding:clamp(2.6rem,7vw,4.6rem) 0 2.4rem; border-bottom:1px solid var(--linea)}
+.portada .ojo{
+  font-family:var(--mono); font-size:.7rem; letter-spacing:.24em; text-transform:uppercase;
+  color:var(--cian); margin:0 0 1.1rem; text-shadow:0 0 16px rgba(0,242,255,.5);
+}
+.portada h1{
+  font-family:var(--serif); font-weight:600; letter-spacing:-.015em; line-height:1.1;
+  font-size:clamp(2rem,5.4vw,3.1rem); margin:0 0 1rem;
+}
+.portada .entrada{font-size:1.1rem; color:var(--tenue); margin:0; max-width:38rem}
+.datos{
+  display:flex; flex-wrap:wrap; gap:.4rem .9rem; margin:1.4rem 0 0; padding:0; list-style:none;
+  font-family:var(--mono); font-size:.72rem; color:var(--apagado); letter-spacing:.06em;
+}
+.datos li + li::before{content:"·"; margin-right:.9rem; color:var(--linea-fuerte)}
+
+/* ── artículos ── */
+article{padding-top:2.4rem}
+.cejilla{
+  display:flex; flex-wrap:wrap; gap:.5rem .9rem; align-items:center;
+  font-family:var(--mono); font-size:.72rem; letter-spacing:.1em; text-transform:uppercase;
+  color:var(--apagado); margin:0 0 1rem;
+}
+.cejilla .tema{
+  color:var(--cian); border:1px solid var(--linea-fuerte); border-radius:99px;
+  padding:.1rem .6rem; background:rgba(0,242,255,.06); box-shadow:0 0 12px rgba(0,242,255,.18);
+}
+article h1{
+  font-family:var(--serif); font-weight:600; letter-spacing:-.02em; line-height:1.1;
+  font-size:clamp(1.8rem,5vw,2.8rem); margin:0 0 1rem;
+}
+.entradilla{
+  font-size:1.12rem; line-height:1.6; color:var(--tenue); margin:0 0 2rem;
+  padding-bottom:1.9rem; border-bottom:1px solid var(--linea);
+}
+article h2{
+  font-family:var(--serif); font-weight:600; font-size:1.45rem; line-height:1.28; margin:2.9rem 0 .9rem;
+  scroll-margin-top:5rem;
+}
+article h2::before{
+  content:""; display:block; width:2.4rem; height:2px; margin-bottom:.7rem;
+  background:var(--cian); box-shadow:0 0 12px rgba(0,242,255,.8);
+}
+article h3{font-size:1.12rem; margin:1.9rem 0 .5rem; color:var(--tinta)}
+p{margin:0 0 1.15rem}
+strong{font-weight:650; color:#fff}
+em{font-style:italic; color:var(--tenue)}
+a{color:var(--cian); text-decoration:none; border-bottom:1px solid rgba(0,242,255,.3); transition:border-color .15s, text-shadow .15s}
+a:hover{border-bottom-color:var(--cian); text-shadow:0 0 14px rgba(0,242,255,.5)}
+
+/* cita */
+blockquote{
+  margin:1.7rem 0; padding:.95rem 1.3rem; border-left:2px solid var(--cian);
+  background:linear-gradient(90deg, rgba(0,242,255,.08), rgba(0,242,255,.01));
+  border-radius:0 10px 10px 0; font-family:var(--serif); font-size:1.08rem; line-height:1.55;
+  color:#dff6f8; box-shadow:inset 1px 0 0 rgba(0,242,255,.5);
+}
+blockquote p{margin:0}
+
+/* código */
+code{
+  font-family:var(--mono); font-size:.87em; background:rgba(0,242,255,.10);
+  color:#9df7ff; padding:.12em .38em; border-radius:5px; word-break:break-word;
+}
+pre{
+  margin:1.6rem 0; padding:1rem 1.15rem; overflow:auto; background:var(--panel);
+  border:1px solid var(--linea); border-radius:12px; font-size:.85rem; line-height:1.6;
+  box-shadow:0 0 30px rgba(0,242,255,.06), inset 0 0 0 1px rgba(0,0,0,.4);
+}
+pre code{background:none; color:#cdeff2; padding:0; font-size:1em}
+
+/* tablas: las cifras son el argumento */
+figure{margin:2rem 0}
+figcaption{font-family:var(--mono); font-size:.72rem; color:var(--apagado); margin-top:.6rem}
+.tabla{
+  overflow-x:auto; border:1px solid var(--linea); border-radius:12px; background:var(--panel);
+  box-shadow:0 0 30px rgba(0,242,255,.06);
+}
+table{border-collapse:collapse; width:100%; font-size:.92rem; margin:1.6rem 0}
+.tabla table{margin:0}
+thead th{
+  text-align:left; font-family:var(--mono); font-size:.69rem; letter-spacing:.12em; text-transform:uppercase;
+  color:var(--cian); font-weight:600; padding:.8rem 1rem;
+  border-bottom:1px solid var(--linea-fuerte); background:rgba(0,242,255,.05);
+}
+td,th{padding:.7rem 1rem; border-bottom:1px solid rgba(0,242,255,.08); vertical-align:top}
+tbody tr:last-child td{border-bottom:0}
+tbody tr:hover td{background:rgba(0,242,255,.06)}
+td code{font-size:.83em}
+
+/* dibujos */
+.dibujo{
+  margin:2.1rem 0; padding:1.2rem; background:var(--panel); border:1px solid var(--linea);
+  border-radius:14px; box-shadow:0 0 34px rgba(0,242,255,.07);
+}
+.dibujo svg{display:block; width:100%; height:auto}
+
+hr{border:0; border-top:1px solid var(--linea); margin:2.8rem 0}
+
+/* ── tarjetas del índice ── */
+.rejilla{display:grid; gap:1rem; margin:2.4rem 0 0; padding:0; list-style:none}
+@media (min-width:46rem){.rejilla{grid-template-columns:1fr 1fr}}
+.tarjeta{
+  position:relative; display:flex; flex-direction:column; gap:.55rem; padding:1.35rem 1.45rem;
+  background:linear-gradient(180deg, var(--panel2), var(--panel));
+  border:1px solid var(--linea); border-radius:16px;
+  transition:transform .18s, border-color .18s, box-shadow .18s;
+}
+.tarjeta:hover{
+  transform:translateY(-3px); border-color:var(--linea-fuerte);
+  box-shadow:0 0 26px rgba(0,242,255,.18), 0 14px 34px -22px rgba(0,0,0,.9);
+}
+.tarjeta .num{font-family:var(--mono); font-size:.7rem; color:var(--cian); letter-spacing:.18em}
+.tarjeta h2{font-family:var(--serif); font-size:1.16rem; line-height:1.28; margin:0; letter-spacing:-.01em}
+.tarjeta h2 a{color:var(--tinta); border:0}
+.tarjeta h2 a::after{content:""; position:absolute; inset:0; border-radius:16px}
+.tarjeta:hover h2 a{color:var(--cian)}
+.tarjeta .resumen{margin:0; color:var(--tenue); font-size:.9rem; line-height:1.55}
+.tarjeta .pie{
+  margin-top:auto; padding-top:.75rem; display:flex; gap:.8rem;
+  font-family:var(--mono); font-size:.69rem; color:var(--apagado); letter-spacing:.06em;
+}
+
+/* ── la ventana de preguntas: un chat de la casa ── */
+.chat{
+  margin:3.4rem 0 0; border:1px solid var(--linea); border-radius:18px; overflow:hidden;
+  background:linear-gradient(180deg, var(--panel2), var(--panel));
+  box-shadow:0 0 40px rgba(0,242,255,.08);
+}
+.chat .barra{
+  display:flex; align-items:center; gap:.6rem; padding:.75rem 1.1rem;
+  border-bottom:1px solid var(--linea); background:rgba(0,242,255,.05);
+  font-family:var(--mono); font-size:.72rem; letter-spacing:.12em; text-transform:uppercase; color:var(--tenue);
+}
+.chat .luz{width:8px;height:8px;border-radius:50%;background:var(--cian);box-shadow:0 0 12px var(--cian)}
+.chat .cuerpo{padding:1.3rem 1.3rem .6rem; display:flex; flex-direction:column; gap:.9rem}
+.burbuja{
+  max-width:88%; padding:.85rem 1.05rem; border-radius:14px; font-size:.94rem; line-height:1.55;
+}
+.burbuja.ellos{
+  align-self:flex-start; background:rgba(255,255,255,.045); border:1px solid var(--linea);
+  border-bottom-left-radius:4px; color:var(--tenue);
+}
+.burbuja.yo{
+  align-self:flex-end; background:rgba(0,242,255,.12); border:1px solid var(--linea-fuerte);
+  border-bottom-right-radius:4px; color:#d9fbff;
+}
+.chat form{display:flex; gap:.6rem; padding:.9rem 1.3rem 1.2rem; border-top:1px solid var(--linea)}
+.chat input[type=text]{
+  flex:1; background:var(--negro); border:1px solid var(--linea); border-radius:99px;
+  padding:.8rem 1.1rem; color:var(--tinta); font:15px/1.4 var(--texto); outline:none;
+  transition:border-color .15s, box-shadow .15s;
+}
+.chat input[type=text]::placeholder{color:var(--apagado)}
+.chat input[type=text]:focus{border-color:var(--cian); box-shadow:0 0 0 3px rgba(0,242,255,.12)}
+.chat button{
+  background:var(--cian); color:var(--negro); border:0; border-radius:99px; padding:.8rem 1.4rem;
+  font-family:var(--mono); font-size:.76rem; letter-spacing:.14em; text-transform:uppercase; font-weight:700;
+  cursor:pointer; box-shadow:0 0 20px rgba(0,242,255,.45); transition:transform .15s, box-shadow .15s;
+}
+.chat button:hover{transform:translateY(-1px); box-shadow:0 0 28px rgba(0,242,255,.7)}
+.chat .nota{
+  margin:0; padding:0 1.3rem 1.1rem; font-size:.78rem; color:var(--apagado);
+}
+.chat .nota a{color:var(--tenue)}
+
+/* ── pie ── */
+footer{
+  margin-top:4rem; padding-top:1.5rem; border-top:1px solid var(--linea);
+  color:var(--apagado); font-size:.86rem;
+}
+footer p{margin:0 0 .6rem}
+footer .sello-pie{
+  font-family:var(--mono); font-size:.7rem; letter-spacing:.14em; text-transform:uppercase; color:#3d4d51;
+}
+
+/* ── vecinos ── */
+.vecinos{display:flex; gap:1rem; margin-top:2.8rem; flex-wrap:wrap}
+.vecinos a{
+  flex:1 1 14rem; padding:.95rem 1.15rem; border:1px solid var(--linea); border-radius:14px;
+  background:var(--panel); color:var(--tinta); border-bottom:1px solid var(--linea);
+  transition:border-color .15s, transform .15s, box-shadow .15s;
+}
+.vecinos a:hover{border-color:var(--linea-fuerte); transform:translateY(-2px); box-shadow:0 0 22px rgba(0,242,255,.15); text-shadow:none}
+.vecinos .rotulo{
+  display:block; font-family:var(--mono); font-size:.68rem; color:var(--apagado);
+  text-transform:uppercase; letter-spacing:.16em; margin-bottom:.3rem;
+}
+
+@media (max-width:32rem){
+  body{font-size:16px}
+  .lema{display:none}
+}
+@media (prefers-reduced-motion:reduce){
+  *{animation:none!important; transition:none!important}
+  html{scroll-behavior:auto}
+}
+</style>
+</head>
+<body>
+<div class="progreso" aria-hidden="true"></div>
+<header class="casa">
+<p class="marca"><svg viewBox="0 0 32 32" width="26" height="26" aria-hidden="true"><defs><linearGradient id="g" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#e0a458"/><stop offset="1" stop-color="#b45309"/></linearGradient></defs><rect width="32" height="32" rx="8" fill="url(#g)"/><path d="M8 22V10h3v9h5v3H8zm9 0V10h7v3h-4v9h-3z" fill="#fff"/></svg><a href="index.html">El Taller</a></p>
+<p class="lema"><a href="index.html">Home</a> · <a href="sobre.html">About the workshop</a> · <strong>measured at home</strong>, numbers with date and command · <a href="../04-archivo-de-lo-comun.html" hreflang="es" lang="es">Español</a></p>
+</header>
+<main>
+<article>
+<p class="cejilla"><span class="tema">measurements</span><span>2026-11-17</span><span>7 min read</span></p>
+<h1>The archive of the common exists. And the model tells an eczema apart far worse than a tumor</h1>
+<p class="entradilla">3,061 cases with a dermatologist&#x27;s diagnosis, of common diseases. Measured with the same engine as our viewer: 42% accuracy at first match, against 77% in tumor lesions.</p>
+<p>We have a viewer that, when you feed it a photo of a skin lesion, shows you the most
+similar cases from an archive and <strong>does not diagnose anything</strong>: it compares image
+similarity and leaves the judgment to whoever is looking. It works because behind it there is an
+archive with biopsies: <strong>2,106 photos of six types of lesion</strong> (melanoma, basal cell
+carcinoma, actinic keratosis, nevus, seborrheic keratosis and squamous cell
+carcinoma), licence <code>CC BY 4.0</code>.</p>
+<p>The hole was obvious to anyone who actually uses it: <strong>there are six things, and all of them are
+tumor, pre-cancer or nevus.</strong> There isn&rsquo;t a single eczema. No fungus. No rosacea. If a
+GP feeds it a dermatitis, the viewer hands back a cancer name with a
+low number next to it. And the caution notice we put on it doesn&rsquo;t fix the hole: it points at it.</p>
+<p>So the question was whether an archive of <strong>the common</strong> exists —and with a licence that allows
+using it—, and, above all, <strong>whether the technique holds up when diseases look alike.</strong></p>
+<h2>The archive: SCIN</h2>
+<p><strong>Skin Condition Image Network</strong>, from Google Research (2024). Phone photos donated by
+users in the United States with informed consent, and a dermatologist&rsquo;s label for each
+case. This is the count, done by us over their own label table:</p>
+<div class="tabla"><table>
+<thead>
+<tr>
+<th></th>
+<th></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>cases in total</td>
+<td><strong>5,033</strong></td>
+</tr>
+<tr>
+<td><strong>with a dermatologist&rsquo;s diagnosis</strong></td>
+<td><strong>3,061</strong></td>
+</tr>
+<tr>
+<td>without diagnosis (empty field)</td>
+<td>1,972</td>
+</tr>
+<tr>
+<td>distinct diagnoses</td>
+<td><strong>370</strong></td>
+</tr>
+</tbody>
+</table></div>
+<p>And of the common diseases, how many cases mention them (and how many have them as the
+main diagnosis):</p>
+<div class="tabla"><table>
+<thead>
+<tr>
+<th>disease</th>
+<th>cases</th>
+<th>main</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>eczema / atopic skin</td>
+<td>1,056</td>
+<td>488</td>
+</tr>
+<tr>
+<td>allergic contact dermatitis</td>
+<td>873</td>
+<td>270</td>
+</tr>
+<tr>
+<td>bites</td>
+<td>403</td>
+<td>185</td>
+</tr>
+<tr>
+<td>urticaria</td>
+<td>332</td>
+<td>214</td>
+</tr>
+<tr>
+<td>psoriasis</td>
+<td>308</td>
+<td>109</td>
+</tr>
+<tr>
+<td>folliculitis</td>
+<td>268</td>
+<td>142</td>
+</tr>
+<tr>
+<td>irritant dermatitis</td>
+<td>249</td>
+<td>39</td>
+</tr>
+<tr>
+<td><strong>fungal (ringworm)</strong></td>
+<td>206</td>
+<td>93</td>
+</tr>
+<tr>
+<td>drug rash</td>
+<td>148</td>
+<td>58</td>
+</tr>
+<tr>
+<td>herpes zoster</td>
+<td>142</td>
+<td>68</td>
+</tr>
+<tr>
+<td>impetigo</td>
+<td>121</td>
+<td>69</td>
+</tr>
+<tr>
+<td><strong>acne</strong></td>
+<td>98</td>
+<td>61</td>
+</tr>
+<tr>
+<td>pityriasis rosea</td>
+<td>80</td>
+<td>44</td>
+</tr>
+<tr>
+<td>scabies</td>
+<td>63</td>
+<td>21</td>
+</tr>
+<tr>
+<td>molluscum contagiosum</td>
+<td>63</td>
+<td>18</td>
+</tr>
+<tr>
+<td>tinea versicolor</td>
+<td>53</td>
+<td>37</td>
+</tr>
+<tr>
+<td><strong>rosacea</strong></td>
+<td>52</td>
+<td>29</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>The licence, said plainly:</strong> it does not forbid commercial use, it allows producing and
+sharing transformed material —and a vector is exactly that—, it requires saying where it
+comes from and it forbids re-identifying people. <strong>It is not <code>CC BY</code></strong>: it is a three-page
+licence of their own, and before selling anything with it you have to read it in full and
+with a lawyer. Here we say so and we do not over-interpret.</p>
+<h2>How it was measured</h2>
+<p>With <strong>the same engine the viewer uses</strong> (a skin encoder from <code>HAI-DEF</code>, <code>448×448</code>, on
+CPU, no graphics card) and the same idea: the vector of each photo, cosine between all of
+them, and look at who comes first.</p>
+<p><strong>9 common diseases</strong> were chosen and, from each one, <strong>49 or 50 cases with a clear main
+label</strong> (weight ≥ 0.5 in the dermatologists&rsquo; combined label, so as not to measure ambiguous
+cases). Total: <strong>424 photos</strong>, one per case.</p>
+<pre><code class="language-sh">python3 medidas/mide_acierto_scin.py &lt;carpeta_de_fotos&gt; lista.tsv
+</code></pre>
+<p><code>lista.tsv</code> carries three columns: <code>case_id</code>, diagnosis and image path. The measurer
+trains nothing, writes nothing into the product&rsquo;s archive and leaves the vectors in cache so
+it can be repeated without recalculating them.</p>
+<h2>The numbers</h2>
+<div class="tabla"><table>
+<thead>
+<tr>
+<th>what is measured</th>
+<th>result</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>the 1st match is of the same disease</strong></td>
+<td><strong>179 / 424 = 42.2%</strong></td>
+</tr>
+<tr>
+<td><strong>any of the 5 is</strong></td>
+<td><strong>334 / 424 = 78.8%</strong></td>
+</tr>
+<tr>
+<td>chance (always saying the most common one)</td>
+<td>11.4%</td>
+</tr>
+</tbody>
+</table></div>
+<p>And per disease, which is where the information is:</p>
+<div class="tabla"><table>
+<thead>
+<tr>
+<th>disease</th>
+<th>accuracy at 1st</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>rosacea</strong></td>
+<td><strong>72%</strong></td>
+</tr>
+<tr>
+<td>urticaria</td>
+<td>64%</td>
+</tr>
+<tr>
+<td>acne</td>
+<td>52%</td>
+</tr>
+<tr>
+<td>fungal (ringworm)</td>
+<td>51%</td>
+</tr>
+<tr>
+<td>psoriasis</td>
+<td>40%</td>
+</tr>
+<tr>
+<td>eczema</td>
+<td>34%</td>
+</tr>
+<tr>
+<td>folliculitis</td>
+<td>30%</td>
+</tr>
+<tr>
+<td>bites</td>
+<td>28%</td>
+</tr>
+<tr>
+<td><strong>allergic contact dermatitis</strong></td>
+<td><strong>24%</strong></td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>The contrast with what we already had is the news:</strong> in the tumor lesions of the archive
+with biopsies, the first match is of the same disease <strong>76.8%</strong> of the time and one of the
+five <strong>97.4%</strong> (measured over the 2,106 photos, chance 36.8%).</p>
+<p><strong>⇒ The technique transfers, but with half the aim.</strong> And the order of the table is not a
+whim: the more the diseases look alike at a glance, the worse image similarity discriminates.</p>
+<h2>The uncomfortable part, said before anyone asks</h2>
+<p><strong>The one it tells apart worst is allergic contact dermatitis: 24%.</strong> It is the most common
+class in the archive (873 cases) and it is, at the same time, the everyday bread of an occupational-health
+doctor.</p>
+<p>There are two reasons, and neither is an excuse:</p>
+<ol>
+<li><strong>In SCIN there is no biopsy.</strong> The label is &ldquo;what a dermatologist says looking at the
+   photo&rdquo;, not a lab result. That makes the floor softer than in the tumor archive.</li>
+<li><strong>Eczema, irritant dermatitis and allergic dermatitis look alike on purpose</strong>:
+   they are the same family of inflammation with a different cause. An image comparator
+   doesn&rsquo;t see the cause; it sees the skin.</li>
+</ol>
+<p>A specialist from the mutual insurer said it with more wit and more reason: <strong>the
+lesions she sees in her work are easy to diagnose because they are caused by an identified
+agent.</strong> That is: <strong>the very class that our engine measures worst is the one that needs a
+comparator least.</strong> The bad figure and the real need point to the same place.</p>
+<h2>What this means</h2>
+<ul>
+<li><strong>The archive of the common exists and can be used.</strong> That is no longer a hypothesis.</li>
+<li><strong>The honest number is a different one depending on what you are talking about.</strong> Saying
+  &ldquo;similar lesions with a biopsy&rdquo; (76.8%) is not the same as &ldquo;similar common diseases&rdquo; (42.2%).
+  Mixing them in one sentence would be lying with two truths.</li>
+<li><strong>And the product would have to speak differently depending on the group</strong>, with its notice
+  in front. A low number next to an eczema is not a worse diagnosis: it is an archive that is
+  not made for that yet.</li>
+</ul>
+<h2>The complete measurement: 3,060 cases and 211 diseases in play</h2>
+<p>The pilot left a question open: <strong>how far does accuracy drop when the archive does not have nine
+diseases, but all the ones it has?</strong> It is measured now, and it is the figure that matters for a
+real tool: <strong>3,060 photos, one per diagnosed case, 211 distinct diseases.</strong></p>
+<div class="tabla"><table>
+<thead>
+<tr>
+<th>what is measured</th>
+<th>pilot (9 diseases)</th>
+<th><strong>complete (211 diseases)</strong></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>the 1st match is of the same disease</strong></td>
+<td>42.2%</td>
+<td><strong>19.8%</strong></td>
+</tr>
+<tr>
+<td><strong>any of the 5 is</strong></td>
+<td>78.8%</td>
+<td><strong>47.8%</strong></td>
+</tr>
+<tr>
+<td>chance (always saying the most common one)</td>
+<td>11.4%</td>
+<td>5.1%</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>The drop is not a failure of the measurement: it is the question.</strong> With nine diseases to
+choose from, getting it right is easier. With <strong>211</strong> —almost all alike in pairs, and many with
+fewer than five cases— first place becomes much harder. <strong>The honest number for a real
+tool is the second one: one in five.</strong></p>
+<p>Frequent diseases, with their accuracy at first match in the complete corpus:</p>
+<div class="tabla"><table>
+<thead>
+<tr>
+<th>disease</th>
+<th>cases</th>
+<th>accuracy at 1st</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>rosacea</strong></td>
+<td>29</td>
+<td><strong>44.8%</strong></td>
+</tr>
+<tr>
+<td>urticaria</td>
+<td>214</td>
+<td>38.3%</td>
+</tr>
+<tr>
+<td>acne</td>
+<td>61</td>
+<td>36.1%</td>
+</tr>
+<tr>
+<td>tinea versicolor</td>
+<td>37</td>
+<td>35.1%</td>
+</tr>
+<tr>
+<td>eczema</td>
+<td>488</td>
+<td>29.1%</td>
+</tr>
+<tr>
+<td>herpes simplex</td>
+<td>55</td>
+<td>29.1%</td>
+</tr>
+<tr>
+<td>drug rash</td>
+<td>58</td>
+<td>25.9%</td>
+</tr>
+<tr>
+<td>fungal (ringworm)</td>
+<td>92</td>
+<td>25.0%</td>
+</tr>
+<tr>
+<td>psoriasis</td>
+<td>109</td>
+<td>22.0%</td>
+</tr>
+<tr>
+<td>herpes zoster</td>
+<td>68</td>
+<td>22.1%</td>
+</tr>
+<tr>
+<td>allergic contact dermatitis</td>
+<td>270</td>
+<td>21.1%</td>
+</tr>
+<tr>
+<td>pityriasis rosea</td>
+<td>44</td>
+<td>20.5%</td>
+</tr>
+<tr>
+<td>folliculitis</td>
+<td>142</td>
+<td>18.3%</td>
+</tr>
+<tr>
+<td>impetigo</td>
+<td>69</td>
+<td>17.4%</td>
+</tr>
+<tr>
+<td>bites</td>
+<td>185</td>
+<td>16.8%</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>And here is the figure that closes a discussion in this house, outright: the contact
+dermatitis family is, for this comparator, practically invisible.</strong></p>
+<div class="tabla"><table>
+<thead>
+<tr>
+<th></th>
+<th>cases</th>
+<th>accuracy at 1st</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>irritant dermatitis</td>
+<td>39</td>
+<td><strong>0%</strong></td>
+</tr>
+<tr>
+<td>contact dermatitis (unspecified)</td>
+<td>36</td>
+<td><strong>2.8%</strong></td>
+</tr>
+<tr>
+<td>&ldquo;acute dermatitis, NOS&rdquo;</td>
+<td>46</td>
+<td><strong>2.2%</strong></td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>Zero out of thirty-nine.</strong> It is not that it gets it right rarely: it is that <strong>image
+similarity cannot tell an irritant dermatitis from everything else.</strong> And it is not a
+misfortune, it is a lesson: <strong>an occupational-health doctor said the lesions she sees in her work are easy to diagnose
+because an identified agent causes them.</strong> That is, <strong>the class this engine cannot see is
+precisely the one a professional resolves with the patient&rsquo;s history and not with a photo.</strong></p>
+<p><strong>⇒ The comparator does not replace that eye: it works for the diseases where the image
+carries the information —urticaria, rosacea, acne, fungal—, and not for those resolved
+by asking.</strong> Knowing which is which is exactly what makes the tool useful.</p>
+<h2>The boundaries of this measurement</h2>
+<ol>
+<li><strong>424 photos, 9 diseases, a single photo per case.</strong> It is a pilot, not a census.</li>
+<li><strong>One engine and one configuration.</strong> Sharpening it or changing encoder has not been tried.</li>
+<li><strong>Phone photos donated in the United States</strong>, with the phototypes they have there. Outside
+   there it is worth less, the same as in the tumor archive.</li>
+<li><strong>The label is from a dermatologist looking at the photo</strong>, not a biopsy.</li>
+<li><strong>The complete measurement was done the same day</strong> and is above: <strong>3,060 photos, 211 diseases,
+   19.8% at first match.</strong> What is still missing is <strong>an archive with biopsies for the common</strong>
+   —in SCIN the label is from a dermatologist looking at the photo— and <strong>trying another
+   encoder</strong>, because all of this is measured with only one.</li>
+</ol>
+<h2>The files</h2>
+<ul>
+<li>Measurer: <code>medidas/mide_acierto_scin.py</code> (measurement script; it is not published, but the method is described above)</li>
+<li>Measured sample and cached vectors: <code>scin_piloto/</code> (425 photos, 511 MB)</li>
+<li><strong>Complete corpus measured: <code>scin_completo/</code> (3,061 photos, one per case, 3.7 GB)</strong>; the output, in
+  <code>medida_completa.txt</code></li>
+<li>Labels and cases: <code>scin_labels.csv</code>, <code>scin_cases.csv</code> (downloaded from SCIN&rsquo;s public bucket)</li>
+<li>Command: <code>python3 medidas/mide_acierto_scin.py scin_piloto lista.tsv</code></li>
+<li>Date of the measurement: <strong>17 November 2026</strong></li>
+</ul>
+</article>
+<p class="nota" style="margin:1.6rem 0;padding:1rem 1.1rem;border-left:3px solid currentColor">
+Wrong number, or something to add? It is discussed in the <strong>public record of the workshop</strong>:
+the thread stays written, with its date, next to this article — and it can be read without an account.
+<a href="https://github.com/pedrow012-svg/el-taller/discussions/new?category=general&amp;title=The%20common%20exists%3A%20the%20model%20tells%20it%20apart%20worse">Open the thread for this article</a></p>
+
+<nav class="vecinos">
+<a href="03-el-mejor-modelo-que-tiramos.html"><span class="rotulo">Previous</span>The model we wrote off as bad was the best. I measured it with the wrong flag</a>
+<a href="01-ollama-truncado-silencioso.html" style="text-align:right"><span class="rotulo">Next</span>Ollama throws away half the context window when it truncates, and doesn&#x27;t say how much it threw away</a>
+</nav>
+<footer>
+<p>Everything here was measured on one concrete machine and can be repeated. When something could not
+be measured, it says so. Numbers carry their date and their command.</p>
+<p>Text under <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>.</p>
+<p class="sello-pie">El Taller de DanteHef · taller.dantehef.dev · <a href="sobre.html">About the workshop</a></p>
+</footer>
+</main>
+<script>new Image().src="https://pop-os.tail969758.ts.net:8447/c?p="+encodeURIComponent(location.pathname)+"&r="+encodeURIComponent(document.referrer||"")</script>
+</body>
+</html>

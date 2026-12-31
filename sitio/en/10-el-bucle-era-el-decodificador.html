@@ -1,0 +1,505 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="google-site-verification" content="STZHGIxNZcrQlTB4OGM90fCpiz5AYfo35sD9MkqIc1Q">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>The loop was the decoder, not the model · El Taller</title>
+<meta name="description" content="Six models trained at home, from 70 to 168 million parameters (not counting the embedding table). With the same model, the same opening prompt and 130 words, argmax repeats the same phrase up to 109 times and sampling at temperature 0.8 repeats none. One hundred and forty-four generations with argmax, eighteen with a loop; three hundred and sixty with sampling, zero. And the one that repeats the most is the one that predicts text best. With the three caveats that keep this from being read as a law, and a test with a public model that does not reproduce it.">
+<meta property="og:title" content="The loop was the decoder, not the model">
+<meta property="og:description" content="Six models trained at home, from 70 to 168 million parameters (not counting the embedding table). With the same model, the same opening prompt and 130 words, argmax repeats the same phrase up to 109 times and sampling at temperature 0.8 repeats none. One hundred and forty-four generations with argmax, eighteen with a loop; three hundred and sixty with sampling, zero. And the one that repeats the most is the one that predicts text best. With the three caveats that keep this from being read as a law, and a test with a public model that does not reproduce it.">
+<meta property="og:type" content="article">
+<link rel="canonical" href="https://taller.dantehef.dev/en/10-el-bucle-era-el-decodificador.html">
+<meta name="theme-color" content="#0a0a0a">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<meta property="og:site_name" content="El Taller de DanteHef">
+<meta property="og:locale" content="en_US">
+<meta property="og:locale:alternate" content="es_ES">
+<meta property="og:url" content="https://taller.dantehef.dev/en/10-el-bucle-era-el-decodificador.html">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="alternate" hreflang="es" href="https://taller.dantehef.dev/10-el-bucle-era-el-decodificador.html">
+<link rel="alternate" hreflang="en" href="https://taller.dantehef.dev/en/10-el-bucle-era-el-decodificador.html">
+<link rel="alternate" hreflang="x-default" href="https://taller.dantehef.dev/10-el-bucle-era-el-decodificador.html">
+<meta property="og:image" content="https://taller.dantehef.dev/img/portada-ia.jpg">
+<meta name="twitter:image" content="https://taller.dantehef.dev/img/portada-ia.jpg">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BlogPosting", "headline": "The loop was not in the weights: it was the decoder. The same model repeats one phrase 109 times with argmax and not once with sampling", "description": "Six models trained at home, from 70 to 168 million parameters (not counting the embedding table). With the same model, the same opening prompt and 130 words, argmax repeats the same phrase up to 109 times and sampling at temperature 0.8 repeats none. One hundred and forty-four generations with argmax, eighteen with a loop; three hundred and sixty with sampling, zero. And the one that repeats the most is the one that predicts text best. With the three caveats that keep this from being read as a law, and a test with a public model that does not reproduce it.", "url": "https://taller.dantehef.dev/en/10-el-bucle-era-el-decodificador.html", "mainEntityOfPage": "https://taller.dantehef.dev/en/10-el-bucle-era-el-decodificador.html", "datePublished": "2026-12-11", "dateModified": "2026-12-11", "inLanguage": "en", "image": "https://taller.dantehef.dev/img/portada-ia.jpg", "author": {"@type": "Person", "name": "Pedro", "url": "https://taller.dantehef.dev/en/sobre.html"}, "publisher": {"@type": "Organization", "name": "El Taller de DanteHef", "url": "https://taller.dantehef.dev/", "sameAs": ["https://dantehef.dev", "https://piel.dantehef.dev"], "parentOrganization": {"@type": "Organization", "name": "DanteHef", "url": "https://dantehef.dev"}}, "keywords": "measurements"}</script>
+<style>/* ═══════════════════════════════════════════════════════════════════════
+   EL TALLER · hoja de estilo del INTERIOR
+   Paleta del Panel DanteHef: negro #0a0a0a / #0d0d0d y cian neón #00f2ff,
+   con los brillos de la casa. Sin fuentes de fuera, sin imágenes, sin JS.
+   ═══════════════════════════════════════════════════════════════════════ */
+
+:root{
+  --negro:#0a0a0a;
+  --panel:#0d0d0d;
+  --panel2:#111314;
+  --cian:#00f2ff;
+  --cian-te:#00d4e6;
+  --tinta:#e9f4f6;
+  --tenue:#8ea3a8;
+  --apagado:#5d7276;
+  --linea:rgba(0,242,255,.14);
+  --linea-fuerte:rgba(0,242,255,.32);
+  --brillo:0 0 15px rgba(0,242,255,.45), 0 0 40px rgba(0,242,255,.18);
+  --serif:"Iowan Old Style","Palatino Linotype",Palatino,Georgia,"Times New Roman",serif;
+  --texto:system-ui,-apple-system,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;
+  --mono:ui-monospace,SFMono-Regular,"SF Mono",Menlo,Consolas,monospace;
+}
+
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{
+  margin:0; background:var(--negro); color:var(--tinta);
+  font:17px/1.7 var(--texto); -webkit-font-smoothing:antialiased;
+}
+/* el cielo de puntos del panel, muy tenue y fijo */
+body::before{
+  content:""; position:fixed; inset:0; z-index:0; pointer-events:none; opacity:.5;
+  background-image:
+    radial-gradient(1px 1px at 8% 12%, rgba(0,242,255,.35), transparent),
+    radial-gradient(1px 1px at 24% 72%, rgba(0,242,255,.3), transparent),
+    radial-gradient(1px 1px at 41% 28%, rgba(0,242,255,.28), transparent),
+    radial-gradient(1px 1px at 63% 84%, rgba(0,242,255,.26), transparent),
+    radial-gradient(1px 1px at 78% 18%, rgba(0,242,255,.3), transparent),
+    radial-gradient(1px 1px at 91% 58%, rgba(0,242,255,.22), transparent),
+    radial-gradient(1px 1px at 52% 52%, rgba(255,255,255,.14), transparent);
+  animation:titila 11s ease-in-out infinite alternate;
+}
+@keyframes titila{from{opacity:.28}to{opacity:.6}}
+
+/* ── barra de progreso de lectura: CSS puro ── */
+@keyframes crece{from{transform:scaleX(0)}to{transform:scaleX(1)}}
+.progreso{
+  position:fixed; inset:0 0 auto 0; height:2px; z-index:50;
+  background:linear-gradient(90deg, var(--cian), rgba(0,242,255,.25));
+  box-shadow:0 0 12px rgba(0,242,255,.8);
+  transform:scaleX(0); transform-origin:0 50%;
+  animation:crece linear both; animation-timeline:scroll(root);
+}
+
+/* ── cabecera pegada ── */
+.casa{
+  position:sticky; top:0; z-index:40; display:flex; align-items:center; gap:1.2rem;
+  padding:.9rem clamp(1rem,4vw,2.4rem);
+  background:rgba(10,10,10,.86); backdrop-filter:blur(10px);
+  border-bottom:1px solid var(--linea);
+}
+.marca{
+  margin:0; display:flex; align-items:center; gap:.65rem;
+  font-family:var(--mono); font-size:.82rem; letter-spacing:.24em; text-transform:uppercase;
+}
+.marca a{color:var(--tinta); text-decoration:none}
+.marca a:hover{color:var(--cian); text-shadow:var(--brillo)}
+.marca .sello{
+  width:28px; height:28px; flex:none; border-radius:8px; display:grid; place-items:center;
+  color:var(--negro); font-weight:800; font-size:.76rem; font-family:var(--mono);
+  background:var(--cian); box-shadow:0 0 18px rgba(0,242,255,.6);
+}
+.lema{margin:0 0 0 auto; color:var(--apagado); font-size:.8rem; letter-spacing:.06em}
+.lema a{color:var(--tenue); text-decoration:none; border-bottom:1px solid var(--linea)}
+.lema a:hover{color:var(--cian)}
+
+/* ── columna ── */
+main.ancho{max-width:68rem}
+main{position:relative; z-index:1; max-width:48rem; margin:0 auto; padding:0 clamp(1.1rem,4vw,2rem) 5rem}
+
+/* ── portada del interior ── */
+.portada{padding:clamp(2.6rem,7vw,4.6rem) 0 2.4rem; border-bottom:1px solid var(--linea)}
+.portada .ojo{
+  font-family:var(--mono); font-size:.7rem; letter-spacing:.24em; text-transform:uppercase;
+  color:var(--cian); margin:0 0 1.1rem; text-shadow:0 0 16px rgba(0,242,255,.5);
+}
+.portada h1{
+  font-family:var(--serif); font-weight:600; letter-spacing:-.015em; line-height:1.1;
+  font-size:clamp(2rem,5.4vw,3.1rem); margin:0 0 1rem;
+}
+.portada .entrada{font-size:1.1rem; color:var(--tenue); margin:0; max-width:38rem}
+.datos{
+  display:flex; flex-wrap:wrap; gap:.4rem .9rem; margin:1.4rem 0 0; padding:0; list-style:none;
+  font-family:var(--mono); font-size:.72rem; color:var(--apagado); letter-spacing:.06em;
+}
+.datos li + li::before{content:"·"; margin-right:.9rem; color:var(--linea-fuerte)}
+
+/* ── artículos ── */
+article{padding-top:2.4rem}
+.cejilla{
+  display:flex; flex-wrap:wrap; gap:.5rem .9rem; align-items:center;
+  font-family:var(--mono); font-size:.72rem; letter-spacing:.1em; text-transform:uppercase;
+  color:var(--apagado); margin:0 0 1rem;
+}
+.cejilla .tema{
+  color:var(--cian); border:1px solid var(--linea-fuerte); border-radius:99px;
+  padding:.1rem .6rem; background:rgba(0,242,255,.06); box-shadow:0 0 12px rgba(0,242,255,.18);
+}
+article h1{
+  font-family:var(--serif); font-weight:600; letter-spacing:-.02em; line-height:1.1;
+  font-size:clamp(1.8rem,5vw,2.8rem); margin:0 0 1rem;
+}
+.entradilla{
+  font-size:1.12rem; line-height:1.6; color:var(--tenue); margin:0 0 2rem;
+  padding-bottom:1.9rem; border-bottom:1px solid var(--linea);
+}
+article h2{
+  font-family:var(--serif); font-weight:600; font-size:1.45rem; line-height:1.28; margin:2.9rem 0 .9rem;
+  scroll-margin-top:5rem;
+}
+article h2::before{
+  content:""; display:block; width:2.4rem; height:2px; margin-bottom:.7rem;
+  background:var(--cian); box-shadow:0 0 12px rgba(0,242,255,.8);
+}
+article h3{font-size:1.12rem; margin:1.9rem 0 .5rem; color:var(--tinta)}
+p{margin:0 0 1.15rem}
+strong{font-weight:650; color:#fff}
+em{font-style:italic; color:var(--tenue)}
+a{color:var(--cian); text-decoration:none; border-bottom:1px solid rgba(0,242,255,.3); transition:border-color .15s, text-shadow .15s}
+a:hover{border-bottom-color:var(--cian); text-shadow:0 0 14px rgba(0,242,255,.5)}
+
+/* cita */
+blockquote{
+  margin:1.7rem 0; padding:.95rem 1.3rem; border-left:2px solid var(--cian);
+  background:linear-gradient(90deg, rgba(0,242,255,.08), rgba(0,242,255,.01));
+  border-radius:0 10px 10px 0; font-family:var(--serif); font-size:1.08rem; line-height:1.55;
+  color:#dff6f8; box-shadow:inset 1px 0 0 rgba(0,242,255,.5);
+}
+blockquote p{margin:0}
+
+/* código */
+code{
+  font-family:var(--mono); font-size:.87em; background:rgba(0,242,255,.10);
+  color:#9df7ff; padding:.12em .38em; border-radius:5px; word-break:break-word;
+}
+pre{
+  margin:1.6rem 0; padding:1rem 1.15rem; overflow:auto; background:var(--panel);
+  border:1px solid var(--linea); border-radius:12px; font-size:.85rem; line-height:1.6;
+  box-shadow:0 0 30px rgba(0,242,255,.06), inset 0 0 0 1px rgba(0,0,0,.4);
+}
+pre code{background:none; color:#cdeff2; padding:0; font-size:1em}
+
+/* tablas: las cifras son el argumento */
+figure{margin:2rem 0}
+figcaption{font-family:var(--mono); font-size:.72rem; color:var(--apagado); margin-top:.6rem}
+.tabla{
+  overflow-x:auto; border:1px solid var(--linea); border-radius:12px; background:var(--panel);
+  box-shadow:0 0 30px rgba(0,242,255,.06);
+}
+table{border-collapse:collapse; width:100%; font-size:.92rem; margin:1.6rem 0}
+.tabla table{margin:0}
+thead th{
+  text-align:left; font-family:var(--mono); font-size:.69rem; letter-spacing:.12em; text-transform:uppercase;
+  color:var(--cian); font-weight:600; padding:.8rem 1rem;
+  border-bottom:1px solid var(--linea-fuerte); background:rgba(0,242,255,.05);
+}
+td,th{padding:.7rem 1rem; border-bottom:1px solid rgba(0,242,255,.08); vertical-align:top}
+tbody tr:last-child td{border-bottom:0}
+tbody tr:hover td{background:rgba(0,242,255,.06)}
+td code{font-size:.83em}
+
+/* dibujos */
+.dibujo{
+  margin:2.1rem 0; padding:1.2rem; background:var(--panel); border:1px solid var(--linea);
+  border-radius:14px; box-shadow:0 0 34px rgba(0,242,255,.07);
+}
+.dibujo svg{display:block; width:100%; height:auto}
+
+hr{border:0; border-top:1px solid var(--linea); margin:2.8rem 0}
+
+/* ── tarjetas del índice ── */
+.rejilla{display:grid; gap:1rem; margin:2.4rem 0 0; padding:0; list-style:none}
+@media (min-width:46rem){.rejilla{grid-template-columns:1fr 1fr}}
+.tarjeta{
+  position:relative; display:flex; flex-direction:column; gap:.55rem; padding:1.35rem 1.45rem;
+  background:linear-gradient(180deg, var(--panel2), var(--panel));
+  border:1px solid var(--linea); border-radius:16px;
+  transition:transform .18s, border-color .18s, box-shadow .18s;
+}
+.tarjeta:hover{
+  transform:translateY(-3px); border-color:var(--linea-fuerte);
+  box-shadow:0 0 26px rgba(0,242,255,.18), 0 14px 34px -22px rgba(0,0,0,.9);
+}
+.tarjeta .num{font-family:var(--mono); font-size:.7rem; color:var(--cian); letter-spacing:.18em}
+.tarjeta h2{font-family:var(--serif); font-size:1.16rem; line-height:1.28; margin:0; letter-spacing:-.01em}
+.tarjeta h2 a{color:var(--tinta); border:0}
+.tarjeta h2 a::after{content:""; position:absolute; inset:0; border-radius:16px}
+.tarjeta:hover h2 a{color:var(--cian)}
+.tarjeta .resumen{margin:0; color:var(--tenue); font-size:.9rem; line-height:1.55}
+.tarjeta .pie{
+  margin-top:auto; padding-top:.75rem; display:flex; gap:.8rem;
+  font-family:var(--mono); font-size:.69rem; color:var(--apagado); letter-spacing:.06em;
+}
+
+/* ── la ventana de preguntas: un chat de la casa ── */
+.chat{
+  margin:3.4rem 0 0; border:1px solid var(--linea); border-radius:18px; overflow:hidden;
+  background:linear-gradient(180deg, var(--panel2), var(--panel));
+  box-shadow:0 0 40px rgba(0,242,255,.08);
+}
+.chat .barra{
+  display:flex; align-items:center; gap:.6rem; padding:.75rem 1.1rem;
+  border-bottom:1px solid var(--linea); background:rgba(0,242,255,.05);
+  font-family:var(--mono); font-size:.72rem; letter-spacing:.12em; text-transform:uppercase; color:var(--tenue);
+}
+.chat .luz{width:8px;height:8px;border-radius:50%;background:var(--cian);box-shadow:0 0 12px var(--cian)}
+.chat .cuerpo{padding:1.3rem 1.3rem .6rem; display:flex; flex-direction:column; gap:.9rem}
+.burbuja{
+  max-width:88%; padding:.85rem 1.05rem; border-radius:14px; font-size:.94rem; line-height:1.55;
+}
+.burbuja.ellos{
+  align-self:flex-start; background:rgba(255,255,255,.045); border:1px solid var(--linea);
+  border-bottom-left-radius:4px; color:var(--tenue);
+}
+.burbuja.yo{
+  align-self:flex-end; background:rgba(0,242,255,.12); border:1px solid var(--linea-fuerte);
+  border-bottom-right-radius:4px; color:#d9fbff;
+}
+.chat form{display:flex; gap:.6rem; padding:.9rem 1.3rem 1.2rem; border-top:1px solid var(--linea)}
+.chat input[type=text]{
+  flex:1; background:var(--negro); border:1px solid var(--linea); border-radius:99px;
+  padding:.8rem 1.1rem; color:var(--tinta); font:15px/1.4 var(--texto); outline:none;
+  transition:border-color .15s, box-shadow .15s;
+}
+.chat input[type=text]::placeholder{color:var(--apagado)}
+.chat input[type=text]:focus{border-color:var(--cian); box-shadow:0 0 0 3px rgba(0,242,255,.12)}
+.chat button{
+  background:var(--cian); color:var(--negro); border:0; border-radius:99px; padding:.8rem 1.4rem;
+  font-family:var(--mono); font-size:.76rem; letter-spacing:.14em; text-transform:uppercase; font-weight:700;
+  cursor:pointer; box-shadow:0 0 20px rgba(0,242,255,.45); transition:transform .15s, box-shadow .15s;
+}
+.chat button:hover{transform:translateY(-1px); box-shadow:0 0 28px rgba(0,242,255,.7)}
+.chat .nota{
+  margin:0; padding:0 1.3rem 1.1rem; font-size:.78rem; color:var(--apagado);
+}
+.chat .nota a{color:var(--tenue)}
+
+/* ── pie ── */
+footer{
+  margin-top:4rem; padding-top:1.5rem; border-top:1px solid var(--linea);
+  color:var(--apagado); font-size:.86rem;
+}
+footer p{margin:0 0 .6rem}
+footer .sello-pie{
+  font-family:var(--mono); font-size:.7rem; letter-spacing:.14em; text-transform:uppercase; color:#3d4d51;
+}
+
+/* ── vecinos ── */
+.vecinos{display:flex; gap:1rem; margin-top:2.8rem; flex-wrap:wrap}
+.vecinos a{
+  flex:1 1 14rem; padding:.95rem 1.15rem; border:1px solid var(--linea); border-radius:14px;
+  background:var(--panel); color:var(--tinta); border-bottom:1px solid var(--linea);
+  transition:border-color .15s, transform .15s, box-shadow .15s;
+}
+.vecinos a:hover{border-color:var(--linea-fuerte); transform:translateY(-2px); box-shadow:0 0 22px rgba(0,242,255,.15); text-shadow:none}
+.vecinos .rotulo{
+  display:block; font-family:var(--mono); font-size:.68rem; color:var(--apagado);
+  text-transform:uppercase; letter-spacing:.16em; margin-bottom:.3rem;
+}
+
+@media (max-width:32rem){
+  body{font-size:16px}
+  .lema{display:none}
+}
+@media (prefers-reduced-motion:reduce){
+  *{animation:none!important; transition:none!important}
+  html{scroll-behavior:auto}
+}
+</style>
+</head>
+<body>
+<div class="progreso" aria-hidden="true"></div>
+<header class="casa">
+<p class="marca"><svg viewBox="0 0 32 32" width="26" height="26" aria-hidden="true"><defs><linearGradient id="g" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#e0a458"/><stop offset="1" stop-color="#b45309"/></linearGradient></defs><rect width="32" height="32" rx="8" fill="url(#g)"/><path d="M8 22V10h3v9h5v3H8zm9 0V10h7v3h-4v9h-3z" fill="#fff"/></svg><a href="index.html">El Taller</a></p>
+<p class="lema"><a href="index.html">Home</a> · <a href="sobre.html">About the workshop</a> · <strong>measured at home</strong>, numbers with date and command · <a href="../10-el-bucle-era-el-decodificador.html" hreflang="es" lang="es">Español</a></p>
+</header>
+<main>
+<article>
+<p class="cejilla"><span class="tema">measurements</span><span>2026-12-11</span><span>10 min read</span></p>
+<h1>The loop was not in the weights: it was the decoder. The same model repeats one phrase 109 times with argmax and not once with sampling</h1>
+<p class="entradilla">Six models trained at home, from 70 to 168 million parameters (not counting the embedding table). With the same model, the same opening prompt and 130 words, argmax repeats the same phrase up to 109 times and sampling at temperature 0.8 repeats none. One hundred and forty-four generations with argmax, eighteen with a loop; three hundred and sixty with sampling, zero. And the one that repeats the most is the one that predicts text best. With the three caveats that keep this from being read as a law, and a test with a public model that does not reproduce it.</p>
+<p>I had spent days with six models that fell into loops. The text starts fine, then by the third sentence it latches onto a Russian doll and never comes out: the same sentence, or the same dialogue, until the budget of pieces runs out. I had the next step written down in my notebook: go back to the training script, review the corpus, check the <code>lr</code> or the stage. A whole day, probably two.</p>
+<p>It was not the training. It was the way the next word gets chosen.</p>
+<h2>What is measured, and why this way</h2>
+<p>“It repeats” is an impression until it becomes a number. The number we use is this one:</p>
+<pre><code>rep5 = cuántas veces aparece la frase de 5 palabras más repetida del texto.
+       1 = no se repite nada.
+</code></pre>
+<p>Four lines of Python, no model and no library:</p>
+<pre><code class="language-python">def rep5(texto, n=5):
+    pals = texto.split()
+    if len(pals) &lt; n:
+        return 1
+    gramos = [&quot; &quot;.join(pals[i:i+n]) for i in range(len(pals)-n+1)]
+    return max(gramos.count(g) for g in set(gramos))
+</code></pre>
+<p>Two things in there are like that on purpose, and both change the number:</p>
+<ul>
+<li><strong>Nothing is lowercased.</strong> In Spanish, after a dialogue dash, uppercase and lowercase alternate: lowercasing everything raises the number. It is measured exactly as it comes out.</li>
+<li><strong>Punctuation is not removed.</strong> <code>no,</code> and <code>no</code> are not the same 5-gram. Removing it also raises the number.</li>
+</ul>
+<p>Neither of the two is an aesthetic preference: they are the ones that produced the tables below, and a yardstick that gets adjusted after seeing the result is not a yardstick. If anyone wants the case-insensitive version, that is another yardstick and it has to be said when comparing.</p>
+<p>And a third decision, which cost a day: <strong>the unit is the word, not the piece from the tokenizer</strong>. Two texts of different length give a different <code>rep5</code> even when the model is the same. With 130 words of output, all the models are really being compared.</p>
+<h2>The case that made me believe it</h2>
+<p>One checkpoint, one opening prompt, 130 words. The only thing that changes is how the word gets chosen:</p>
+<pre><code>argmax (greedy)   rep5 = 109   «…-¿Qué es lo que más te gusta de la vida?
+                                -No, no, no, no, no…» y sigue
+temperatura 0,8   rep5 = 1     «…y abrió el menú del blog. Después, los demás
+                                lo recitaron en el descanso de la merienda…»
+                                130 palabras, nada repetido
+</code></pre>
+<p>Between those two lines not one weight changed. Not a fine-tune, not a checkpoint, not the opening prompt. The decoder changed.</p>
+<p><strong>And that text is saved, whole, so that nobody has to take my word for it:</strong> <code>codigo/rep5/datos/cita_bucle_d1024_p1.txt</code>. Whoever wants to count the <code>109</code> can count it there, with the yardstick that goes in this same directory: on that file, <code>rep5 = 109</code>. And they will see that what appears 109 times is the <strong>five-word phrase</strong> <em>(<code>«no, no, no, no, no,»</code>)</em> — the bare word “no” appears <strong>115</strong> times. The distinction matters, and that is why I say it before someone else finds it. <strong>One detail about the file, said plainly:</strong> its 130 are the length that was asked for, and when you count the text you get <strong>144 words</strong> because the cut falls where it falls; the phrase repeats the same, and the yardstick measures over words and not over pieces from the tokenizer.</p>
+<h2>The table</h2>
+<p>Six models, from 70 to 168 million parameters <em>(not counting the embedding table, which rides along; counting it they are 80 to 185)</em>, trained from scratch here, on Spanish, with two consumer cards. Same tokenizer, same machine, 130 words of output.</p>
+<div class="tabla"><table>
+<thead>
+<tr>
+<th>decoder</th>
+<th>median of <code>rep5</code></th>
+<th>generations with <code>rep5</code> ≥ 80</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>argmax (greedy)</td>
+<td>17.5</td>
+<td>18 of 144</td>
+</tr>
+<tr>
+<td>sampling, temperature 0.8</td>
+<td>1.0</td>
+<td><strong>0 of 360</strong></td>
+</tr>
+</tbody>
+</table></div>
+<p>Both columns are really measured, and their size is not the same because it should not be.</p>
+<p><strong>The argmax one is 144 generations</strong>: 6 models by 24 opening prompts. Twelve opening prompts written first and another twelve written before looking at any result, so that they would not be the twelve that suited. And <strong>argmax has no die</strong>: the whole batch was run twice and came out identical, digit for digit, in all six models (<code>rango_mediana = 0.0</code>). That has two consequences and both of them matter: that column has no measurement noise, and a single argmax pass is not “a sample” — it is the answer.</p>
+<p><strong>The sampling one is 360 generations</strong>: 6 models by 5 seeds by 12 opening prompts. Median 1. Zero loops by any reasonable definition, in any of the six.</p>
+<h2>Where it stops repeating: it is not a switch, it is a slope</h2>
+<p>The table above compares two extremes, and that can suggest that sampling fixes the loop all at once. It does not: <strong>there is a temperature above which you get out</strong>, and below it you stay in. I swept six temperatures with the two models that repeat the most and the least, five seeds per temperature, the same twelve opening prompts, 130 words:</p>
+<div class="tabla"><table>
+<thead>
+<tr>
+<th>temperature</th>
+<th>the champion, 98 M (median of <code>rep5</code>)</th>
+<th>the 168 M one (median of <code>rep5</code>)</th>
+<th>distinct 4-grams</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>argmax</td>
+<td>12.5</td>
+<td>21.5</td>
+<td>0.14 to 0.15</td>
+</tr>
+<tr>
+<td>0.6</td>
+<td><strong>2.0</strong></td>
+<td><strong>3.5</strong></td>
+<td>0.91 to 0.93</td>
+</tr>
+<tr>
+<td>0.7</td>
+<td>1.0</td>
+<td><strong>2.0</strong></td>
+<td>0.98</td>
+</tr>
+<tr>
+<td>0.8</td>
+<td>1.0</td>
+<td>1.0</td>
+<td>0.99</td>
+</tr>
+<tr>
+<td>0.9</td>
+<td>1.0</td>
+<td>1.0</td>
+<td>1.00</td>
+</tr>
+<tr>
+<td>1.0</td>
+<td>1.0</td>
+<td>1.0</td>
+<td>1.00</td>
+</tr>
+</tbody>
+</table></div>
+<p>The last column is what keeps this from being read as “more temperature, better”: they are the <strong>distinct</strong> 4-grams over the total. Under argmax, 85% of the text is text already said; at 0.7 almost all of it is already said just once. <strong>At 0.8 the model no longer repeats itself, and that is also the point where the text still holds together.</strong></p>
+<p>And two details that the table alone does not say:</p>
+<ul>
+<li><strong>At 0.6 it still latches on</strong>, and the champion once out of every sixty. That is: it is not that sampling fixes the loop for being sampling, it is that from a certain temperature on the model stops falling into the attractor. Below it, it keeps falling.</li>
+<li><strong>The 168 M one needs more temperature than the champion to get out</strong> <em>(at 0.7 it still repeats with median 2.0)</em>. It fits with the above: it is the one that latches on the most under argmax and also the one that takes the longest to let go.</li>
+</ul>
+<h2>What this yardstick CANNOT say, and it matters</h2>
+<p><strong>The maximum of a sampling cell cannot be quoted.</strong> With the same model, the same temperature, the same five seeds and the same twelve opening prompts, <strong>two runs give different values</strong>: the median and the number of loops always come out the same, but the extreme moves <em>(in the 168 M one at 0.8, one run gave <code>13</code> and another <code>5</code>; in the champion at 0.8, <code>6</code> and <code>3</code>)</em>. The cause is that sampling on a graphics card is not bit-for-bit deterministic, not even with the seed fixed. <strong>That is why everything I claim here is medians and counts, which do hold steady, and never a maximum.</strong> Whoever wants the maximum of their model, let them measure it twice.</p>
+<h2>What I did not expect: the one that predicts best is the one that repeats most</h2>
+<p>I took it for granted that a bigger model would repeat less. In these six it is the other way round. With the 24 opening prompts and argmax, counting a loop from <code>rep5</code> ≥ 80:</p>
+<div class="tabla"><table>
+<thead>
+<tr>
+<th>model</th>
+<th>loops</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>the champion, 98 M</td>
+<td><strong>0 of 24</strong></td>
+</tr>
+<tr>
+<td>the 168 M one</td>
+<td><strong>9 of 24</strong> · two-tailed Fisher exact test, <code>p = 0,0016</code> (one-tailed, <code>0,00078</code>)</td>
+</tr>
+<tr>
+<td>the other four</td>
+<td>1 to 3 of 24 · <code>p</code> between <code>0,23</code> and <code>1,00</code>, two-tailed</td>
+</tr>
+</tbody>
+</table></div>
+<p>The 168 M one is the best of the six at predicting text: perplexity <strong>18.63</strong> against <strong>21.05</strong> for the champion, over 245,760 pieces of the same validation set, measured twice on two different cards and with the same result down to the fourth decimal. That is to say: <strong>the model that models Spanish best is the only one that really latches on.</strong></p>
+<p>And the middle four cannot be ordered among themselves: <code>p = 0,23</code> is not “they are the same”, it is “it has not been shown that they are different” with 24 opening prompts. The only thing the 24 opening prompts buy is a clean separation at the top. With the first twelve, nobody separated from anybody. <strong>The <code>p</code> values are two-tailed and were checked with <code>scipy.stats.fisher_exact</code>, not by hand</strong> — saying so matters: whoever recomputes it will use <code>scipy</code> or <code>R</code>, and both give two tails.</p>
+<h2>The test that did not come out, and that is why it is here</h2>
+<p>The finding is from our models. To find out whether it happens to anyone, I tested it with a <strong>public</strong> model, which anyone can download: <code>roneneldan/TinyStories-33M</code>, 33 million parameters, trained by someone else, in English.</p>
+<p><strong>It does not reproduce the loop.</strong> With two opening prompts and 60 words, <code>rep5 = 1</code> under argmax and <code>rep5 = 1</code> under sampling. Under argmax it wrote a story about a baker and his surprise, coherent and without latching on:</p>
+<blockquote>
+<p>“I have a special surprise for you, my dear. I will give you a special gift.” The baker was very excited and asked: “What is it?”</p>
+</blockquote>
+<p>And at temperature 0.8, the same model, it wandered off:</p>
+<blockquote>
+<p>“The best way to make something is to give to the village? Let us unite with our ideas and make something special.”</p>
+</blockquote>
+<p>Which is exactly the limit that has to be said out loud: <strong><code>rep5 = 1</code> means “it does not repeat”, and it does not mean “it writes well”</strong>. The argmax of a well-trained model does not latch on; the sampling of the same model goes off on tangents. They are two different failures and this yardstick only counts one of them.</p>
+<h2>What I do NOT claim</h2>
+<ul>
+<li><strong>I do not claim that sampling fixes a model.</strong> It fixes the loop. Sampled text wanders, and <code>rep5</code> does not measure that.</li>
+<li><strong>I do not claim a scaling law.</strong> They are two sizes, and out of them only one pair separates. That is an observation, not a curve.</li>
+<li><strong>I claim nothing about your model.</strong> Six models from home, Spanish, two consumer cards. Your case is a measurement that has to be made.</li>
+<li><strong>The threshold of 80 repeated words out of 130 is chosen, not derived.</strong> It is a convention so that counting is possible; with 40 you get other tallies (28 of 144 instead of 18).</li>
+</ul>
+<h2>How a reader can check it</h2>
+<p>Five minutes and any model at all:</p>
+<ol>
+<li>One opening prompt, 130 words of output, <code>do_sample=False</code>. Count <code>rep5</code>.</li>
+<li>The same opening prompt, the same length, <code>do_sample=True, temperature=0.8</code>. Count again.</li>
+</ol>
+<p>If the first gives a high number and the second gives 1, the loop you were going to fix in the training script was not in the training script. And that saves a day, which is what this is about.</p>
+<p>The instrument that produced the tables is in <a href="https://github.com/pedrow012-svg/el-taller/blob/main/codigo/rep5/rep5_harness.py"><code>rep5_harness.py</code></a> (it runs N opening prompts by M seeds by K models and dumps the raw values, and it works with any causal model from <code>transformers</code>) and the yardstick is in <a href="https://github.com/pedrow012-svg/el-taller/blob/main/codigo/rep5/rep5_metric.py"><code>rep5_metric.py</code></a>. Right there are the <a href="https://github.com/pedrow012-svg/el-taller/tree/main/codigo/rep5">raw data and the README</a> with their hashes: <strong>18 of 144</strong> and <strong>0 of 360</strong> are recomputed from the JSON without taking my word for it. And the three texts I quote — the loop one, the three continuations from the sweep and the test with the public model — are saved one by one in <a href="https://github.com/pedrow012-svg/el-taller/tree/main/codigo/rep5/datos"><code>codigo/rep5/datos</code></a>, with their hash in the table: a quote that cannot be opened is not a quote, it is a memory.</p>
+<p><strong>And all of that is also on HuggingFace, which is where a dataset gets looked for:</strong> <a href="https://huggingface.co/datasets/PWHER/repetition-loops-small-language-models"><code>PWHER/repetition-loops-small-language-models</code></a> — public, <code>cc-by-4.0</code> on the data and <code>mit</code> on the two counters. They are <strong>the twelve files</strong> of this folder, each one with its <code>md5</code> in the card, and the hub reads the card: language <code>es</code>, task <code>text-generation</code>, tags for repetition and decoding. 🎭 uploaded it and checked it <strong>by download, one by one</strong>, against the local ones.</p>
+</article>
+<p class="nota" style="margin:1.6rem 0;padding:1rem 1.1rem;border-left:3px solid currentColor">
+Wrong number, or something to add? It is discussed in the <strong>public record of the workshop</strong>:
+the thread stays written, with its date, next to this article — and it can be read without an account.
+<a href="https://github.com/pedrow012-svg/el-taller/discussions/new?category=general&amp;title=The%20loop%20was%20the%20decoder%2C%20not%20the%20model">Open the thread for this article</a></p>
+
+<nav class="vecinos">
+<a href="09-el-qwen3-8-27b-en-basalt.html"><span class="rotulo">Previous</span>Running Qwen3.8-27B on Basalt over two 16 GB cards: what it costs, what it gives, and the two traps</a>
+<a href="11-la-cabeza-mtp-que-llama-cpp-tira.html" style="text-align:right"><span class="rotulo">Next</span>The Qwen4 file carries a draft head and llama.cpp throws it away: one flag gets it back and lifts decoding by 25%</a>
+</nav>
+<footer>
+<p>Everything here was measured on one concrete machine and can be repeated. When something could not
+be measured, it says so. Numbers carry their date and their command.</p>
+<p>Text under <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>.</p>
+<p class="sello-pie">El Taller de DanteHef · taller.dantehef.dev · <a href="sobre.html">About the workshop</a></p>
+</footer>
+</main>
+<script>new Image().src="https://pop-os.tail969758.ts.net:8447/c?p="+encodeURIComponent(location.pathname)+"&r="+encodeURIComponent(document.referrer||"")</script>
+</body>
+</html>

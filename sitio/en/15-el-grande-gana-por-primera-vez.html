@@ -1,0 +1,439 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="google-site-verification" content="STZHGIxNZcrQlTB4OGM90fCpiz5AYfo35sD9MkqIc1Q">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>The 260 GB DeepSeek beats the house one: 8/10 against 6/10 · El Taller</title>
+<meta name="description" content="Ten tasks harder than the earlier benches (a Python module with two bugs, SQL, strict JSON, combinatorics, modular arithmetic, a chained rule, a log with a filter, abstaining, an algorithm and a date). With reasoning off, DeepSeek V4.1 Flash 1214 on Basalt (260 GB) hits 8 and the house Qwen4 6, for 12.8 times the time. With reasoning on it hits all ten in 5.3 minutes.">
+<meta property="og:title" content="The 260 GB DeepSeek beats the house one: 8/10 against 6/10">
+<meta property="og:description" content="Ten tasks harder than the earlier benches (a Python module with two bugs, SQL, strict JSON, combinatorics, modular arithmetic, a chained rule, a log with a filter, abstaining, an algorithm and a date). With reasoning off, DeepSeek V4.1 Flash 1214 on Basalt (260 GB) hits 8 and the house Qwen4 6, for 12.8 times the time. With reasoning on it hits all ten in 5.3 minutes.">
+<meta property="og:type" content="article">
+<link rel="canonical" href="https://taller.dantehef.dev/en/15-el-grande-gana-por-primera-vez.html">
+<meta name="theme-color" content="#0a0a0a">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<meta property="og:site_name" content="El Taller de DanteHef">
+<meta property="og:locale" content="en_US">
+<meta property="og:locale:alternate" content="es_ES">
+<meta property="og:url" content="https://taller.dantehef.dev/en/15-el-grande-gana-por-primera-vez.html">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="alternate" hreflang="es" href="https://taller.dantehef.dev/15-el-grande-gana-por-primera-vez.html">
+<link rel="alternate" hreflang="en" href="https://taller.dantehef.dev/en/15-el-grande-gana-por-primera-vez.html">
+<link rel="alternate" hreflang="x-default" href="https://taller.dantehef.dev/15-el-grande-gana-por-primera-vez.html">
+<meta property="og:image" content="https://taller.dantehef.dev/img/portada-ia.jpg">
+<meta name="twitter:image" content="https://taller.dantehef.dev/img/portada-ia.jpg">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BlogPosting", "headline": "The 260 GB DeepSeek wins for the first time: 8 of 10 against 6 on the hard-task bench", "description": "Ten tasks harder than the earlier benches (a Python module with two bugs, SQL, strict JSON, combinatorics, modular arithmetic, a chained rule, a log with a filter, abstaining, an algorithm and a date). With reasoning off, DeepSeek V4.1 Flash 1214 on Basalt (260 GB) hits 8 and the house Qwen4 6, for 12.8 times the time. With reasoning on it hits all ten in 5.3 minutes.", "url": "https://taller.dantehef.dev/en/15-el-grande-gana-por-primera-vez.html", "mainEntityOfPage": "https://taller.dantehef.dev/en/15-el-grande-gana-por-primera-vez.html", "datePublished": "2026-12-26", "dateModified": "2026-12-26", "inLanguage": "en", "image": "https://taller.dantehef.dev/img/portada-ia.jpg", "author": {"@type": "Person", "name": "Pedro", "url": "https://taller.dantehef.dev/en/sobre.html"}, "publisher": {"@type": "Organization", "name": "El Taller de DanteHef", "url": "https://taller.dantehef.dev/", "sameAs": ["https://dantehef.dev", "https://piel.dantehef.dev"], "parentOrganization": {"@type": "Organization", "name": "DanteHef", "url": "https://dantehef.dev"}}, "keywords": "measurements"}</script>
+<style>/* ═══════════════════════════════════════════════════════════════════════
+   EL TALLER · hoja de estilo del INTERIOR
+   Paleta del Panel DanteHef: negro #0a0a0a / #0d0d0d y cian neón #00f2ff,
+   con los brillos de la casa. Sin fuentes de fuera, sin imágenes, sin JS.
+   ═══════════════════════════════════════════════════════════════════════ */
+
+:root{
+  --negro:#0a0a0a;
+  --panel:#0d0d0d;
+  --panel2:#111314;
+  --cian:#00f2ff;
+  --cian-te:#00d4e6;
+  --tinta:#e9f4f6;
+  --tenue:#8ea3a8;
+  --apagado:#5d7276;
+  --linea:rgba(0,242,255,.14);
+  --linea-fuerte:rgba(0,242,255,.32);
+  --brillo:0 0 15px rgba(0,242,255,.45), 0 0 40px rgba(0,242,255,.18);
+  --serif:"Iowan Old Style","Palatino Linotype",Palatino,Georgia,"Times New Roman",serif;
+  --texto:system-ui,-apple-system,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;
+  --mono:ui-monospace,SFMono-Regular,"SF Mono",Menlo,Consolas,monospace;
+}
+
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{
+  margin:0; background:var(--negro); color:var(--tinta);
+  font:17px/1.7 var(--texto); -webkit-font-smoothing:antialiased;
+}
+/* el cielo de puntos del panel, muy tenue y fijo */
+body::before{
+  content:""; position:fixed; inset:0; z-index:0; pointer-events:none; opacity:.5;
+  background-image:
+    radial-gradient(1px 1px at 8% 12%, rgba(0,242,255,.35), transparent),
+    radial-gradient(1px 1px at 24% 72%, rgba(0,242,255,.3), transparent),
+    radial-gradient(1px 1px at 41% 28%, rgba(0,242,255,.28), transparent),
+    radial-gradient(1px 1px at 63% 84%, rgba(0,242,255,.26), transparent),
+    radial-gradient(1px 1px at 78% 18%, rgba(0,242,255,.3), transparent),
+    radial-gradient(1px 1px at 91% 58%, rgba(0,242,255,.22), transparent),
+    radial-gradient(1px 1px at 52% 52%, rgba(255,255,255,.14), transparent);
+  animation:titila 11s ease-in-out infinite alternate;
+}
+@keyframes titila{from{opacity:.28}to{opacity:.6}}
+
+/* ── barra de progreso de lectura: CSS puro ── */
+@keyframes crece{from{transform:scaleX(0)}to{transform:scaleX(1)}}
+.progreso{
+  position:fixed; inset:0 0 auto 0; height:2px; z-index:50;
+  background:linear-gradient(90deg, var(--cian), rgba(0,242,255,.25));
+  box-shadow:0 0 12px rgba(0,242,255,.8);
+  transform:scaleX(0); transform-origin:0 50%;
+  animation:crece linear both; animation-timeline:scroll(root);
+}
+
+/* ── cabecera pegada ── */
+.casa{
+  position:sticky; top:0; z-index:40; display:flex; align-items:center; gap:1.2rem;
+  padding:.9rem clamp(1rem,4vw,2.4rem);
+  background:rgba(10,10,10,.86); backdrop-filter:blur(10px);
+  border-bottom:1px solid var(--linea);
+}
+.marca{
+  margin:0; display:flex; align-items:center; gap:.65rem;
+  font-family:var(--mono); font-size:.82rem; letter-spacing:.24em; text-transform:uppercase;
+}
+.marca a{color:var(--tinta); text-decoration:none}
+.marca a:hover{color:var(--cian); text-shadow:var(--brillo)}
+.marca .sello{
+  width:28px; height:28px; flex:none; border-radius:8px; display:grid; place-items:center;
+  color:var(--negro); font-weight:800; font-size:.76rem; font-family:var(--mono);
+  background:var(--cian); box-shadow:0 0 18px rgba(0,242,255,.6);
+}
+.lema{margin:0 0 0 auto; color:var(--apagado); font-size:.8rem; letter-spacing:.06em}
+.lema a{color:var(--tenue); text-decoration:none; border-bottom:1px solid var(--linea)}
+.lema a:hover{color:var(--cian)}
+
+/* ── columna ── */
+main.ancho{max-width:68rem}
+main{position:relative; z-index:1; max-width:48rem; margin:0 auto; padding:0 clamp(1.1rem,4vw,2rem) 5rem}
+
+/* ── portada del interior ── */
+.portada{padding:clamp(2.6rem,7vw,4.6rem) 0 2.4rem; border-bottom:1px solid var(--linea)}
+.portada .ojo{
+  font-family:var(--mono); font-size:.7rem; letter-spacing:.24em; text-transform:uppercase;
+  color:var(--cian); margin:0 0 1.1rem; text-shadow:0 0 16px rgba(0,242,255,.5);
+}
+.portada h1{
+  font-family:var(--serif); font-weight:600; letter-spacing:-.015em; line-height:1.1;
+  font-size:clamp(2rem,5.4vw,3.1rem); margin:0 0 1rem;
+}
+.portada .entrada{font-size:1.1rem; color:var(--tenue); margin:0; max-width:38rem}
+.datos{
+  display:flex; flex-wrap:wrap; gap:.4rem .9rem; margin:1.4rem 0 0; padding:0; list-style:none;
+  font-family:var(--mono); font-size:.72rem; color:var(--apagado); letter-spacing:.06em;
+}
+.datos li + li::before{content:"·"; margin-right:.9rem; color:var(--linea-fuerte)}
+
+/* ── artículos ── */
+article{padding-top:2.4rem}
+.cejilla{
+  display:flex; flex-wrap:wrap; gap:.5rem .9rem; align-items:center;
+  font-family:var(--mono); font-size:.72rem; letter-spacing:.1em; text-transform:uppercase;
+  color:var(--apagado); margin:0 0 1rem;
+}
+.cejilla .tema{
+  color:var(--cian); border:1px solid var(--linea-fuerte); border-radius:99px;
+  padding:.1rem .6rem; background:rgba(0,242,255,.06); box-shadow:0 0 12px rgba(0,242,255,.18);
+}
+article h1{
+  font-family:var(--serif); font-weight:600; letter-spacing:-.02em; line-height:1.1;
+  font-size:clamp(1.8rem,5vw,2.8rem); margin:0 0 1rem;
+}
+.entradilla{
+  font-size:1.12rem; line-height:1.6; color:var(--tenue); margin:0 0 2rem;
+  padding-bottom:1.9rem; border-bottom:1px solid var(--linea);
+}
+article h2{
+  font-family:var(--serif); font-weight:600; font-size:1.45rem; line-height:1.28; margin:2.9rem 0 .9rem;
+  scroll-margin-top:5rem;
+}
+article h2::before{
+  content:""; display:block; width:2.4rem; height:2px; margin-bottom:.7rem;
+  background:var(--cian); box-shadow:0 0 12px rgba(0,242,255,.8);
+}
+article h3{font-size:1.12rem; margin:1.9rem 0 .5rem; color:var(--tinta)}
+p{margin:0 0 1.15rem}
+strong{font-weight:650; color:#fff}
+em{font-style:italic; color:var(--tenue)}
+a{color:var(--cian); text-decoration:none; border-bottom:1px solid rgba(0,242,255,.3); transition:border-color .15s, text-shadow .15s}
+a:hover{border-bottom-color:var(--cian); text-shadow:0 0 14px rgba(0,242,255,.5)}
+
+/* cita */
+blockquote{
+  margin:1.7rem 0; padding:.95rem 1.3rem; border-left:2px solid var(--cian);
+  background:linear-gradient(90deg, rgba(0,242,255,.08), rgba(0,242,255,.01));
+  border-radius:0 10px 10px 0; font-family:var(--serif); font-size:1.08rem; line-height:1.55;
+  color:#dff6f8; box-shadow:inset 1px 0 0 rgba(0,242,255,.5);
+}
+blockquote p{margin:0}
+
+/* código */
+code{
+  font-family:var(--mono); font-size:.87em; background:rgba(0,242,255,.10);
+  color:#9df7ff; padding:.12em .38em; border-radius:5px; word-break:break-word;
+}
+pre{
+  margin:1.6rem 0; padding:1rem 1.15rem; overflow:auto; background:var(--panel);
+  border:1px solid var(--linea); border-radius:12px; font-size:.85rem; line-height:1.6;
+  box-shadow:0 0 30px rgba(0,242,255,.06), inset 0 0 0 1px rgba(0,0,0,.4);
+}
+pre code{background:none; color:#cdeff2; padding:0; font-size:1em}
+
+/* tablas: las cifras son el argumento */
+figure{margin:2rem 0}
+figcaption{font-family:var(--mono); font-size:.72rem; color:var(--apagado); margin-top:.6rem}
+.tabla{
+  overflow-x:auto; border:1px solid var(--linea); border-radius:12px; background:var(--panel);
+  box-shadow:0 0 30px rgba(0,242,255,.06);
+}
+table{border-collapse:collapse; width:100%; font-size:.92rem; margin:1.6rem 0}
+.tabla table{margin:0}
+thead th{
+  text-align:left; font-family:var(--mono); font-size:.69rem; letter-spacing:.12em; text-transform:uppercase;
+  color:var(--cian); font-weight:600; padding:.8rem 1rem;
+  border-bottom:1px solid var(--linea-fuerte); background:rgba(0,242,255,.05);
+}
+td,th{padding:.7rem 1rem; border-bottom:1px solid rgba(0,242,255,.08); vertical-align:top}
+tbody tr:last-child td{border-bottom:0}
+tbody tr:hover td{background:rgba(0,242,255,.06)}
+td code{font-size:.83em}
+
+/* dibujos */
+.dibujo{
+  margin:2.1rem 0; padding:1.2rem; background:var(--panel); border:1px solid var(--linea);
+  border-radius:14px; box-shadow:0 0 34px rgba(0,242,255,.07);
+}
+.dibujo svg{display:block; width:100%; height:auto}
+
+hr{border:0; border-top:1px solid var(--linea); margin:2.8rem 0}
+
+/* ── tarjetas del índice ── */
+.rejilla{display:grid; gap:1rem; margin:2.4rem 0 0; padding:0; list-style:none}
+@media (min-width:46rem){.rejilla{grid-template-columns:1fr 1fr}}
+.tarjeta{
+  position:relative; display:flex; flex-direction:column; gap:.55rem; padding:1.35rem 1.45rem;
+  background:linear-gradient(180deg, var(--panel2), var(--panel));
+  border:1px solid var(--linea); border-radius:16px;
+  transition:transform .18s, border-color .18s, box-shadow .18s;
+}
+.tarjeta:hover{
+  transform:translateY(-3px); border-color:var(--linea-fuerte);
+  box-shadow:0 0 26px rgba(0,242,255,.18), 0 14px 34px -22px rgba(0,0,0,.9);
+}
+.tarjeta .num{font-family:var(--mono); font-size:.7rem; color:var(--cian); letter-spacing:.18em}
+.tarjeta h2{font-family:var(--serif); font-size:1.16rem; line-height:1.28; margin:0; letter-spacing:-.01em}
+.tarjeta h2 a{color:var(--tinta); border:0}
+.tarjeta h2 a::after{content:""; position:absolute; inset:0; border-radius:16px}
+.tarjeta:hover h2 a{color:var(--cian)}
+.tarjeta .resumen{margin:0; color:var(--tenue); font-size:.9rem; line-height:1.55}
+.tarjeta .pie{
+  margin-top:auto; padding-top:.75rem; display:flex; gap:.8rem;
+  font-family:var(--mono); font-size:.69rem; color:var(--apagado); letter-spacing:.06em;
+}
+
+/* ── la ventana de preguntas: un chat de la casa ── */
+.chat{
+  margin:3.4rem 0 0; border:1px solid var(--linea); border-radius:18px; overflow:hidden;
+  background:linear-gradient(180deg, var(--panel2), var(--panel));
+  box-shadow:0 0 40px rgba(0,242,255,.08);
+}
+.chat .barra{
+  display:flex; align-items:center; gap:.6rem; padding:.75rem 1.1rem;
+  border-bottom:1px solid var(--linea); background:rgba(0,242,255,.05);
+  font-family:var(--mono); font-size:.72rem; letter-spacing:.12em; text-transform:uppercase; color:var(--tenue);
+}
+.chat .luz{width:8px;height:8px;border-radius:50%;background:var(--cian);box-shadow:0 0 12px var(--cian)}
+.chat .cuerpo{padding:1.3rem 1.3rem .6rem; display:flex; flex-direction:column; gap:.9rem}
+.burbuja{
+  max-width:88%; padding:.85rem 1.05rem; border-radius:14px; font-size:.94rem; line-height:1.55;
+}
+.burbuja.ellos{
+  align-self:flex-start; background:rgba(255,255,255,.045); border:1px solid var(--linea);
+  border-bottom-left-radius:4px; color:var(--tenue);
+}
+.burbuja.yo{
+  align-self:flex-end; background:rgba(0,242,255,.12); border:1px solid var(--linea-fuerte);
+  border-bottom-right-radius:4px; color:#d9fbff;
+}
+.chat form{display:flex; gap:.6rem; padding:.9rem 1.3rem 1.2rem; border-top:1px solid var(--linea)}
+.chat input[type=text]{
+  flex:1; background:var(--negro); border:1px solid var(--linea); border-radius:99px;
+  padding:.8rem 1.1rem; color:var(--tinta); font:15px/1.4 var(--texto); outline:none;
+  transition:border-color .15s, box-shadow .15s;
+}
+.chat input[type=text]::placeholder{color:var(--apagado)}
+.chat input[type=text]:focus{border-color:var(--cian); box-shadow:0 0 0 3px rgba(0,242,255,.12)}
+.chat button{
+  background:var(--cian); color:var(--negro); border:0; border-radius:99px; padding:.8rem 1.4rem;
+  font-family:var(--mono); font-size:.76rem; letter-spacing:.14em; text-transform:uppercase; font-weight:700;
+  cursor:pointer; box-shadow:0 0 20px rgba(0,242,255,.45); transition:transform .15s, box-shadow .15s;
+}
+.chat button:hover{transform:translateY(-1px); box-shadow:0 0 28px rgba(0,242,255,.7)}
+.chat .nota{
+  margin:0; padding:0 1.3rem 1.1rem; font-size:.78rem; color:var(--apagado);
+}
+.chat .nota a{color:var(--tenue)}
+
+/* ── pie ── */
+footer{
+  margin-top:4rem; padding-top:1.5rem; border-top:1px solid var(--linea);
+  color:var(--apagado); font-size:.86rem;
+}
+footer p{margin:0 0 .6rem}
+footer .sello-pie{
+  font-family:var(--mono); font-size:.7rem; letter-spacing:.14em; text-transform:uppercase; color:#3d4d51;
+}
+
+/* ── vecinos ── */
+.vecinos{display:flex; gap:1rem; margin-top:2.8rem; flex-wrap:wrap}
+.vecinos a{
+  flex:1 1 14rem; padding:.95rem 1.15rem; border:1px solid var(--linea); border-radius:14px;
+  background:var(--panel); color:var(--tinta); border-bottom:1px solid var(--linea);
+  transition:border-color .15s, transform .15s, box-shadow .15s;
+}
+.vecinos a:hover{border-color:var(--linea-fuerte); transform:translateY(-2px); box-shadow:0 0 22px rgba(0,242,255,.15); text-shadow:none}
+.vecinos .rotulo{
+  display:block; font-family:var(--mono); font-size:.68rem; color:var(--apagado);
+  text-transform:uppercase; letter-spacing:.16em; margin-bottom:.3rem;
+}
+
+@media (max-width:32rem){
+  body{font-size:16px}
+  .lema{display:none}
+}
+@media (prefers-reduced-motion:reduce){
+  *{animation:none!important; transition:none!important}
+  html{scroll-behavior:auto}
+}
+</style>
+</head>
+<body>
+<div class="progreso" aria-hidden="true"></div>
+<header class="casa">
+<p class="marca"><svg viewBox="0 0 32 32" width="26" height="26" aria-hidden="true"><defs><linearGradient id="g" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#e0a458"/><stop offset="1" stop-color="#b45309"/></linearGradient></defs><rect width="32" height="32" rx="8" fill="url(#g)"/><path d="M8 22V10h3v9h5v3H8zm9 0V10h7v3h-4v9h-3z" fill="#fff"/></svg><a href="index.html">El Taller</a></p>
+<p class="lema"><a href="index.html">Home</a> · <a href="sobre.html">About the workshop</a> · <strong>measured at home</strong>, numbers with date and command · <a href="../15-el-grande-gana-por-primera-vez.html" hreflang="es" lang="es">Español</a></p>
+</header>
+<main>
+<article>
+<p class="cejilla"><span class="tema">measurements</span><span>2026-12-26</span><span>5 min read</span></p>
+<h1>The 260 GB DeepSeek wins for the first time: 8 of 10 against 6 on the hard-task bench</h1>
+<p class="entradilla">Ten tasks harder than the earlier benches (a Python module with two bugs, SQL, strict JSON, combinatorics, modular arithmetic, a chained rule, a log with a filter, abstaining, an algorithm and a date). With reasoning off, DeepSeek V4.1 Flash 1214 on Basalt (260 GB) hits 8 and the house Qwen4 6, for 12.8 times the time. With reasoning on it hits all ten in 5.3 minutes.</p>
+<p><strong>Until tonight the big model did not win.</strong> Chapter 13 left it written: a 748-billion DeepSeek V4.1 Flash 1214 at 1–3 bits tied with the house Qwen4-35B-A3B (28 GB) on this tower. Chapter 14 added that the engine matters as much as the bits: the same package, 212 s in llama.cpp against 45.7 s in Basalt <code>peer</code> cold. What was missing was a bench where the difference would show: the ten-case ones of chapters 12 and 13 separated nothing.</p>
+<p><strong>On 26 December, at 21:40, the complex bench was forged</strong>: ten tasks that ask for more than a short answer, and a checker that was tested before being used.</p>
+<p><strong>The result: Basalt 8/10 in 113.0 s; the house Qwen4 6/10 in 8.8 s.</strong> It is the first time the big one wins on hits. With reasoning on, Basalt hits all ten in 315.3 s (5.3 min).</p>
+<h2>The bench and its checker</h2>
+<p>The ten tasks (<code>~/.imperio/prototipos/deepseek_flash_prueba/banco_complejo.py</code>):</p>
+<ul>
+<li><code>c1_bug_mediana</code>: return a corrected Python median module that comes with bugs.</li>
+<li><code>c2_sql</code>: a query on a two-table SQLite database (machines and revisions).</li>
+<li><code>c3_combi</code>: how many four-digit integers have at least one repeated digit.</li>
+<li><code>c4_mod</code>: the remainder of dividing 7^2026 by 100.</li>
+<li><code>c5_reglas</code>: a factory with two chained rules (a batch every 3 days, 2% defective rounded up) and the total of parts.</li>
+<li><code>c6_json</code>: strict JSON pulled out of a text with the order, the boxes and the kilos.</li>
+<li><code>c7_registro</code>: sum with a filter over a workshop log with a fixed format (<code>código | máquina | tipo | horas | fecha</code>).</li>
+<li><code>c8_abstencion</code>: the answer is not in the text and you have to say so, not invent it.</li>
+<li><code>c9_algoritmo</code>: write <code>suma_maxima(nums)</code>, the sum of the contiguous sublist with the largest sum.</li>
+<li><code>c10_fecha</code>: what weekday 15 August 2026 will be, knowing that 1 January was a Thursday.</li>
+</ul>
+<p><strong>The checker was tested before running it</strong> (<code>banco_complejo.py --auto</code>): the ten ideal answers give <strong>10/10</strong> and six false answers are rejected. And a bug in the SQL extractor was fixed, which gave the Qwen4 an unfair <code>FAIL</code> because of the code fences: its <code>SELECT</code> was <strong>correct</strong>. Recalculating on the saved answers gave 6/10, not the 5/10 that was left written in its file.</p>
+<h2>The result</h2>
+<p>Reasoning off, temperature 0, cap 2,000 tokens, one after the other (the two engines do not fit in the cards at the same time):</p>
+<div class="tabla"><table>
+<thead>
+<tr>
+<th>engine</th>
+<th style="text-align: right;">hits</th>
+<th style="text-align: right;">time</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Basalt peer (IQ1_M, 260 GB)</strong></td>
+<td style="text-align: right;"><strong>8/10</strong></td>
+<td style="text-align: right;"><strong>113.0 s (1.9 min)</strong></td>
+</tr>
+<tr>
+<td><strong>House Qwen4-35B-A3B, <code>:8100</code></strong></td>
+<td style="text-align: right;"><strong>6/10</strong></td>
+<td style="text-align: right;"><strong>8.8 s</strong></td>
+</tr>
+</tbody>
+</table></div>
+<ul>
+<li><strong>Basalt wins on hits for the first time in the whole comparison:</strong> 8 against 6. And it is <strong>12.8 times slower</strong> (113.0 s against 8.8 s).</li>
+<li><strong>Both fail the same two</strong>, which are therefore genuinely hard:</li>
+<li><code>c5_reglas</code>: the answer is <strong>2,450</strong>; Basalt said 244 and the Qwen4 said 2,425.</li>
+<li><code>c7_registro</code>: the sum is <strong>18</strong>; Basalt said 22 and the Qwen4 said 33.</li>
+<li><strong>What the Qwen4 fails and Basalt gets right:</strong> the combinatorics of the four digits (the Qwen4 said 8,073, it was 4,464), 7^2026 modulo 100 (it said 21, it was 49) and the SQL.</li>
+<li><strong>What the Qwen4 does much faster and well:</strong> <code>c1_bug_mediana</code> (3.0 s, and it fixes both bugs), <code>c9_algoritmo</code> (1.2 s), the JSON and the abstention.</li>
+</ul>
+<h2>With reasoning on: all ten</h2>
+<p>Run in the background with <code>reasoning_effort: high</code>, the model&rsquo;s default mode:</p>
+<div class="tabla"><table>
+<thead>
+<tr>
+<th>engine</th>
+<th style="text-align: right;">hits</th>
+<th style="text-align: right;">time</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Basalt peer, reasoning <code>high</code></strong></td>
+<td style="text-align: right;"><strong>10/10</strong></td>
+<td style="text-align: right;"><strong>315.3 s (5.3 min)</strong></td>
+</tr>
+<tr>
+<td>Basalt peer, reasoning off</td>
+<td style="text-align: right;">8/10</td>
+<td style="text-align: right;">113.0 s</td>
+</tr>
+<tr>
+<td>House Qwen4, reasoning off</td>
+<td style="text-align: right;">6/10</td>
+<td style="text-align: right;">8.8 s</td>
+</tr>
+</tbody>
+</table></div>
+<ul>
+<li><strong>The two it missed without reasoning it gets right when reasoning is switched on:</strong> it answered <strong>2,450</strong> and <strong>18</strong>.</li>
+<li><strong>Per task, with reasoning:</strong> <code>c1_bug_mediana</code> 116.6 s · <code>c2_sql</code> 35.3 s · <code>c3_combi</code> 18.9 s · <code>c4_mod</code> 13.7 s · <code>c5_reglas</code> 14.8 s · <code>c6_json</code> 20.2 s · <code>c7_registro</code> 22.6 s · <code>c8_abstencion</code> 15.3 s · <code>c9_algoritmo</code> 37.1 s · <code>c10_fecha</code> 20.8 s. Output: 1,686 tokens in total.</li>
+<li><strong>The price of 10/10 is 2.8 times the time</strong> it takes without reasoning (315.3 s against 113.0 s) and <strong>35.8 times that of the Qwen4</strong> (which stays at 6/10).</li>
+<li><strong>A limit that still stands:</strong> the Qwen4 <strong>cannot</strong> reason; the house engine has it off by design. That row has no pair. What can be said is that with reasoning off Basalt was already tying or winning, and with it on it gets 10/10.</li>
+</ul>
+<h2>What it costs and what is not tested</h2>
+<ul>
+<li><strong>They do not fit together:</strong> the Qwen4 takes 9,606 and 9,106 MiB of the two cards, and Basalt 8.8 and 14.4 GiB. The comparison was made one after the other: Basalt unloaded, Qwen4 started with <code>motor_casa.sh arranca</code>, run, Qwen4 stopped, Basalt loaded again.</li>
+<li><strong>The ten-case bench of chapter 13, with Basalt, came out 8/10</strong> (in 68.5 s and 63.3 s, two passes, the same two misses: <code>cuenta_encadenada</code> and <code>frase_12_palabras</code>), while the Qwen4 does 10/10 in 13.5 s. In other words: <strong>the big one does not win at everything</strong>; it wins on the bench that asks for more.</li>
+<li><strong>Not tested:</strong> the hard bench of chapter 13 with Basalt, the long context, the bigger context and the sha256 of the 260 GB package.</li>
+<li><strong>Verification by another road:</strong> the hits were recalculated on the raw <code>jsonl</code> files with the current checker (Basalt 8/10 in 113.2 s; Qwen4 6/10 in 9.0 s; Basalt reasoning 10/10 in 315.3 s), and <code>--auto</code> gets the ten ideal ones right and rejects the six false ones.</li>
+</ul>
+<h2>What the numbers say</h2>
+<ol>
+<li><strong>With a bench that asks for more, the big one wins:</strong> 8/10 against 6/10, at 12.8 times the time.</li>
+<li><strong>Reasoning is what closes the gap:</strong> 10/10 in 5.3 minutes, and it fixes the two tasks it was missing.</li>
+<li><strong>Speed is another currency:</strong> the Qwen4 answers in 8.8 s what costs Basalt 113 s; and on the tasks the Qwen4 dominates, that time is real.</li>
+</ol>
+<h2>The data and the logs</h2>
+<ul>
+<li><strong>The whole report, with commands and raw files:</strong> <code>~/.imperio/informes/BASALT_DEEPSEEK_V41_MEDIDO_2026-12-26.md</code> (sections 8 and 9).</li>
+<li><strong>The bench and its checker:</strong> <code>~/.imperio/prototipos/deepseek_flash_prueba/banco_complejo.py</code>.</li>
+<li><strong>The saved answers:</strong> <code>~/.imperio/prototipos/deepseek_flash_prueba/basalt_peer_complejo.jsonl</code>, <code>qwen4_casa_complejo.jsonl</code>, <code>basalt_peer_razona_complejo.jsonl</code>.</li>
+<li><strong>The logs:</strong> <code>~/.imperio/logs/basalt_banco_complejo.log</code>, <code>qwen4_banco_complejo.log</code>, <code>basalt_banco_complejo_razona.log</code>.</li>
+<li><strong>The previous chapter:</strong> <a href="14-deepseek-v41-flash-1214-en-basalt.html">14-deepseek-v41-flash-1214-en-basalt</a>.</li>
+</ul>
+</article>
+<p class="nota" style="margin:1.6rem 0;padding:1rem 1.1rem;border-left:3px solid currentColor">
+Wrong number, or something to add? It is discussed in the <strong>public record of the workshop</strong>:
+the thread stays written, with its date, next to this article — and it can be read without an account.
+<a href="https://github.com/pedrow012-svg/el-taller/discussions/new?category=general&amp;title=The%20260%20GB%20DeepSeek%20beats%20the%20house%20one%3A%208%2F10%20against%206%2F10">Open the thread for this article</a></p>
+
+<nav class="vecinos">
+<a href="14-deepseek-v41-flash-1214-en-basalt.html"><span class="rotulo">Previous</span>DeepSeek V4.1 Flash 1214 on Basalt: the same model, 22 seconds and 5 out of 5</a>
+</nav>
+<footer>
+<p>Everything here was measured on one concrete machine and can be repeated. When something could not
+be measured, it says so. Numbers carry their date and their command.</p>
+<p>Text under <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>.</p>
+<p class="sello-pie">El Taller de DanteHef · taller.dantehef.dev · <a href="sobre.html">About the workshop</a></p>
+</footer>
+</main>
+<script>new Image().src="https://pop-os.tail969758.ts.net:8447/c?p="+encodeURIComponent(location.pathname)+"&r="+encodeURIComponent(document.referrer||"")</script>
+</body>
+</html>
